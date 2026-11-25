@@ -409,6 +409,102 @@ body:not([data-page="home"]) .push-banner{display:none}
 }
 @media (max-width:420px){.nav a{padding:10px 7px;font-size:.92rem}}
 
+/* ---------- v5: 상담 신청 ---------- */
+.nav a.nav-cta{color:var(--accent);font-weight:700}
+.consult-cta{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;background:var(--accent-soft);border-left:3px solid var(--accent);padding:18px 22px;margin:0 0 28px}
+.consult-cta p{margin:0;color:var(--ink2)}
+.consult-points{margin:20px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;color:var(--ink2);font-size:.94rem}
+.consult-points li{padding-left:18px;position:relative}
+.consult-points li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.consult-tel{margin-top:20px!important;font-size:.95rem}
+.consult-tel a{font-weight:700;text-decoration:none}
+.seg-pick{border:0;padding:0;margin:0;flex-direction:row;flex-wrap:wrap;gap:8px}
+.seg-pick legend{width:100%;margin-bottom:6px;padding:0}
+.seg-pick label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule-strong);border-radius:var(--radius);padding:9px 16px;font-weight:500;cursor:pointer}
+.seg-pick label:has(input:checked){border-color:var(--accent);color:var(--accent);font-weight:700;background:var(--accent-soft)}
+.seg-pick input{width:auto;accent-color:var(--accent);margin:0}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+.privacy{border:1px solid var(--rule);border-radius:var(--radius);padding:14px 16px;background:var(--surface)}
+.privacy details{margin-top:8px;font-size:.86rem;color:var(--ink2)}
+.privacy summary{cursor:pointer;color:var(--muted)}
+.privacy dl{margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.privacy dl div{display:grid;grid-template-columns:72px 1fr;gap:8px}
+.privacy dt{color:var(--muted)}
+.privacy dd{margin:0}
+.privacy p{margin:10px 0 0}
+.done-card{border-top:2px solid var(--ink);padding-top:28px}
+.done-card h2{margin:0 0 12px;font-family:var(--font-head);font-size:1.5rem;font-weight:var(--head-weight)}
+.done-card p{color:var(--ink2);line-height:1.7}
+.done-mark{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:1.4rem;font-weight:800;margin:0 0 16px}
+.consult-item.is-new{background:linear-gradient(90deg,var(--accent-soft),transparent 70%);padding-left:12px;margin-left:-12px;border-left:3px solid var(--accent)}
+.consult-line{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:.94rem}
+.consult-line a{font-weight:700;text-decoration:none;font-family:var(--font-num)}
+.consult-msg{margin:8px 0 0;padding:10px 14px;background:var(--surface-2);border-radius:var(--radius);font-size:.92rem;color:var(--ink2);white-space:normal}
+.consult-ctl{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.consult-ctl select{width:auto;padding:8px 10px}
+.consult-ctl input{flex:1;min-width:160px;padding:8px 10px}
+
+/* ---------- v5: 오답 체크 ---------- */
+.hw-state{font-size:.78rem;font-weight:700;white-space:nowrap;color:var(--muted)}
+.hw-state.s-todo{color:var(--ink)}
+.hw-state.s-wrong{color:var(--accent)}
+.hw-state.s-done{color:#2F7D4F}
+.wn-lead{margin:0 0 14px}
+.num-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;margin:0 0 8px}
+.num-grid .num{position:relative;font:inherit;font-family:var(--font-num);font-weight:700;font-size:1rem;min-height:48px;padding:6px 4px;border:1px solid var(--rule-strong);border-radius:var(--radius);background:var(--surface);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .12s,border-color .12s}
+.num-grid .num:hover{border-color:var(--ink2)}
+.num-grid .num.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.num-grid .num.on::after{content:"";position:absolute;inset:5px 7px;border:2px solid var(--accent);border-radius:50%;transform:rotate(-8deg);opacity:.85;pointer-events:none}
+.num-grid .num:disabled{cursor:default;opacity:.75}
+.wbar{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg);border-top:2px solid var(--ink);padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin:16px 0 0}
+.wbar .btn{white-space:nowrap}
+.wn-sub{margin-top:40px!important;display:flex;justify-content:space-between;gap:8px}
+.wn-sub span,.admin-sub span{font-weight:400;color:var(--muted)}
+.wcard{border-bottom:1px solid var(--rule);padding:18px 0}
+.wcard-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.pen-num{display:inline-grid;place-items:center;min-width:44px;height:36px;padding:0 10px;font-family:var(--font-num);font-weight:800;color:var(--accent);border:2px solid var(--accent);border-radius:50%;text-decoration:none;transform:rotate(-3deg)}
+a.pen-num:hover{background:var(--accent-soft)}
+.wcard.fixed .pen-num{color:var(--muted);border-color:var(--rule-strong);text-decoration:line-through}
+.wcard-ok{font-size:.82rem;color:#2F7D4F;font-weight:700}
+.wsol{background:var(--surface-2);border-radius:var(--radius-lg);padding:14px 16px}
+.wsol-label{margin:0 0 6px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.wsol .q-photos{margin:10px 0 4px}
+.wsol p:last-child{margin-bottom:0}
+.wsol-none{margin:0;color:var(--muted);font-size:.92rem}
+.wcard-act{display:flex;gap:14px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.note-group{padding:18px 0;border-bottom:1px solid var(--rule)}
+.note-group h3{margin:0 0 12px;font-size:1rem;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.note-group h3 a{text-decoration:none}
+.pen-nums{display:flex;flex-wrap:wrap;gap:10px}
+.hw-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.hw-head .panel-title{margin:0}
+.hw-missing{margin:-24px 0 28px}
+.top-list{list-style:none;margin:0 0 32px;padding:0}
+.top-list li{display:grid;grid-template-columns:72px 1fr 96px 56px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.top-list .link-btn{font-family:var(--font-num);font-weight:800;color:var(--accent);text-align:left}
+.top-bar{height:10px;background:var(--surface-2);border-radius:5px;overflow:hidden}
+.top-bar i{display:block;height:100%;background:var(--accent)}
+.sol-dot{font-size:.75rem;color:#2F7D4F;font-weight:700}
+.num-grid.heat .num{background:color-mix(in srgb,var(--accent) calc(var(--r,0) * 85%),var(--surface));color:var(--ink)}
+.num-grid.heat .num em{position:absolute;top:2px;right:5px;font-style:normal;font-size:.68rem;font-weight:800;opacity:.85}
+.num-grid.heat .num.has-sol{box-shadow:inset 0 -3px 0 #2F7D4F}
+.num-grid.heat .num.sel{outline:3px solid var(--ink);outline-offset:1px}
+.hw-panel{margin:16px 0 8px}
+.hw-panel .admin-names{margin:0 0 16px}
+.nwrong{color:var(--accent);font-weight:700}
+.nfix{color:var(--muted);text-decoration:line-through}
+@media (max-width:760px){
+  .consult-cta{padding:16px}
+  .consult-cta .btn{width:100%}
+  .top-list li{grid-template-columns:56px 1fr 88px}
+  .top-list .sol-dot{display:none}
+  .num-grid{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
+  .wbar .btn{padding:12px 14px}
+}
+.num-grid.heat .num.hot{color:var(--accent-ink)}
+
+.wsol .post-body{min-height:0;margin:0;padding:0;border:0}
+
 /* 시안 A — 빨간 펜 (글꼴: 프리텐다드로 통일, 2026.11.13) */
 :root{--bg:#FAF8F3;--surface:#FFFFFF;--surface-2:#F1EDE4;--ink:#1F1D1A;--ink2:#4B4740;--muted:#8A847A;--rule:#E3DED3;--rule-strong:#C9C2B4;--accent:#B8352B;--accent-hover:#9A2A21;--accent-ink:#FFFFFF;--accent-soft:#F6E5E0;--grid:rgba(52,86,140,.09);
   --font-head:'Pretendard Variable',Pretendard,sans-serif;--font-body:'Pretendard Variable',Pretendard,sans-serif;--font-num:'Pretendard Variable',Pretendard,sans-serif;--font-hand:'Nanum Pen Script',cursive;--radius:2px;--radius-lg:2px;--head-weight:700}
@@ -438,12 +534,14 @@ body:not([data-page="home"]) .push-banner{display:none}
     <a class="brand" href="#/"><span class="brand-name">김현보 수학</span><span class="brand-tag">POV</span></a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#/notice" data-nav="notice">공지</a>
+      <a href="#/consult" data-nav="consult" id="navConsult" class="nav-cta">상담 신청</a>
       <a href="#/videos" data-nav="videos">수업 영상</a>
       <a href="#/materials" data-nav="materials">학습 자료</a>
       <a href="#/clinic" data-nav="clinic">클리닉</a>
       <a href="#/qna" data-nav="qna">질문<em class="nav-badge" id="qnaBadge" hidden></em></a>
+      <a href="#/wrong" data-nav="wrong">오답 체크</a>
       <a href="#/record" data-nav="record" hidden>학습 기록</a>
-      <a href="#/admin" data-nav="admin" id="navAdmin" hidden>관리</a>
+      <a href="#/admin" data-nav="admin" id="navAdmin" hidden>관리<em class="nav-badge" id="adminBadge" hidden></em></a>
     </nav>
     <div class="account"><a href="#/me" id="navMe" class="me-link" data-nav="me" hidden><span id="whoami" class="whoami"></span><span class="me-short">내 정보</span></a><a href="#/login" id="navLogin" class="account-btn">로그인</a></div>
   </div>
@@ -458,7 +556,7 @@ body:not([data-page="home"]) .push-banner{display:none}
         <p class="eyebrow">고등 수학 · 김현보</p>
         <h1>문제를 보는 <span class="pen">관점<svg class="pen-line" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 C 26 5, 52 11, 80 7 S 112 4, 118 6"/></svg></span>이 바뀌면<br>풀이가 보입니다.</h1>
         <p class="lead">POV, Point of View. 공식을 더 외우는 대신, 시험장에서 이 문제를 어떤 관점으로 볼지 정하는 법을 가르칩니다.</p>
-        <div class="hero-cta"><a class="btn" href="#/classes">수업 안내</a><a class="btn btn-line" href="#/clinic">클리닉 예약</a></div>
+        <div class="hero-cta"><a class="btn" href="#/consult">상담 신청</a><a class="btn btn-line" href="#/classes">수업 안내</a></div>
       </div>
       <!-- ✎ 오른쪽 메모: 매주 '오늘의 한 줄'로 바꿔 써도 좋습니다 -->
       <aside class="slip" aria-label="오늘의 한 줄">
@@ -506,7 +604,7 @@ body:not([data-page="home"]) .push-banner{display:none}
             <tr><td data-l="반"><strong>대수 심화</strong></td><td data-l="대상">고2</td><td data-l="요일 · 시간">○요일 · ○요일 19:00–22:00</td><td data-l="교재">자체 교재 · ○○</td></tr>
           </tbody>
         </table>
-        <p class="note">반 편성과 입장 코드는 상담 후 안내해 드립니다.</p>
+        <p class="note">반 편성과 입장 코드는 상담 후 안내해 드립니다. <a href="#/consult">상담 신청하기 →</a></p>
       </div>
     </section>
 
@@ -528,6 +626,7 @@ body:not([data-page="home"]) .push-banner{display:none}
     <section class="home-sec" id="contact">
       <div class="wrap">
         <div class="sec-head"><span class="sec-no">04</span><h2>상담 문의</h2></div>
+        <div class="consult-cta"><p>학교와 학년, 궁금한 내용을 남겨 주세요. 확인 후 연락드립니다.</p><a class="btn" href="#/consult">상담 신청하기</a></div>
         <dl class="contact">
           <div><dt>전화</dt><dd><a href="tel:010-0000-0000">010-○○○○-○○○○</a></dd></div>
           <div><dt>카카오톡 채널</dt><dd><a href="#" target="_blank" rel="noopener">@○○○○</a></dd></div>
@@ -586,6 +685,58 @@ body:not([data-page="home"]) .push-banner{display:none}
         <button class="btn" type="submit">질문 올리기</button>
       </form>
       <article id="qnaDetail" hidden></article>
+    </div>
+  </section>
+
+  <!-- ===================== 상담 신청 ===================== -->
+  <section id="view-consult" class="view" hidden>
+    <div class="wrap page">
+      <div class="auth consult">
+        <div class="auth-side">
+          <h1>상담 신청</h1>
+          <p>학교와 학년, 궁금한 내용을 남겨 주세요. 확인 후 적어 주신 연락처로 연락드립니다.</p>
+          <ul class="consult-points">
+            <li>현재 성적과 공부 방법을 듣고 맞는 반을 안내해 드려요.</li>
+            <li>반 편성과 입장 코드는 상담 후에 알려 드려요.</li>
+            <li>만 14세 미만 학생은 학부모님이 신청해 주세요.</li>
+          </ul>
+          <!-- ✎ 전화번호를 채워 주세요 (메인 화면 '상담 문의'와 같게) -->
+          <p class="consult-tel">급한 문의 <a href="tel:010-0000-0000">010-○○○○-○○○○</a></p>
+        </div>
+        <form id="consultForm" class="form" novalidate>
+          <fieldset class="field seg-pick"><legend class="label">신청하는 분</legend>
+            <label><input type="radio" name="cWho" value="student" checked> 학생</label><label><input type="radio" name="cWho" value="parent"> 학부모</label></fieldset>
+          <div class="field"><label for="cName">학생 이름</label><input id="cName" maxlength="20" autocomplete="off"></div>
+          <div class="row2"><div class="field"><label for="cSchool">학교</label><input id="cSchool" maxlength="30" placeholder="예: ○○고"></div>
+            <div class="field"><label for="cGrade">학년</label><select id="cGrade"><option value="">고르기</option><option>중1</option><option>중2</option><option>중3</option><option>고1</option><option>고2</option><option>고3</option><option>N수</option><option>기타</option></select></div></div>
+          <div class="field"><label for="cPhone">연락받을 번호</label><input id="cPhone" type="tel" inputmode="tel" maxlength="13" autocomplete="tel" placeholder="010-1234-5678"></div>
+          <div class="row2"><div class="field"><label for="cClass">관심 있는 반</label><select id="cClass"><option value="">아직 잘 모르겠어요</option></select></div>
+            <div class="field"><label for="cTime">연락받기 편한 때 <span class="muted">(선택)</span></label><input id="cTime" maxlength="40" placeholder="예: 평일 오후 6시 이후"></div></div>
+          <div class="field"><label for="cMsg">궁금한 점 <span class="muted">(선택)</span></label><textarea id="cMsg" rows="4" maxlength="1000" placeholder="최근 시험 점수, 지금 공부하는 교재, 고민 등을 적어 주시면 상담이 더 정확해져요."></textarea></div>
+          <div class="hp" aria-hidden="true"><label>웹사이트<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="privacy">
+            <label class="check"><input type="checkbox" id="cAgree"> <span><strong>[필수]</strong> 개인정보 수집·이용에 동의합니다.</span></label>
+            <details><summary>내용 보기</summary>
+              <dl>
+                <div><dt>수집 항목</dt><dd>학생 이름, 학교, 학년, 연락처, 관심 반, 연락받기 편한 때, 문의 내용</dd></div>
+                <div><dt>이용 목적</dt><dd>수업 상담과 반 안내를 위한 연락</dd></div>
+                <div><dt>보관 기간</dt><dd>상담이 끝난 뒤 1년 안에 파기합니다. 요청하시면 바로 지웁니다.</dd></div>
+              </dl>
+              <p>동의하지 않으셔도 되지만, 그 경우 온라인 신청은 어렵고 전화로 문의하실 수 있습니다.</p>
+            </details>
+          </div>
+          <button class="btn" type="submit">상담 신청하기</button>
+        </form>
+        <div id="consultDone" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 오답 체크 ===================== -->
+  <section id="view-wrong" class="view" hidden>
+    <div class="wrap page narrow">
+      <div class="page-head"><h1>오답 체크</h1><p class="page-desc">과제에서 틀린 번호를 눌러 보내면, 선생님 풀이가 있는 문제는 바로 볼 수 있어요.</p></div>
+      <div id="wrongBody"></div>
     </div>
   </section>
 
@@ -702,13 +853,9 @@ body:not([data-page="home"]) .push-banner{display:none}
 // ✎ Firebase 설정 (Firebase 콘솔 → 프로젝트 설정에서 복사한 값, 공개되어도 괜찮은 값입니다)
 const FIREBASE_CONFIG = { apiKey: "AIzaSyAf7Oez1X8lja7uTIsGs_PRda4aMjWYcqA", authDomain: "kimmhb.firebaseapp.com", projectId: "kimmhb", storageBucket: "kimmhb.firebasestorage.app", messagingSenderId: "760747546538", appId: "1:760747546538:web:266db9e9daab37a8467dd3" };
 
-// 관리자 계정: 선생님 Gmail로 로그인합니다 (로그인 화면 아이디 칸에 Gmail 주소 전체를 입력).
-//   실제 관리자 판단은 보안 규칙(firestore.rules · storage.rules)에 적힌 이메일로 서버가 합니다.
-//   개인 이메일이 공개 페이지에 드러나지 않도록 여기에는 적지 않습니다.
-const ADMIN_ID = 'admin'; // 학생이 쓸 수 없는 예약 아이디
+// ✎ 관리자 아이디 (보안 규칙 파일의 admin@kimmath.com 과 같아야 합니다)
+const ADMIN_ID = 'admin';
 const EMAIL_DOMAIN = '@kimmath.com';
-// 아이디 → 로그인 이메일. 학생·학부모는 '아이디@kimmath.com', '@'가 들어 있으면 그대로(관리자 Gmail)
-const toEmail = (id) => (id.includes('@') ? id : id + EMAIL_DOMAIN);
 const FUNCTIONS_REGION = 'asia-northeast3';
 
 // ✎ 폰 알림용 키 (Firebase 콘솔 → 프로젝트 설정 → 클라우드 메시징 → 웹 푸시 인증서 → 키 쌍)
@@ -742,9 +889,7 @@ const byDateDesc = (a, b) => String(b.date || '').localeCompare(String(a.date ||
 let fb = null, authUser = null, profile = null, pending = null, signingUp = false;
 let readyResolve; const ready = new Promise((r) => (readyResolve = r));
 let routeToken = 0;
-// 학생·학부모 계정은 모두 '@kimmath.com'이므로, 그 밖의 이메일로 로그인한 사람이 관리자입니다.
-// (화면 표시용 판단일 뿐이고, 데이터 권한은 보안 규칙이 관리자 Gmail로 따로 확인합니다)
-const isAdmin = () => !!authUser && !!authUser.email && !authUser.email.toLowerCase().endsWith(EMAIL_DOMAIN);
+const isAdmin = () => !!authUser && (authUser.email || '').toLowerCase() === ADMIN_ID + EMAIL_DOMAIN;
 const isIn = () => !!authUser && (isAdmin() || !!profile);
 const isParent = () => !isAdmin() && profile?.role === 'parent';
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -833,16 +978,17 @@ function updateHeader() {
   $('#whoami').textContent = isAdmin() ? '관리자' : (profile ? `${profile.name}님` : '');
   $('#navAdmin').hidden = !isAdmin();
   // 학부모: 영상·자료 메뉴 숨김, 클리닉은 '자녀 클리닉'
-  document.querySelectorAll('.nav [data-nav="videos"], .nav [data-nav="materials"], .nav [data-nav="qna"]').forEach((a) => (a.hidden = isParent()));
+  document.querySelectorAll('.nav [data-nav="videos"], .nav [data-nav="materials"], .nav [data-nav="qna"], .nav [data-nav="wrong"]').forEach((a) => (a.hidden = isParent()));
+  const cs = $('#navConsult'); if (cs) cs.hidden = !!authUser;
   const cl = $('.nav [data-nav="clinic"]'); if (cl) cl.textContent = isParent() ? '자녀 클리닉' : '클리닉';
   const rec = $('.nav [data-nav="record"]'); if (rec) { rec.hidden = !isIn() || isAdmin(); }
-  if (isAdmin()) refreshQnaBadge(); else { const b = $('#qnaBadge'); if (b) b.hidden = true; }
+  if (isAdmin()) { refreshQnaBadge(); refreshAdminBadge(); } else { const b = $('#qnaBadge'); if (b) b.hidden = true; }
 }
 
 /* ---------- 화면 전환 (#/주소 기반, 뒤로가기 지원) ---------- */
-const VIEWS = ['home', 'notice', 'videos', 'materials', 'clinic', 'qna', 'record', 'me', 'admin', 'login', 'signup', 'install'];
-const STUDENT_ONLY = new Set(['videos', 'materials', 'qna']);
-const NEED_AUTH = new Set(['videos', 'materials', 'clinic', 'qna', 'record', 'me', 'admin']);
+const VIEWS = ['home', 'notice', 'videos', 'materials', 'clinic', 'qna', 'wrong', 'record', 'consult', 'me', 'admin', 'login', 'signup', 'install'];
+const STUDENT_ONLY = new Set(['videos', 'materials', 'qna', 'wrong']);
+const NEED_AUTH = new Set(['videos', 'materials', 'clinic', 'qna', 'wrong', 'record', 'me', 'admin']);
 const HOME_ANCHORS = new Set(['about', 'classes', 'contact']);
 const go = (h) => { if (location.hash === h) route(); else location.hash = h; };
 
@@ -868,6 +1014,7 @@ async function route() {
     if (page === 'admin' && !isAdmin()) { go('#/'); return; }
     if (STUDENT_ONLY.has(page) && isParent()) { toast('이 메뉴는 학생 계정에서 볼 수 있어요.'); go('#/'); return; }
     if (page === 'record' && isAdmin()) { go('#/admin/record'); return; }
+    if (page === 'wrong' && isAdmin()) { go('#/admin/wrong'); return; }
   }
   if (page === 'login' || page === 'signup') { await ready; if (token !== routeToken) return; if (isIn()) { go('#/'); return; } }
   VIEWS.forEach((v) => { const el = $('#view-' + v); if (el) el.hidden = v !== page; });
@@ -1178,6 +1325,7 @@ async function renderQna([id], live) {
   if (id === 'new') {
     if (isAdmin()) { go('#/qna'); return; }
     form.hidden = false; drawPhotos(qDraft, '#qPhotos');
+    if (qPrefill) { $('#qTitle').value = qPrefill; qPrefill = ''; $('#qBody').focus(); }
     return;
   }
   if (id) { detail.hidden = false; detail.innerHTML = loading; return renderQnaDetail(id, live); }
@@ -1292,13 +1440,14 @@ async function renderRecord(_, live) {
   $('#recTitle').textContent = isParent() ? `${profile.childName} 학생의 학습 기록` : '학습 기록';
   $('#recDesc').textContent = '선생님이 수업마다 기록한 출결·과제와 시험 점수입니다.';
   const F = fb.F;
-  const [logs, scores] = await Promise.all([
+  const [logs, scores, checks] = await Promise.all([
     all(F.query(C('logs'), F.where('uid', '==', uid))),
     all(F.query(C('scores'), F.where('uid', '==', uid))),
+    all(F.query(C('hwChecks'), F.where('uid', '==', uid))).catch(() => []),
   ]);
   if (!live()) return;
   logs.sort((a, b) => b.date.localeCompare(a.date)); scores.sort((a, b) => b.date.localeCompare(a.date));
-  if (!logs.length && !scores.length) { box.innerHTML = `<p class="empty">아직 기록이 없어요. 선생님이 수업 기록을 남기면 여기에 보여요.</p>`; return; }
+  if (!logs.length && !scores.length && !checks.length) { box.innerHTML = `<p class="empty">아직 기록이 없어요. 선생님이 수업 기록을 남기면 여기에 보여요.</p>`; return; }
   // 최근 4주 요약
   const since = new Date(); since.setDate(since.getDate() - 28); const s28 = `${since.getFullYear()}-${pad(since.getMonth() + 1)}-${pad(since.getDate())}`;
   const recent = logs.filter((l) => l.date >= s28), att = recent.filter((l) => l.attend);
@@ -1317,7 +1466,9 @@ async function renderRecord(_, live) {
       const d = dayInfo(x.date), my = x.maxScore ? (x.score / x.maxScore) * 100 : 0, av = x.maxScore ? (x.avg / x.maxScore) * 100 : 0;
       return `<tr><td class="c-day">${d.md}</td><td>${esc(x.title)}<span class="sub">반 평균 ${fmtScore(x.avg)} · 최고 ${fmtScore(x.top)} · ${x.count}명 응시</span></td><td class="c-score"><strong>${fmtScore(x.score)}</strong><span class="muted">/${fmtScore(x.maxScore)}</span></td><td class="c-bar"><span class="score-bar" title="내 점수 ${fmtScore(x.score)}, 반 평균 ${fmtScore(x.avg)}"><i style="width:${Math.min(100, my)}%"></i><b style="left:${Math.min(100, av)}%"></b></span></td></tr>`;
     }).join('')}</tbody></table><p class="note">막대는 내 점수, 세로선은 반 평균입니다.</p>` : '<p class="empty">아직 시험 점수가 없어요.</p>';
-  box.innerHTML = `${summary}<h2 class="admin-sub">출결 · 과제</h2>${logTable}<h2 class="admin-sub">시험 점수</h2>${scoreTable}`;
+  checks.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  const hwTable = checks.length ? `<table class="tbl rec-tbl hw-tbl"><thead><tr><th>보낸 날</th><th>과제</th><th>틀린 문제</th><th>다시 풀어 맞힘</th></tr></thead><tbody>${checks.slice(0, 30).map((c) => { const d = new Date(c.updatedAt); return `<tr><td class="c-day">${isNaN(d) ? '' : `${d.getMonth() + 1}.${pad(d.getDate())}`}</td><td>${esc(c.title)}</td><td>${c.wrong.length ? `${c.wrong.length}문제<span class="sub">${c.wrong.map(esc).join(', ')}</span>` : '<span class="muted">모두 맞힘</span>'}</td><td>${c.wrong.length ? `${c.fixed.length}/${c.wrong.length}` : '–'}</td></tr>`; }).join('')}</tbody></table>${isParent() ? '' : '<p class="note"><a href="#/wrong/note">오답노트로 가기</a></p>'}` : '<p class="empty">아직 보낸 오답 체크가 없어요.</p>';
+  box.innerHTML = `${summary}<h2 class="admin-sub">출결 · 과제</h2>${logTable}<h2 class="admin-sub">과제 오답 체크</h2>${hwTable}<h2 class="admin-sub">시험 점수</h2>${scoreTable}`;
 }
 const fmtScore = (n) => (n == null || n === '' ? '–' : Number.isInteger(+n) ? String(+n) : (+n).toFixed(1));
 
@@ -1325,12 +1476,12 @@ const fmtScore = (n) => (n == null || n === '' ? '–' : Number.isInteger(+n) ? 
 async function renderMe(_, live) {
   await getClasses();
   const rows = isAdmin()
-    ? `<div><dt>아이디</dt><dd>${esc(authUser.email)}</dd></div><div><dt>권한</dt><dd>관리자</dd></div>`
+    ? `<div><dt>아이디</dt><dd>${esc(ADMIN_ID)}</dd></div><div><dt>권한</dt><dd>관리자</dd></div>`
     : isParent()
       ? `<div><dt>이름</dt><dd>${esc(profile.name)}</dd></div><div><dt>아이디</dt><dd>${esc(profile.userId)}</dd></div><div><dt>자녀</dt><dd>${esc(profile.childName)} 학생</dd></div>`
       : `<div><dt>이름</dt><dd>${esc(profile.name)}</dd></div><div><dt>아이디</dt><dd>${esc(profile.userId)}</dd></div><div><dt>반</dt><dd>${esc(className(profile.code))}</dd></div>`;
   $('#meInfo').innerHTML = `<dl class="cv">${rows}</dl><p class="note">이름이나 ${isParent() ? '연결된 자녀가' : '반이'} 틀렸다면 선생님께 말해 주세요.</p>`;
-  $('#pwUser').value = isAdmin() ? authUser.email : profile.userId;
+  $('#pwUser').value = isAdmin() ? ADMIN_ID : profile.userId;
   const more = $('#meMore');
   const parts = [pushCard(), installCard()];
   if (!isAdmin() && !isParent()) parts.unshift(`<section class="me-card" id="inviteCard"><h2 class="panel-title">학부모 연결</h2>${loading}</section>`);
@@ -1399,7 +1550,7 @@ async function doLogin(e) {
   if (!fb) return toast('서버에 연결하지 못했습니다.');
   const btn = e.target.querySelector('button'); btn.disabled = true;
   try {
-    const cred = await fb.A.signInWithEmailAndPassword(fb.auth, toEmail(id), pw);
+    const cred = await fb.A.signInWithEmailAndPassword(fb.auth, id + EMAIL_DOMAIN, pw);
     authUser = cred.user; profile = await loadProfile(cred.user.uid);
     if (!isIn()) { const net = profileError; await fb.A.signOut(fb.auth); authUser = null; updateHeader(); btn.disabled = false; return toast(net ? '정보를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 로그인해 주세요.' : '가입 정보를 찾을 수 없습니다. 선생님께 문의해 주세요.'); }
     updateHeader(); e.target.reset(); const to = pending || '#/'; pending = null; go(to);
@@ -1602,12 +1753,13 @@ function renderInstall() {
 /* =========================================================
    관리자
    ========================================================= */
-const ADMIN_TABS = [['clinic', '클리닉'], ['record', '수업 기록'], ['exam', '시험 성적'], ['notice', '공지'], ['video', '수업 영상'], ['material', '학습 자료'], ['class', '반 · 입장 코드'], ['student', '학생']];
+const ADMIN_TABS = [['consult', '상담'], ['clinic', '클리닉'], ['record', '수업 기록'], ['wrong', '오답 체크'], ['exam', '시험 성적'], ['notice', '공지'], ['video', '수업 영상'], ['material', '학습 자료'], ['class', '반 · 입장 코드'], ['student', '학생']];
 const editing = {};
 
 async function renderAdmin([tab = 'clinic', sub], live) {
   if (!ADMIN_TABS.some(([k]) => k === tab)) tab = 'clinic';
-  $('#adminTabs').innerHTML = ADMIN_TABS.map(([k, l]) => `<a href="#/admin/${k}"${k === tab ? ' aria-current="page"' : ''}>${l}</a>`).join('');
+  $('#adminTabs').innerHTML = ADMIN_TABS.map(([k, l]) => `<a href="#/admin/${k}"${k === tab ? ' aria-current="page"' : ''}>${l}${k === 'consult' ? '<em class="nav-badge" id="consultTabBadge" hidden></em>' : ''}</a>`).join('');
+  refreshAdminBadge();
   const body = $('#adminBody'); body.innerHTML = loading;
   await getClasses(true);
   if (!live()) return;
@@ -2015,10 +2167,10 @@ async function removeAccount(id) {
       await F.deleteDoc(D('clinics', c.id, 'notes', id)).catch(() => {});
     }));
     // 학습 기록과 질문
-    const [logs, scores, qs] = await Promise.all([
-      all(F.query(C('logs'), F.where('uid', '==', id))), all(F.query(C('scores'), F.where('uid', '==', id))), all(F.query(C('questions'), F.where('uid', '==', id))),
+    const [logs, scores, qs, hc] = await Promise.all([
+      all(F.query(C('logs'), F.where('uid', '==', id))), all(F.query(C('scores'), F.where('uid', '==', id))), all(F.query(C('questions'), F.where('uid', '==', id))), all(F.query(C('hwChecks'), F.where('uid', '==', id))),
     ]);
-    await Promise.all([...logs.map((l) => F.deleteDoc(D('logs', l.id))), ...scores.map((x) => F.deleteDoc(D('scores', x.id)))]);
+    await Promise.all([...logs.map((l) => F.deleteDoc(D('logs', l.id))), ...scores.map((x) => F.deleteDoc(D('scores', x.id))), ...hc.map((x) => F.deleteDoc(D('hwChecks', x.id)))]);
     await Promise.all(qs.map(async (q) => {
       if (q.imageCount) await F.deleteDoc(D('questionImages', q.id)).catch(() => {});
       if (q.answerImageCount) await F.deleteDoc(D('answerImages', q.id)).catch(() => {});
@@ -2081,7 +2233,7 @@ document.addEventListener('click', async (e) => {
   if (zoom) { const lb = $('#lightbox'); lb.querySelector('img').src = zoom.src; lb.hidden = false; return; }
   if (e.target.closest('#lightbox')) { $('#lightbox').hidden = true; return; }
   const pd = e.target.closest('[data-photo-del]');
-  if (pd) { const list = pd.dataset.box === '#aPhotos' ? aDraft : qDraft; list.splice(+pd.dataset.photoDel, 1); drawPhotos(list, pd.dataset.box); return; }
+  if (pd) { const list = pd.dataset.box === '#aPhotos' ? aDraft : pd.dataset.box === '#sPhotos' ? sDraft : qDraft; list.splice(+pd.dataset.photoDel, 1); drawPhotos(list, pd.dataset.box); return; }
   const qd = e.target.closest('[data-qdel]');
   if (qd) { deleteQuestion(qd.dataset.qdel); return; }
   const qf = e.target.closest('[data-qfilter]');
@@ -2125,7 +2277,7 @@ document.addEventListener('click', async (e) => {
     else if (act === 'delExam') { if (!ask('이 시험과 입력한 점수를 모두 삭제할까요? 학생·학부모 화면에서도 사라집니다.')) return; await deleteExam(id); toast('삭제했습니다.'); }
     else if (act === 'delStudent') {
       const isP = a.dataset.role === 'parent';
-      if (!ask(`${a.dataset.name} 님의 계정 정보를 삭제할까요?\n${isP ? '' : '앞으로의 클리닉 예약, 연결된 학부모 계정, 학습 기록과 질문도 함께 지워집니다.\n'}더 이상 로그인해서 이용할 수 없습니다. (로그인 계정 자체는 Firebase 콘솔 → Authentication에서 지워야 합니다)`)) return;
+      if (!ask(`${a.dataset.name} 님의 계정 정보를 삭제할까요?\n${isP ? '' : '앞으로의 클리닉 예약, 연결된 학부모 계정, 학습 기록·오답 체크와 질문도 함께 지워집니다.\n'}더 이상 로그인해서 이용할 수 없습니다. (로그인 계정 자체는 Firebase 콘솔 → Authentication에서 지워야 합니다)`)) return;
       a.disabled = true; await removeAccount(id); toast('삭제했습니다.');
     }
     else return;
@@ -2152,8 +2304,380 @@ document.addEventListener('input', (e) => {
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#lightbox').hidden) $('#lightbox').hidden = true; });
 
+/* =========================================================
+   상담 신청 (로그인 없이 누구나)
+   ========================================================= */
+const GRADES = ['중1', '중2', '중3', '고1', '고2', '고3', 'N수', '기타'];
+const CONSULT_STATUS = [['new', '새 신청'], ['contacted', '연락함'], ['enrolled', '등록'], ['closed', '종료']];
+const PHONE_RE = /^01[016789]-\d{3,4}-\d{4}$/;
+const fmtPhone = (s) => { const d = String(s || '').replace(/\D/g, ''); return d.length === 11 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : d.length === 10 ? `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : String(s || '').trim(); };
+const plainText = (s) => esc(s).replace(/\n/g, '<br>');
+const statBox = (label, big, sub) => `<div class="stat"><span class="stat-label">${label}</span><span class="stat-big">${big}</span><span class="stat-sub">${sub}</span></div>`;
+
+async function renderConsult() {
+  $('#consultForm').hidden = false; $('#consultDone').hidden = true;
+  if (fb) await getClasses();
+  const s = $('#cClass'), cur = s.value;
+  s.innerHTML = `<option value="">아직 잘 모르겠어요</option>${(classCache || []).map((c) => `<option>${esc(c.name)}</option>`).join('')}`;
+  s.value = cur;
+}
+
+function consultDone(d) {
+  $('#consultForm').hidden = true;
+  const box = $('#consultDone'); box.hidden = false;
+  box.innerHTML = `<div class="done-card"><p class="done-mark" aria-hidden="true">✓</p><h2>상담 신청이 접수되었어요</h2>
+    <p><strong>${esc(d.name)}</strong> 학생${d.school ? ` (${esc(d.school)} ${esc(d.grade)})` : ''}의 신청을 받았습니다.<br>확인 후 <strong>${esc(d.phone)}</strong>(으)로 연락드릴게요.</p>
+    <p class="note">연락이 늦어지면 아래 전화번호로 문의해 주세요.</p>
+    <div class="hero-cta"><a class="btn btn-line" href="#/">처음 화면으로</a><a class="btn btn-line" href="#/classes">수업 안내 보기</a></div></div>`;
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function submitConsult(e) {
+  e.preventDefault();
+  const f = e.target, v = (sel) => $(sel).value.trim();
+  const d = { who: f.querySelector('[name=cWho]:checked')?.value === 'parent' ? 'parent' : 'student', name: v('#cName'), school: v('#cSchool'), grade: v('#cGrade'), phone: fmtPhone(v('#cPhone')), classWish: v('#cClass'), contactTime: v('#cTime'), message: v('#cMsg'), agree: $('#cAgree').checked, status: 'new' };
+  if (f.querySelector('[name=website]').value) { consultDone(d); return; }   // 자동 등록 프로그램
+  if (!d.name) return toast('학생 이름을 적어 주세요.');
+  if (!d.school || !d.grade) return toast('학교와 학년을 알려 주세요.');
+  if (!PHONE_RE.test(d.phone)) return toast('연락처를 010-1234-5678처럼 적어 주세요.');
+  if (!d.agree) return toast('개인정보 수집·이용에 동의해야 신청할 수 있어요.');
+  if (Date.now() - (+lsGet('kh_consult_at') || 0) < 60000) return toast('방금 신청하셨어요. 1분 뒤에 다시 시도해 주세요.');
+  if (!fb) return toast('지금은 신청서를 보낼 수 없어요. 전화로 문의해 주세요.');
+  const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = '보내는 중…';
+  try {
+    await fb.F.setDoc(D('consults', newId('c')), { ...d, createdAt: fb.F.serverTimestamp() });
+    lsSet('kh_consult_at', String(Date.now()));
+    f.reset(); consultDone(d);
+  } catch (err) { toast(fbError(err)); }
+  btn.disabled = false; btn.textContent = '상담 신청하기';
+}
+
+async function refreshAdminBadge() {
+  if (!fb || !isAdmin()) return;
+  let n = 0;
+  try { n = (await all(fb.F.query(C('consults'), fb.F.where('status', '==', 'new')))).length; } catch { /* */ }
+  ['#adminBadge', '#consultTabBadge'].forEach((s) => { const b = $(s); if (b) { b.textContent = n; b.hidden = !n; } });
+}
+
+/* ---- 관리: 상담 ---- */
+let consultFilter = 'open';
+adminTabs.consult = async (body, live) => {
+  const list = (await all(C('consults'))).map((x) => ({ ...x, _t: tsDate(x.createdAt) })).sort((a, b) => (b._t || 0) - (a._t || 0));
+  if (!live()) return;
+  const open = list.filter((x) => x.status === 'new' || x.status === 'contacted'), shown = consultFilter === 'open' ? open : list;
+  const old = list.filter((x) => x._t && Date.now() - x._t.getTime() > 365 * 864e5);
+  const item = (x) => `<div class="admin-item consult-item${x.status === 'new' ? ' is-new' : ''}">
+      <div class="admin-item-head"><strong>${x.status === 'new' ? '<span class="tag">새 신청</span>' : ''}${esc(x.name)} <span class="muted">${esc(x.school)} ${esc(x.grade)} · ${x.who === 'parent' ? '학부모가 신청' : '학생이 신청'}</span></strong><time class="admin-date">${x._t ? fmtDT(x._t) : ''}</time></div>
+      <p class="consult-line"><a href="tel:${esc(String(x.phone).replace(/\D/g, ''))}">${esc(x.phone)}</a>${x.contactTime ? `<span class="muted">${esc(x.contactTime)}</span>` : ''}${x.classWish ? `<span class="muted">관심 반: ${esc(x.classWish)}</span>` : ''}</p>
+      ${x.message ? `<p class="consult-msg">${plainText(x.message)}</p>` : ''}
+      <div class="consult-ctl"><select data-cstatus="${esc(x.id)}" aria-label="진행 상태">${CONSULT_STATUS.map(([k, l]) => `<option value="${k}"${k === x.status ? ' selected' : ''}>${l}</option>`).join('')}</select>
+        <input data-cmemo="${esc(x.id)}" maxlength="200" value="${esc(x.memo || '')}" placeholder="메모 (선생님만 봐요)"><button class="btn btn-sm btn-line" data-csave="${esc(x.id)}">메모 저장</button><button class="link-danger" data-cdel="${esc(x.id)}">삭제</button></div>
+    </div>`;
+  body.innerHTML = `<div class="seg-tabs"><a href="#/admin/consult" data-cfilter="open"${consultFilter === 'open' ? ' aria-current="page"' : ''}>진행 중 ${open.length}</a><a href="#/admin/consult" data-cfilter="all"${consultFilter === 'all' ? ' aria-current="page"' : ''}>전체 ${list.length}</a></div>
+    ${shown.length ? shown.map(item).join('') : `<p class="empty">${consultFilter === 'open' ? '진행 중인 상담 신청이 없어요.' : '아직 상담 신청이 없어요.'}</p>`}
+    <p class="note">메인 화면의 [상담 신청]으로 들어온 신청서입니다. 연락한 뒤 상태를 바꿔 두세요. 연락처가 들어 있으니 상담이 끝나고 1년이 지난 신청은 지워 주세요.${old.length ? ` <button class="link-danger" data-cold>1년 지난 신청 ${old.length}건 삭제</button>` : ''}</p>`;
+  refreshAdminBadge();
+};
+
+/* =========================================================
+   오답 체크 · 오답노트
+   선생님이 과제(문항 번호)를 등록 → 학생이 틀린 번호를 눌러 보냄
+   → 선생님은 문항별 오답 집계, 학생은 그 번호의 풀이를 바로 봄
+   ========================================================= */
+const HW_MAX = 200;
+function parseNumbers(spec) {
+  const toks = String(spec || '').replace(/\s*([-~])\s*/g, '$1').split(/[\s,]+/).filter(Boolean), out = [];
+  for (const tok of toks) {
+    const m = tok.match(/^(.*?)(\d+)[-~](.*?)(\d+)$/);
+    if (m && (m[3] === '' || m[3] === m[1])) {
+      const a = +m[2], b = +m[4];
+      if (b < a) throw `번호 범위를 확인해 주세요: ${tok}`;
+      if (b - a >= HW_MAX) throw `한 과제는 ${HW_MAX}문항까지 등록할 수 있어요.`;
+      for (let i = a; i <= b; i++) out.push(m[1] + i);
+    } else out.push(tok);
+  }
+  const uniq = [...new Set(out)];
+  if (!uniq.length) throw '문항 번호를 적어 주세요.';
+  if (uniq.length > HW_MAX) throw `한 과제는 ${HW_MAX}문항까지 등록할 수 있어요.`;
+  const bad = uniq.find((x) => x.length > 12); if (bad) throw `번호가 너무 길어요: ${bad}`;
+  return uniq;
+}
+const hwSort = (a, b) => (b.open ? 1 : 0) - (a.open ? 1 : 0) || String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+const leftOf = (c) => (c?.wrong || []).filter((n) => !(c.fixed || []).includes(n));
+const dueLabel = (d) => { if (!d) return ''; const x = dayInfo(d); return `${x.md}(${x.wd[0]})까지`; };
+let wDraft = null, wDraftFor = '', wSaved = null, wHw = null, qPrefill = '';
+
+async function renderWrong([id, focus], live) {
+  const box = $('#wrongBody'); box.innerHTML = loading;
+  await getClasses();
+  if (id && id !== 'note') return renderWrongDetail(id, live, focus);
+  const F = fb.F, uid = authUser.uid;
+  const [hws, checks] = await Promise.all([
+    all(F.query(C('hw'), F.where('classId', '==', profile.code || ''))),
+    all(F.query(C('hwChecks'), F.where('uid', '==', uid))),
+  ]);
+  if (!live()) return;
+  hws.sort(hwSort);
+  const byHw = {}; checks.forEach((c) => (byHw[c.hwId] = c));
+  const left = checks.reduce((n, c) => n + leftOf(c).length, 0);
+  const tabs = `<div class="seg-tabs"><a href="#/wrong"${id ? '' : ' aria-current="page"'}>과제 ${hws.length}</a><a href="#/wrong/note"${id ? ' aria-current="page"' : ''}>오답노트${left ? ` ${left}` : ''}</a></div>`;
+  if (id === 'note') { box.innerHTML = tabs + wrongNote(checks, hws); return; }
+  const row = (h) => {
+    const c = byHw[h.id], l = leftOf(c).length;
+    const [k, t] = !c ? (h.open ? ['todo', '미제출'] : ['off', '마감']) : !c.wrong.length ? ['done', '모두 맞힘'] : l ? ['wrong', `오답 ${l}`] : ['done', '오답 해결'];
+    return `<li><a href="#/wrong/${esc(h.id)}"><span class="hw-state s-${k}">${t}</span><span class="b-title">${esc(h.title)}<span class="sub">${h.numbers.length}문항${h.due ? ` · ${dueLabel(h.due)}` : ''}${h.open ? '' : ' · 마감'}</span></span><span class="b-date">${c ? '보냄' : ''}</span></a></li>`;
+  };
+  box.innerHTML = tabs + (hws.length ? `<ol class="board qna-board hw-board">${hws.map(row).join('')}</ol>` : '<p class="empty">아직 등록된 과제가 없어요. 선생님이 과제를 올리면 여기에 보여요.</p>');
+}
+
+function wrongNote(checks, hws) {
+  const hw = {}; hws.forEach((h) => (hw[h.id] = h));
+  const groups = checks.map((c) => ({ c, left: leftOf(c) })).filter((g) => g.left.length).sort((a, b) => String(b.c.updatedAt).localeCompare(String(a.c.updatedAt)));
+  const fixed = checks.reduce((n, c) => n + (c.fixed || []).length, 0);
+  if (!groups.length) return `<p class="empty">${checks.length ? '남은 오답이 없어요. 잘했어요!' : '과제에서 틀린 번호를 보내면 여기에 모여요.'}</p>`;
+  return `<p class="note wn-lead">아직 다시 풀지 않은 문제입니다. 번호를 누르면 풀이로 갑니다.${fixed ? ` 지금까지 다시 풀어서 맞힌 문제는 ${fixed}개예요.` : ''}</p>
+    ${groups.map(({ c, left }) => { const h = hw[c.hwId]; return `<section class="note-group"><h3><a href="#/wrong/${esc(c.hwId)}">${esc(h?.title || c.title)}</a><span class="muted">${left.length}문제</span></h3>
+      <div class="pen-nums">${left.map((n) => `<a class="pen-num" href="#/wrong/${esc(c.hwId)}/${h ? h.numbers.indexOf(n) : ''}">${esc(n)}</a>`).join('')}</div></section>`; }).join('')}`;
+}
+
+async function renderWrongDetail(id, live, focus) {
+  const box = $('#wrongBody'), uid = authUser.uid;
+  let h = null; try { h = await one('hw', id); } catch { /* 다른 반 과제 */ }
+  const c = h ? await one('hwChecks', `${id}_${uid}`).catch(() => null) : null;
+  if (!live()) return;
+  if (!h) { box.innerHTML = '<a class="back" href="#/wrong">← 과제 목록</a><p class="empty">볼 수 없거나 지워진 과제입니다.</p>'; return; }
+  if (wDraftFor !== id || !wDraft) { wDraft = new Set(c?.wrong || []); wDraftFor = id; }
+  wSaved = c; wHw = h;
+  const solSet = new Set(h.sols || []), sols = {};
+  await Promise.all((c?.wrong || []).filter((n) => solSet.has(n)).map(async (n) => { const s = await one('hwSols', `${id}_${h.numbers.indexOf(n)}`).catch(() => null); if (s) sols[n] = s; }));
+  if (!live()) return;
+  const fixed = new Set(c?.fixed || []), left = leftOf(c).length;
+  const card = (n) => { const s = sols[n], fx = fixed.has(n), i = h.numbers.indexOf(n); return `<article class="wcard${fx ? ' fixed' : ''}" id="wc-${i}">
+      <div class="wcard-head"><span class="pen-num">${esc(n)}</span>${fx ? '<span class="wcard-ok">다시 풀어서 맞힘</span>' : ''}</div>
+      ${s ? `<div class="wsol"><p class="wsol-label">선생님 풀이</p>${s.text ? `<div class="post-body">${richText(s.text)}</div>` : ''}${photoStrip(s.images)}${s.video ? `<p><a class="btn btn-line btn-sm" href="${esc(s.video)}" target="_blank" rel="noopener">풀이 영상 보기</a></p>` : ''}</div>` : '<p class="wsol-none">아직 올라온 풀이가 없어요. 다시 풀어 보고, 막히면 질문해 주세요.</p>'}
+      <div class="wcard-act"><button class="btn btn-sm${fx ? ' btn-line' : ''}" data-wfix="${esc(n)}">${fx ? '다시 오답으로' : '다시 풀어서 맞혔어요'}</button><button class="link-btn" data-wask="${esc(n)}">이 문제 질문하기</button></div>
+    </article>`; };
+  box.innerHTML = `<a class="back" href="#/wrong">← 과제 목록</a>
+    <header class="post-head"><p class="post-kicker">${esc(className(h.classId))}${h.due ? ` · ${dueLabel(h.due)}` : ''}${h.open ? '' : ' · 마감'}</p><h2>${esc(h.title)}</h2><time>${h.numbers.length}문항${c ? ` · 보낸 시각 ${fmtDT(new Date(c.updatedAt))}` : ' · 아직 안 보냄'}</time></header>
+    <p class="note wn-lead">${h.open ? '채점한 뒤 <strong>틀린 문제 번호</strong>를 누르세요. 다시 누르면 취소돼요.' : '마감된 과제라 번호를 더 바꿀 수 없어요.'}</p>
+    <div class="num-grid" role="group" aria-label="틀린 문제 고르기">${h.numbers.map((n) => `<button type="button" class="num${wDraft.has(n) ? ' on' : ''}" data-wn="${esc(n)}" aria-pressed="${wDraft.has(n)}"${h.open ? '' : ' disabled'}>${esc(n)}</button>`).join('')}</div>
+    ${h.open ? '<div class="wbar" id="wBar" hidden></div>' : ''}
+    ${c ? `<h2 class="admin-sub wn-sub">내 오답 ${c.wrong.length ? `<span>${c.wrong.length}문제 중 ${left}문제 남음</span>` : ''}</h2>${c.wrong.length ? c.wrong.map(card).join('') : '<p class="empty">모두 맞혔다고 보냈어요. 잘했어요!</p>'}` : ''}`;
+  updateWBar();
+  if (focus !== undefined && focus !== '') requestAnimationFrame(() => document.getElementById(`wc-${focus}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+}
+
+function updateWBar() {
+  const bar = $('#wBar'); if (!bar || !wDraft) return;
+  const n = wDraft.size, saved = wSaved?.wrong || [];
+  const same = !!wSaved && saved.length === n && saved.every((x) => wDraft.has(x));
+  bar.hidden = same;
+  bar.innerHTML = `<span>틀린 문제 <strong>${n}</strong>개${n ? `<span class="muted"> · ${[...wHw.numbers].filter((x) => wDraft.has(x)).slice(0, 6).map(esc).join(', ')}${n > 6 ? ' …' : ''}</span>` : ''}</span><button class="btn" data-wsend>${wSaved ? '고친 내용 다시 보내기' : n ? '선생님께 보내기' : '모두 맞혔어요 · 보내기'}</button>`;
+}
+
+async function sendCheck(btn) {
+  const id = wDraftFor, uid = authUser.uid; btn.disabled = true;
+  try {
+    const h = await one('hw', id); if (!h) throw '지워진 과제입니다.';
+    if (!h.open) throw '마감된 과제예요.';
+    const wrong = h.numbers.filter((n) => wDraft.has(n)), fixed = (wSaved?.fixed || []).filter((n) => wrong.includes(n)), now = new Date().toISOString();
+    await fb.F.setDoc(D('hwChecks', `${id}_${uid}`), { hwId: id, uid, classId: profile.code || '', name: profile.name, title: h.title, wrong, fixed, submittedAt: wSaved?.submittedAt || now, updatedAt: now });
+    toast(wrong.length ? `틀린 문제 ${wrong.length}개를 선생님께 보냈어요.` : '모두 맞혔다고 보냈어요. 잘했어요!');
+    wDraft = null; await renderWrongDetail(id, () => true);
+  } catch (err) { toast(fbError(err)); btn.disabled = false; }
+}
+
+async function toggleFixed(n, btn) {
+  const c = wSaved; if (!c) return; btn.disabled = true;
+  try {
+    const fixed = c.fixed.includes(n) ? c.fixed.filter((x) => x !== n) : c.wrong.filter((x) => x === n || c.fixed.includes(x));
+    await fb.F.updateDoc(D('hwChecks', `${c.hwId}_${c.uid}`), { fixed, updatedAt: new Date().toISOString() });
+    if (fixed.includes(n)) toast(`${n}번 해결! 오답노트에서 뺐어요.`);
+    await renderWrongDetail(c.hwId, () => true, String(wHw.numbers.indexOf(n)));
+  } catch (err) { toast(fbError(err)); btn.disabled = false; }
+}
+
+/* ---- 관리: 오답 체크 ---- */
+let hwClass = '', hwSel = null, hwCur = null, sDraft = [];
+adminTabs.wrong = async (body, live, hwId) => {
+  if (!classCache.length) { body.innerHTML = needClasses(); return; }
+  if (hwId) return hwAdminDetail(body, live, hwId);
+  hwSel = null;
+  const list = (await all(C('hw'))).sort(hwSort);
+  if (!live()) return;
+  const shown = hwClass ? list.filter((h) => h.classId === hwClass) : list;
+  body.innerHTML = `<div class="admin-grid">
+    <form class="form panel" id="hwForm">
+      <h2 class="panel-title">새 과제</h2>
+      <div class="field"><label for="hwClassSel">반</label><select id="hwClassSel">${classOptions(hwClass)}</select></div>
+      <div class="field"><label for="hwTitle">과제 이름</label><input id="hwTitle" maxlength="60" placeholder="예: 쎈 공통수학2 3단원 B단계" required></div>
+      <div class="field"><label for="hwNums">문항 번호</label><textarea id="hwNums" rows="3" placeholder="예: 1-30, 45, 서술1-3"></textarea><small id="hwPreview" class="field-msg" aria-live="polite">쉼표로 나누고, 이어지는 번호는 1-30처럼 적어요.</small></div>
+      <div class="field"><label for="hwDue">마감일 (선택)</label><input type="date" id="hwDue"></div>
+      <label class="check"><input type="checkbox" id="hwNotify" checked> 그 반 학생에게 폰 알림 보내기</label>
+      <button class="btn" type="submit">과제 등록</button>
+      <p class="note">풀이는 등록한 뒤 결과 화면에서 번호를 눌러 올릴 수 있어요. 풀이는 <strong>그 번호를 틀렸다고 보낸 학생에게만</strong> 보입니다.</p>
+    </form>
+    <div>
+      <div class="toolbar"><select id="hwFilter" aria-label="반 고르기"><option value="">전체 반</option>${classOptions(hwClass)}</select><span class="muted">${shown.length}개</span></div>
+      ${shown.map((h) => `<div class="admin-item"><div class="admin-item-head"><strong>${h.open ? '' : '<span class="tag">마감</span>'}${esc(h.title)}</strong><time class="admin-date">${h.due ? `${fmtDate(h.due)} 마감` : ''}</time></div><p class="admin-names">${esc(className(h.classId))} · ${h.numbers.length}문항 · 풀이 ${(h.sols || []).length}개</p><div class="admin-actions"><a class="link-btn" href="#/admin/wrong/${esc(h.id)}">결과 · 풀이</a></div></div>`).join('') || '<p class="empty">아직 등록한 과제가 없어요.</p>'}
+    </div>
+  </div>`;
+};
+
+async function saveHw(f) {
+  const title = $('#hwTitle').value.trim(), classId = $('#hwClassSel').value;
+  if (!title) return toast('과제 이름을 적어 주세요.');
+  let numbers; try { numbers = parseNumbers($('#hwNums').value); } catch (m) { return toast(m); }
+  const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+  try {
+    const id = newId('h'); hwClass = classId;
+    await fb.F.setDoc(D('hw', id), { classId, title, due: $('#hwDue').value || '', numbers, sols: [], open: true, notify: $('#hwNotify').checked, createdAt: new Date().toISOString() });
+    toast(`과제를 등록했어요. ${numbers.length}문항`); go(`#/admin/wrong/${id}`);
+  } catch (err) { toast(fbError(err)); btn.disabled = false; }
+}
+
+async function hwAdminDetail(body, live, hwId) {
+  const F = fb.F;
+  const [h, users, checks] = await Promise.all([one('hw', hwId), getUsers(true), all(F.query(C('hwChecks'), F.where('hwId', '==', hwId)))]);
+  if (!live()) return;
+  if (!h) { body.innerHTML = '<a class="back" href="#/admin/wrong">← 과제 목록</a><p class="empty">지워진 과제입니다.</p>'; return; }
+  const studs = studentsOf(users, h.classId), got = {}; checks.forEach((c) => (got[c.uid] = c));
+  const extra = checks.filter((c) => !studs.some((u) => u.id === c.uid)).map((c) => ({ id: c.uid, name: c.name }));
+  const rows = [...studs, ...extra], missing = studs.filter((u) => !got[u.id]);
+  const cnt = {}, who = {}; h.numbers.forEach((n) => { cnt[n] = 0; who[n] = []; });
+  checks.forEach((c) => c.wrong.forEach((n) => { if (n in cnt) { cnt[n]++; who[n].push({ name: c.name, fixed: c.fixed.includes(n) }); } }));
+  const total = checks.length, pct = (n) => (total ? Math.round((cnt[n] / total) * 100) : 0);
+  const top = h.numbers.filter((n) => cnt[n]).sort((a, b) => cnt[b] - cnt[a]).slice(0, 8);
+  const avgWrong = total ? (checks.reduce((s, c) => s + c.wrong.length, 0) / total).toFixed(1) : '–';
+  const solSet = new Set(h.sols || []);
+  hwCur = { h, cnt, who, total };
+  body.innerHTML = `<a class="back" href="#/admin/wrong">← 과제 목록</a>
+    <div class="hw-head"><h2 class="panel-title">${esc(h.title)} <span class="muted">${esc(className(h.classId))} · ${h.numbers.length}문항${h.due ? ` · ${fmtDate(h.due)} 마감` : ''}${h.open ? '' : ' · 마감됨'}</span></h2>
+      <div class="admin-actions"><button class="btn btn-sm btn-line" data-hwopen="${h.open ? '0' : '1'}">${h.open ? '제출 마감하기' : '다시 열기'}</button><button class="link-danger" data-hwdel>과제 삭제</button></div></div>
+    <div class="stats">${statBox('제출', `${total}<small>/${studs.length}명</small>`, missing.length ? `미제출 ${missing.length}명` : studs.length ? '모두 제출' : '반에 학생 없음')}${statBox('1인당 오답', avgWrong, '평균 문항 수')}${statBox('가장 많이 틀린 문제', top[0] ? esc(top[0]) : '–', top[0] ? `${cnt[top[0]]}명 · ${pct(top[0])}%` : '아직 없음')}</div>
+    ${missing.length ? `<p class="admin-names hw-missing">미제출: ${missing.map((u) => esc(u.name)).join(', ')}</p>` : ''}
+    ${top.length ? `<h2 class="admin-sub">많이 틀린 문제 <span>수업·클리닉에서 먼저 다뤄 보세요</span></h2><ol class="top-list">${top.map((n) => `<li><button class="link-btn" data-hwn="${h.numbers.indexOf(n)}">${esc(n)}</button><span class="top-bar"><i style="width:${pct(n)}%"></i></span><span class="muted">${cnt[n]}명 · ${pct(n)}%</span>${solSet.has(n) ? '<span class="sol-dot">풀이 있음</span>' : ''}</li>`).join('')}</ol>` : ''}
+    <h2 class="admin-sub">문항별 오답 <span>번호를 누르면 틀린 학생과 풀이 등록 칸이 열려요</span></h2>
+    <div class="num-grid heat">${h.numbers.map((n, i) => `<button type="button" class="num${solSet.has(n) ? ' has-sol' : ''}${total && cnt[n] / total >= 0.5 ? ' hot' : ''}${i === hwSel ? ' sel' : ''}" data-hwn="${i}" style="--r:${total ? (cnt[n] / total).toFixed(2) : 0}" aria-label="${esc(n)}번, ${cnt[n]}명 틀림${solSet.has(n) ? ', 풀이 있음' : ''}">${esc(n)}${cnt[n] ? `<em>${cnt[n]}</em>` : ''}</button>`).join('')}</div>
+    <p class="note">색이 진할수록 많이 틀린 문제, 숫자는 틀린 학생 수, 밑줄은 풀이를 올린 문제입니다.</p>
+    <div id="hwPanel"></div>
+    <h2 class="admin-sub">학생별</h2>
+    ${rows.length ? `<table class="tbl rec-tbl hw-tbl"><thead><tr><th>학생</th><th>오답</th><th>틀린 번호 <span class="muted">(흐린 번호는 다시 풀어서 맞힘)</span></th></tr></thead><tbody>${rows.map((u) => { const c = got[u.id]; return `<tr><td><strong>${esc(u.name)}</strong></td><td>${c ? c.wrong.length : '<span class="muted">미제출</span>'}</td><td class="c-memo">${c ? c.wrong.map((n) => `<span class="${c.fixed.includes(n) ? 'nfix' : 'nwrong'}">${esc(n)}</span>`).join(' ') || '<span class="muted">모두 맞힘</span>' : ''}</td></tr>`; }).join('')}</tbody></table>` : '<p class="empty">이 반에 가입한 학생이 없어요.</p>'}`;
+  if (hwSel != null && hwSel < h.numbers.length) await openHwPanel(hwSel, false);
+}
+
+async function openHwPanel(i, scroll = true) {
+  const { h, cnt, who } = hwCur, n = h.numbers[i]; hwSel = i;
+  document.querySelectorAll('.num-grid.heat .num').forEach((b) => b.classList.toggle('sel', +b.dataset.hwn === i));
+  const panel = $('#hwPanel'); panel.innerHTML = loading;
+  const sol = (h.sols || []).includes(n) ? await one('hwSols', `${h.id}_${i}`).catch(() => null) : null;
+  sDraft = sol?.images ? [...sol.images] : [];
+  panel.innerHTML = `<div class="panel hw-panel"><h3 class="panel-title">${esc(n)}번 <span class="muted">${cnt[n]}명 틀림</span></h3>
+    <p class="admin-names">${who[n].length ? who[n].map((w) => `${esc(w.name)}${w.fixed ? ' <span class="muted">(다시 맞힘)</span>' : ''}`).join(', ') : '틀렸다고 보낸 학생이 없어요.'}</p>
+    <form class="form" id="solForm" data-i="${i}">
+      <div class="field"><label for="sText">풀이 메모</label><textarea id="sText" rows="3" maxlength="2000" placeholder="핵심 아이디어, 놓치기 쉬운 조건 등">${esc(sol?.text || '')}</textarea></div>
+      <div class="field"><span class="label">풀이 사진 (최대 ${IMG_MAX}장)</span><div class="photo-pick" id="sPhotos"></div><label class="btn btn-line btn-sm photo-add" for="sFile">사진 추가</label><input type="file" id="sFile" accept="image/*" multiple hidden></div>
+      <div class="field"><label for="sVideo">풀이 영상 링크 (선택)</label><input id="sVideo" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://youtu.be/… (시작 시간이 들어간 링크도 돼요)" value="${esc(sol?.video || '')}"></div>
+      <div class="rec-save"><button class="btn" type="submit">${sol ? '풀이 저장' : '풀이 올리기'}</button>${sol ? '<button type="button" class="link-danger" data-soldel>풀이 삭제</button>' : ''}</div>
+      <p class="note">이 번호를 틀렸다고 보낸 학생에게만 보여요. 나중에 틀렸다고 보내는 학생에게도 바로 보입니다.</p>
+    </form></div>`;
+  drawPhotos(sDraft, '#sPhotos');
+  if (scroll) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function saveSol(f) {
+  const i = +f.dataset.i, { h } = hwCur, n = h.numbers[i], text = $('#sText').value.trim(), video = $('#sVideo').value.trim();
+  if (video && !/^https:\/\/[^\s"'<>]+$/.test(video)) return toast('영상 링크는 https://로 시작하는 주소를 붙여 넣어 주세요.');
+  if (!text && !sDraft.length && !video) return toast('풀이 메모, 사진, 영상 링크 중 하나는 넣어 주세요.');
+  const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+  try {
+    const cur = await one('hw', h.id); if (!cur) throw '지워진 과제입니다.';
+    const sols = cur.numbers.filter((x) => x === n || (cur.sols || []).includes(x));
+    const b = fb.F.writeBatch(fb.db);
+    b.set(D('hwSols', `${h.id}_${i}`), { hwId: h.id, n, text, images: sDraft, video, updatedAt: new Date().toISOString() });
+    b.update(D('hw', h.id), { sols });
+    await b.commit();
+    toast(`${n}번 풀이를 올렸어요.`); await rerenderAdmin();
+  } catch (err) { toast(String(err?.message || '').includes('exceeds') ? '사진 용량이 너무 커요. 사진 수를 줄여 주세요.' : fbError(err)); btn.disabled = false; }
+}
+
+async function deleteSol() {
+  const { h } = hwCur, i = hwSel, n = h.numbers[i];
+  if (!confirm(`${n}번 풀이를 삭제할까요?`)) return;
+  const cur = await one('hw', h.id); if (!cur) return;
+  const b = fb.F.writeBatch(fb.db);
+  b.delete(D('hwSols', `${h.id}_${i}`));
+  b.update(D('hw', h.id), { sols: (cur.sols || []).filter((x) => x !== n) });
+  await b.commit(); toast('풀이를 삭제했어요.');
+}
+
+async function deleteHw(id) {
+  const F = fb.F, h = await one('hw', id); if (!h) return;
+  const checks = await all(F.query(C('hwChecks'), F.where('hwId', '==', id)));
+  const refs = [...checks.map((c) => D('hwChecks', c.id)), ...(h.sols || []).map((n) => D('hwSols', `${id}_${h.numbers.indexOf(n)}`)), D('hw', id)];
+  for (let k = 0; k < refs.length; k += 400) { const b = F.writeBatch(fb.db); refs.slice(k, k + 400).forEach((r) => b.delete(r)); await b.commit(); }
+}
+
+/* ---- v5 이벤트 ---- */
+document.addEventListener('click', async (e) => {
+  const t = e.target;
+  const wn = t.closest('[data-wn]');
+  if (wn) {
+    if (!wDraft) return;
+    const n = wn.dataset.wn; if (wDraft.has(n)) wDraft.delete(n); else wDraft.add(n);
+    wn.classList.toggle('on', wDraft.has(n)); wn.setAttribute('aria-pressed', wDraft.has(n)); updateWBar(); return;
+  }
+  const ws = t.closest('[data-wsend]'); if (ws) { sendCheck(ws); return; }
+  const wf = t.closest('[data-wfix]'); if (wf) { toggleFixed(wf.dataset.wfix, wf); return; }
+  const wa = t.closest('[data-wask]'); if (wa) { qPrefill = `${wHw?.title || ''} ${wa.dataset.wask}번`.trim(); go('#/qna/new'); return; }
+  const cf = t.closest('[data-cfilter]'); if (cf) { e.preventDefault(); consultFilter = cf.dataset.cfilter; rerenderAdmin(); return; }
+  if (!isAdmin()) return;
+  try {
+    const cs = t.closest('[data-csave]');
+    if (cs) { const id = cs.dataset.csave, memo = document.querySelector(`[data-cmemo="${CSS.escape(id)}"]`).value.trim(); await fb.F.updateDoc(D('consults', id), { memo, updatedAt: new Date().toISOString() }); toast('메모를 저장했어요.'); return; }
+    const cd = t.closest('[data-cdel]');
+    if (cd) { if (!confirm('이 상담 신청을 삭제할까요? 되돌릴 수 없어요.')) return; await fb.F.deleteDoc(D('consults', cd.dataset.cdel)); toast('삭제했어요.'); await rerenderAdmin(); return; }
+    if (t.closest('[data-cold]')) {
+      const old = (await all(C('consults'))).filter((x) => { const d = tsDate(x.createdAt); return d && Date.now() - d.getTime() > 365 * 864e5; });
+      if (!old.length || !confirm(`1년이 지난 상담 신청 ${old.length}건을 삭제할까요? 되돌릴 수 없어요.`)) return;
+      await Promise.all(old.map((x) => fb.F.deleteDoc(D('consults', x.id)))); toast(`${old.length}건을 삭제했어요.`); await rerenderAdmin(); return;
+    }
+    const hn = t.closest('[data-hwn]'); if (hn && hwCur) { await openHwPanel(+hn.dataset.hwn); return; }
+    const ho = t.closest('[data-hwopen]');
+    if (ho && hwCur) { await fb.F.updateDoc(D('hw', hwCur.h.id), { open: ho.dataset.hwopen === '1' }); toast(ho.dataset.hwopen === '1' ? '다시 열었어요. 학생이 번호를 고칠 수 있어요.' : '마감했어요. 학생은 번호를 더 바꿀 수 없고, 풀이는 계속 볼 수 있어요.'); await rerenderAdmin(); return; }
+    if (t.closest('[data-hwdel]') && hwCur) {
+      if (!confirm('이 과제를 삭제할까요? 학생들이 보낸 오답 기록과 올린 풀이도 모두 지워집니다.')) return;
+      await deleteHw(hwCur.h.id); hwCur = null; toast('삭제했어요.'); go('#/admin/wrong'); return;
+    }
+    if (t.closest('[data-soldel]') && hwCur) { await deleteSol(); await rerenderAdmin(); return; }
+  } catch (err) { toast(fbError(err)); }
+});
+document.addEventListener('change', async (e) => {
+  const t = e.target;
+  if (t.matches?.('[data-cstatus]') && isAdmin()) {
+    try { await fb.F.updateDoc(D('consults', t.dataset.cstatus), { status: t.value, updatedAt: new Date().toISOString() }); toast(`'${CONSULT_STATUS.find(([k]) => k === t.value)[1]}'(으)로 바꿨어요.`); t.closest('.consult-item')?.classList.toggle('is-new', t.value === 'new'); refreshAdminBadge(); }
+    catch (err) { toast(fbError(err)); }
+    return;
+  }
+  if (t.id === 'hwFilter') { hwClass = t.value; rerenderAdmin(); return; }
+  if (t.id === 'sFile') { const files = [...t.files]; t.value = ''; await addPhotos(files, sDraft, '#sPhotos'); }
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id !== 'hwNums') return;
+  const out = $('#hwPreview'); if (!out) return;
+  if (!e.target.value.trim()) { out.textContent = '쉼표로 나누고, 이어지는 번호는 1-30처럼 적어요.'; out.classList.remove('bad'); return; }
+  try { const l = parseNumbers(e.target.value); out.textContent = `${l.length}문항: ${l.slice(0, 8).join(', ')}${l.length > 8 ? ` … ${l[l.length - 1]}` : ''}`; out.classList.remove('bad'); }
+  catch (m) { out.textContent = String(m); out.classList.add('bad'); }
+});
+document.addEventListener('submit', (e) => {
+  if (e.target.id === 'hwForm') { e.preventDefault(); if (isAdmin()) saveHw(e.target); }
+  else if (e.target.id === 'solForm') { e.preventDefault(); if (isAdmin()) saveSol(e.target); }
+});
+$('#consultForm').addEventListener('submit', submitConsult);
+$('#cPhone').addEventListener('blur', (e) => { const v = fmtPhone(e.target.value); if (PHONE_RE.test(v)) e.target.value = v; });
+
 /* ---------- 시작 ---------- */
-const renderers = { home: renderHome, notice: renderNotice, videos: renderVideos, materials: renderMaterials, clinic: renderClinic, qna: renderQna, record: renderRecord, me: renderMe, admin: renderAdmin, signup: renderSignup, install: renderInstall };
+const renderers = { home: renderHome, notice: renderNotice, videos: renderVideos, materials: renderMaterials, clinic: renderClinic, qna: renderQna, wrong: renderWrong, consult: renderConsult, record: renderRecord, me: renderMe, admin: renderAdmin, signup: renderSignup, install: renderInstall };
 $('#qnaNew').addEventListener('submit', submitQuestion);
 $('#loginForm').addEventListener('submit', doLogin);
 $('#signupForm').addEventListener('submit', doSignup);
