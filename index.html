@@ -12,12 +12,13 @@
 <meta property="og:type" content="website">
 <!-- ✎ 카카오톡 등에 링크를 붙였을 때 보이는 미리보기. 도메인을 바꾸면 아래 두 주소도 바꿔 주세요 -->
 <meta property="og:url" content="https://kimmhb.github.io/">
-<meta property="og:image" content="https://kimmhb.github.io/icons/og.png?v=9">
+<meta property="og:image" content="https://kimmhb.github.io/icons/og.png?v=11">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="김현보 수학 POV — 문제를 보는 관점이 바뀌면 풀이가 보입니다.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F7F6FB">
+<meta name="theme-color" content="#FBF6F7">
+<script>(function(){var r=document.documentElement,L=null;try{L=localStorage}catch(e){}var on=L&&L.getItem('kh_theme_on')==='1',t=on&&L.getItem('kh_theme'),m=on&&L.getItem('kh_mode');r.setAttribute('data-theme',/^(wine|indigo|mint|coral|sky)$/.test(t)?t:'wine');r.setAttribute('data-mode',/^(light|dark|auto)$/.test(m)?m:'auto');var q=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;window.__khMode=function(){var d=r.getAttribute('data-mode');r.classList.toggle('dk',d==='dark'||(d==='auto'&&!!q&&q.matches))};window.__khMode();if(q){q.addEventListener?q.addEventListener('change',window.__khMode):q.addListener&&q.addListener(window.__khMode)}})();</script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -26,7 +27,7 @@
 <meta name="apple-mobile-web-app-title" content="김현보 수학">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="dns-prefetch" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
 <!--
   김현보 수학 홈페이지 (https://kimmhb.github.io/) — 시안E-4 · 모눈 노트 · 연보라 (2026.12.11 시안, v5 정리판 기준)
@@ -53,8 +54,8 @@
   --font-head:'Pretendard Variable',Pretendard,sans-serif;--font-body:'Pretendard Variable',Pretendard,sans-serif;--font-num:'Pretendard Variable',Pretendard,sans-serif;--font-hand:'Nanum Pen Script',cursive;
   --radius:2px;--radius-lg:2px;--head-weight:700}
 /* 다크 모드 (폰·컴퓨터가 어두운 화면 설정일 때) */
-@media (prefers-color-scheme:dark){:root{--bg:#161513;--surface:#1E1D1A;--surface-2:#24221F;--ink:#ECE8E0;--ink2:#C5BFB4;--muted:#8F897E;--rule:#33312C;--rule-strong:#4A463F;
-  --accent:#E06A5D;--accent-hover:#EB8579;--accent-ink:#1A0C0A;--accent-soft:#33201D;--grid:rgba(160,180,220,.07)}}
+:root.dk{--bg:#161513;--surface:#1E1D1A;--surface-2:#24221F;--ink:#ECE8E0;--ink2:#C5BFB4;--muted:#8F897E;--rule:#33312C;--rule-strong:#4A463F;
+  --accent:#E06A5D;--accent-hover:#EB8579;--accent-ink:#1A0C0A;--accent-soft:#33201D;--grid:rgba(160,180,220,.07)}
 
 /* ---------- 1-2. 기본 ---------- */
 *{box-sizing:border-box}
@@ -565,8 +566,8 @@ code.big{font-size:1.15em;padding:3px 10px;letter-spacing:.04em;margin-left:4px;
 :root{--bg:#F6F8F5;--surface:#FFFFFF;--surface-2:#EDF3EF;--ink:#172823;--ink2:#3B4E48;--muted:#6F817B;--rule:#D5DFDA;--rule-strong:#A6B6B0;
   --accent:#0D7A63;--accent-hover:#0A604E;--accent-ink:#FFFFFF;--accent-soft:#DCEFE8;--grid:rgba(13,122,99,.075);
   --radius:8px;--radius-lg:14px;--head-weight:800;--side:236px}
-@media (prefers-color-scheme:dark){:root{--bg:#0F1513;--surface:#151D1A;--surface-2:#1B2521;--ink:#E3ECE8;--ink2:#B8C7C1;--muted:#82938D;--rule:#26322E;--rule-strong:#3B4A45;
-  --accent:#52CBAB;--accent-hover:#77D9BF;--accent-ink:#04140F;--accent-soft:#16302A;--grid:rgba(120,200,170,.055)}}
+:root.dk{--bg:#0F1513;--surface:#151D1A;--surface-2:#1B2521;--ink:#E3ECE8;--ink2:#B8C7C1;--muted:#82938D;--rule:#26322E;--rule-strong:#3B4A45;
+  --accent:#52CBAB;--accent-hover:#77D9BF;--accent-ink:#04140F;--accent-soft:#16302A;--grid:rgba(120,200,170,.055)}
 
 /* 바탕 전체가 모눈종이 */
 body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
@@ -652,13 +653,13 @@ body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px
   .site-header{padding-top:18px}
   .site-header::before{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cdefs%3E %3CradialGradient id='h' cx='50%' cy='35%' r='65%'%3E%3Cstop offset='0' stop-color='%23000' stop-opacity='.62'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='.32'/%3E%3C/radialGradient%3E %3ClinearGradient id='m' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%2370757c'/%3E%3Cstop offset='.45' stop-color='%23fbfbfc'/%3E%3Cstop offset='1' stop-color='%238a8f96'/%3E%3C/linearGradient%3E %3Cfilter id='b' x='-50%' y='-30%' width='200%' height='160%'%3E%3CfeGaussianBlur stdDeviation='.8'/%3E%3C/filter%3E%3C/defs%3E %3Cellipse cx='11' cy='18' rx='3.3' ry='3' fill='url(%23h)'/%3E %3Cpath d='M16.2 0 C 18.6 4, 17.6 10, 13.4 15' fill='none' stroke='%234a4f55' stroke-opacity='.35' stroke-width='2'/%3E %3Cpath d='M11.8 19.6 C 10.4 12, 11.4 5, 16.6 0' fill='none' stroke='%23000' stroke-opacity='.22' stroke-width='2.8' filter='url(%23b)'/%3E %3Cpath d='M11 18 C 9.6 10.5, 10.6 4, 15.8 0' fill='none' stroke='url(%23m)' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") 4px 0/24px 24px repeat-x;pointer-events:none}
 }
-@media (prefers-color-scheme:dark){.site-header::after,.site-header::before{filter:brightness(.78)}}
+:root.dk .site-header::after,:root.dk .site-header::before{filter:brightness(.78)}
 
 /* 색: 흰 모눈종이 + 연보라 (손풀이 형광펜 색과 맞춤) */
 :root{--bg:#F7F6FB;--surface:#FFFFFF;--surface-2:#EFEDF8;--ink:#221F33;--ink2:#474260;--muted:#78738E;--rule:#DEDBEA;--rule-strong:#B4AFC9;
   --accent:#5A48B0;--accent-hover:#47388F;--accent-ink:#FFFFFF;--accent-soft:#E9E5F8;--grid:rgba(90,72,176,.075)}
-@media (prefers-color-scheme:dark){:root{--bg:#13121A;--surface:#1A1923;--surface-2:#22202D;--ink:#E9E7F2;--ink2:#C1BED2;--muted:#8B879E;--rule:#2B2938;--rule-strong:#423F52;
-  --accent:#A89BF2;--accent-hover:#BDB3F6;--accent-ink:#120D2B;--accent-soft:#26213F;--grid:rgba(170,155,240,.06)}}
+:root.dk{--bg:#13121A;--surface:#1A1923;--surface-2:#22202D;--ink:#E9E7F2;--ink2:#C1BED2;--muted:#8B879E;--rule:#2B2938;--rule-strong:#423F52;
+  --accent:#A89BF2;--accent-hover:#BDB3F6;--accent-ink:#120D2B;--accent-soft:#26213F;--grid:rgba(170,155,240,.06)}
 
 /* ==========================================================================
    E-4 추가: 내 현황 · 자주 묻는 질문 · 폰 아래 탭 메뉴
@@ -808,7 +809,7 @@ body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px
    v7 (12.11): 로그인 홈 '내 노트 첫 장' · 손글씨 · 도장 배지 · 빈 화면 그림 · 영상 카드 · 폰 탭 5개
    ========================================================================== */
 :root{--pen:#D2342C}
-@media (prefers-color-scheme:dark){:root{--pen:#FF8077}}
+:root.dk{--pen:#FF8077}
 .sec-no:empty{display:none}
 /* 화면 제목 위 손글씨 한 줄 */
 .hand-kick{margin:0 0 2px;font-size:1.4rem;line-height:1.1}
@@ -1065,6 +1066,82 @@ html,body{overflow-x:clip}
   body[data-role="student"] .nav [data-nav="home"]{order:-2}
   body[data-role="student"] .nav [data-nav="qna"]{order:-1}
 }
+
+/* v11: 앱으로 설치 — 기기별 접이식 안내 */
+.inst-box{border:1px solid var(--rule);border-radius:14px;background:var(--surface);margin:0 0 12px;overflow:hidden}
+.inst-box summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font-size:1.02rem}
+.inst-box summary::-webkit-details-marker{display:none}
+.inst-box summary::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.5;transition:transform .2s}
+.inst-box[open] summary::after{transform:rotate(-135deg)}
+.inst-box[open] summary{border-bottom:1px dashed var(--rule)}
+.inst-in{padding:14px 16px 4px}
+.inst-quick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
+.inst-quick .note{margin:0}
+.inst-warn{border:1px dashed var(--rule);border-radius:14px;padding:14px 16px 2px;margin:0 0 14px}
+.inst-foot{margin-top:4px}
+/* v11: 설치 안내 단계 그림 */
+.inst-lead{margin:0 0 14px;line-height:1.7}
+.inst-h{font-size:1rem;margin:18px 0 10px}
+.inst-steps{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:12px}
+.inst-steps li{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;padding:10px;border:1px solid var(--rule);border-radius:12px;background:var(--bg)}
+.inst-steps li:not(:has(svg)){grid-template-columns:1fr}
+.inst-t{margin:0 0 4px;font-weight:700;line-height:1.5}
+.inst-m{margin:0;color:var(--muted);font-size:.92rem;line-height:1.6}
+.inst-tip{margin:4px 0 14px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);font-size:.92rem;line-height:1.6}
+.inst-tip b{margin-right:4px}
+.inst-art{width:118px;height:auto;display:block}
+.inst-art .a-ph{fill:var(--ink);opacity:.88}
+.inst-art .a-sc{fill:var(--surface)}
+.inst-art .a-notch{fill:var(--ink);opacity:.85}
+.inst-art .a-ln{fill:var(--rule)}
+.inst-art .a-card{fill:var(--surface-2);stroke:var(--rule)}
+.inst-art .a-bar{fill:var(--surface-2)}
+.inst-art .a-pill{fill:var(--surface);stroke:var(--rule-strong)}
+.inst-art .a-ic{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.inst-art .a-dot{fill:var(--ink)}
+.inst-art .a-shade{fill:var(--ink);opacity:.25}
+.inst-art .a-sheet,.inst-art .a-menu{fill:var(--surface);stroke:var(--rule-strong)}
+.inst-art .a-grab{fill:var(--rule-strong)}
+.inst-art .a-row{fill:var(--accent-soft)}
+.inst-art .a-app0{fill:var(--rule)}
+.inst-art .a-app{fill:var(--accent)}
+.inst-art .a-app-t{fill:#fff;font-size:13px;font-weight:700}
+.inst-art text{font-family:var(--font-body)}
+.inst-art .a-tx-s{fill:var(--muted);font-size:7.5px}
+.inst-art .a-tx-b{fill:var(--ink);font-size:9px;font-weight:700}
+.inst-art .a-tx-k{fill:var(--accent);font-size:9px;font-weight:700}
+.inst-art .a-mk{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round}
+.inst-art .a-arw{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0}
+@media (max-width:420px){.inst-steps li{grid-template-columns:96px 1fr;gap:10px}.inst-art{width:96px}}
+/* v11: 사이드바 선택 표시가 스프링(연습장 철) 아래로 들어가지 않게 — 링 앞에서 끝나는 둥근 칸 */
+@media (min-width:861px){
+  .nav a:not(.nav-cta){margin-right:36px;border-radius:10px}
+  .nav a.nav-cta{margin-right:36px}
+  .nav a[aria-current]:not(.nav-cta){margin-right:36px;padding-right:12px;border-radius:10px;box-shadow:inset 3px 0 0 var(--accent)}
+}
+/* 밝은 화면: 선택한 메뉴는 진한 칸 + 흰 글자로 또렷하게 (어두운 화면은 은은한 칸 유지) */
+@media (min-width:861px){:root:not(.dk) .nav a[aria-current]:not(.nav-cta){background:var(--accent);color:var(--accent-ink);box-shadow:0 3px 10px -6px var(--accent)}:root:not(.dk) .nav a[aria-current]:not(.nav-cta)::before{opacity:1}:root:not(.dk) .nav a[aria-current]:not(.nav-cta) .nav-badge{background:var(--accent-ink);color:var(--accent)}}
+/* v11: 테마 색 (기본 와인). 고른 색은 이 기기에 저장, <html data-theme> · 어두운 화면은 <html class="dk"> */
+:root,:root[data-theme="wine"]{--bg:#FBF6F7;--surface:#FFFFFF;--surface-2:#F5EAEE;--ink:#2A1A20;--ink2:#553A44;--muted:#86707A;--rule:#EBDCE1;--rule-strong:#CDAEB9;--accent:#7D1F3F;--accent-hover:#62162F;--accent-ink:#FFFFFF;--accent-soft:#F6E1E8;--grid:rgba(125,31,63,.07)}
+:root.dk[data-theme="wine"],:root.dk:not([data-theme]){--bg:#141A33;--surface:#1B2242;--surface-2:#232B50;--ink:#F4F0F4;--ink2:#D3CEDE;--muted:#9E9BBA;--rule:#2B335C;--rule-strong:#454E80;--accent:#F2849F;--accent-hover:#F7A3B8;--accent-ink:#2B0A15;--accent-soft:#4A2740;--grid:rgba(242,132,159,.07)}
+:root[data-theme="indigo"]{--bg:#F5F5FB;--surface:#FFFFFF;--surface-2:#ECEBF7;--ink:#1B1A33;--ink2:#3E3D63;--muted:#6F6E8F;--rule:#DCDBEC;--rule-strong:#ACAACB;--accent:#3A2F98;--accent-hover:#2C2378;--accent-ink:#FFFFFF;--accent-soft:#E5E2F6;--grid:rgba(58,47,152,.075)}
+:root.dk[data-theme="indigo"]{--bg:#121430;--surface:#191C3D;--surface-2:#20244B;--ink:#EEF0FF;--ink2:#C9CCEE;--muted:#9499C8;--rule:#2A2F5C;--rule-strong:#444A8C;--accent:#B5A8FF;--accent-hover:#CAC0FF;--accent-ink:#150F3B;--accent-soft:#2E2A6B;--grid:rgba(181,168,255,.075)}
+:root[data-theme="mint"]{--bg:#F3FAF8;--surface:#FFFFFF;--surface-2:#E4F4EF;--ink:#13302A;--ink2:#34554E;--muted:#5B7C74;--rule:#D2E7E0;--rule-strong:#9FC7BC;--accent:#077562;--accent-hover:#055C4D;--accent-ink:#FFFFFF;--accent-soft:#D4F2E9;--grid:rgba(11,134,112,.08)}
+:root.dk[data-theme="mint"]{--bg:#0B1F22;--surface:#10292D;--surface-2:#153338;--ink:#E6F7F3;--ink2:#BFE0D8;--muted:#8AB0A8;--rule:#1E3D41;--rule-strong:#31595D;--accent:#4FE0C0;--accent-hover:#7BEBD2;--accent-ink:#04211C;--accent-soft:#154A45;--grid:rgba(79,224,192,.07)}
+:root[data-theme="coral"]{--bg:#FFF8F4;--surface:#FFFFFF;--surface-2:#FCEDE6;--ink:#2E1F1C;--ink2:#5A4540;--muted:#8A726B;--rule:#F0DDD5;--rule-strong:#D8B8AC;--accent:#BA3B29;--accent-hover:#992F21;--accent-ink:#FFFFFF;--accent-soft:#FDE3DB;--grid:rgba(224,83,61,.075)}
+:root.dk[data-theme="coral"]{--bg:#161A33;--surface:#1D2240;--surface-2:#252B4E;--ink:#F5F1F0;--ink2:#D6CEDA;--muted:#A09CBA;--rule:#2D335A;--rule-strong:#474E7E;--accent:#FF8A70;--accent-hover:#FFA58F;--accent-ink:#2A0E08;--accent-soft:#4A2E44;--grid:rgba(255,138,112,.07)}
+:root[data-theme="sky"]{--bg:#F4F8FD;--surface:#FFFFFF;--surface-2:#E5EFFB;--ink:#172438;--ink2:#3A4D69;--muted:#5E7290;--rule:#D5E2F2;--rule-strong:#A7BEDC;--accent:#1A62B8;--accent-hover:#144F96;--accent-ink:#FFFFFF;--accent-soft:#DCEBFD;--grid:rgba(31,116,214,.075)}
+:root.dk[data-theme="sky"]{--bg:#0D1830;--surface:#13213D;--surface-2:#1A2A4B;--ink:#EAF2FF;--ink2:#C3D3EE;--muted:#90A5CA;--rule:#233A62;--rule-strong:#3A568A;--accent:#6CB6FF;--accent-hover:#94CAFF;--accent-ink:#04162E;--accent-soft:#1D3D6E;--grid:rgba(108,182,255,.075)}
+
+/* 테마 고르기 (내 정보) */
+.th-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin:12px 0}
+.th-pick{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer;text-align:left}
+.th-pick i{width:22px;height:22px;border-radius:50%;background:var(--sw);flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.th-pick em{font-style:normal;font-size:.75rem;color:var(--muted);margin-left:2px}
+.th-pick.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);font-weight:700}
+.th-mode{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.th-mode button{border:0;background:none;color:var(--ink2);font:inherit;font-size:.88rem;padding:7px 14px;border-radius:999px;cursor:pointer}
+.th-mode button.on{background:var(--accent);color:var(--accent-ink);font-weight:700}
 </style>
 </head>
 <body data-page="home">
@@ -1636,11 +1713,15 @@ async function initFirebase() {
   try {
     const [appM, A, F] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore.js')]);
     const app = appM.initializeApp(FIREBASE_CONFIG);
-    fb = { app, auth: A.getAuth(app), db: F.getFirestore(app), A, F };
+    // 아이폰·아이패드(WebKit)는 Firestore 기본 연결(스트리밍)이 자주 늦게 잡혀서, 처음부터 롱 폴링으로 연결합니다.
+    const webkitMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const db = webkitMobile ? F.initializeFirestore(app, { experimentalForceLongPolling: true }) : F.getFirestore(app);
+    fb = { app, auth: A.getAuth(app), db, A, F };
     A.onAuthStateChanged(fb.auth, async (u) => {
       if (signingUp) { authUser = u; return; }
       if (!u) { authUser = null; profile = null; }
       else if (!authUser || authUser.uid !== u.uid || !profile) { authUser = u; profile = await loadProfile(u.uid); }
+      authKnown = true;
       updateHeader();
       readyResolve();
     });
@@ -1702,6 +1783,7 @@ const classOptions = (selected) => (classCache || []).map((c) => `<option value=
    3-4. 머리글 메뉴: 로그인한 사람에 따라 보이는 메뉴가 달라집니다.
    ========================================================================== */
 function updateHeader() {
+  applyTheme();
   const loginBtn = $('#navLogin');
   if (authUser) { loginBtn.textContent = '로그아웃'; loginBtn.href = '#/logout'; }
   else { loginBtn.textContent = '로그인'; loginBtn.href = '#/login'; }
@@ -1826,6 +1908,7 @@ async function logout() {
   if (fb) await fb.A.signOut(fb.auth);
   authUser = null;
   profile = null;
+  listMemo.clear();
   updateHeader();
   toast('로그아웃했습니다.');
   go('#/');
@@ -1835,7 +1918,7 @@ async function logout() {
    3-6. 공지 (누구나 볼 수 있음)
    ========================================================================== */
 async function fetchNotices() {
-  const list = await all(C('notices'));
+  const list = (isIn() && !isAdmin()) ? await memoList('notices', () => all(C('notices'))) : await all(C('notices'));
   return list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || byDateDesc(a, b));
 }
 const isNew = (date) => (Date.now() - new Date(date + 'T00:00')) / 864e5 < 7; // 7일 안에 올린 글
@@ -2017,7 +2100,20 @@ async function renderNotice([id], live) {
    ========================================================================== */
 async function fetchMine(col) {
   const q = isAdmin() ? C(col) : Q(col, ['classId', '==', profile.code]);
-  return (await all(q)).sort(byDateDesc);
+  if (isAdmin()) return (await all(q)).sort(byDateDesc);
+  return memoList(col + ':' + profile.code, async () => (await all(q)).sort(byDateDesc));
+}
+// 학생·학부모 화면용 짧은 저장: 5분 안에 다시 열면 저장해 둔 목록을 바로 보여 주고, 뒤에서 새로 받아 둡니다.
+// (관리 화면은 늘 새로 받습니다. 로그아웃하면 지웁니다.)
+const listMemo = new Map();
+async function memoList(key, load) {
+  const hit = listMemo.get(key), now = Date.now();
+  const fetchNow = () => { const p = load().then((v) => { listMemo.set(key, { t: Date.now(), v }); return v; }); p.catch(() => listMemo.delete(key)); return p; };
+  if (hit && now - hit.t < 5 * 60 * 1000) {
+    if (now - hit.t > 20 * 1000 && !hit.busy) { hit.busy = true; fetchNow().catch(() => {}); }
+    return hit.v;
+  }
+  return fetchNow();
 }
 // 반별로 묶기. 관리자는 모든 반, 학생은 자기 반 하나
 function groupByClass(list) {
@@ -2055,13 +2151,15 @@ async function renderVideos([id], live) {
 async function renderVideoDetail(id, live) {
   const listBox = $('#videoList'), detail = $('#videoDetail');
   listBox.hidden = true; detail.hidden = false; detail.innerHTML = loading;
-  let v = null;
-  try { v = await one('videos', id); } catch { /* 다른 반 영상이면 보안 규칙이 막습니다 */ }
+  let v = null, mine = [];
+  try { mine = await fetchMine('videos'); } catch { /* 아래에서 한 편만 다시 찾아봅니다 */ }
+  v = mine.find((x) => x.id === id) || null;
+  if (!v) { try { v = await one('videos', id); } catch { /* 다른 반 영상이면 보안 규칙이 막습니다 */ } }
   if (!live()) return;
   const back = '<a class="back" href="#/videos">← 영상 목록</a>';
   if (!v) { detail.innerHTML = back + '<p class="empty">볼 수 없는 영상입니다.</p>'; return; }
   // 같은 반 영상 중 이전 · 다음
-  const siblings = (await fetchMine('videos')).filter((x) => x.classId === v.classId).reverse();
+  const siblings = mine.filter((x) => x.classId === v.classId).reverse();
   const i = siblings.findIndex((x) => x.id === v.id), prev = siblings[i - 1], next = siblings[i + 1], yid = ytId(v.url);
   if (!live()) return;
   detail.innerHTML = `${back}
@@ -2867,7 +2965,7 @@ async function renderMe(_, live) {
   if (isParent()) all(Q('logs', ['uid', '==', profile.childUid])).then((l) => { const c = l.sort((a, b) => b.date.localeCompare(a.date))[0]?.classId; const el = $('#meChildClass'); if (c && el) el.textContent = ` · ${className(c)}`; }).catch(() => {});
   $('#pwUser').value = isAdmin() ? authUser.email : profile.userId; // 비밀번호 관리자 앱이 계정을 알아보도록
   const student = !isAdmin() && !isParent();
-  const cards = [pushCard(), installCard()];
+  const cards = [themeCard(), pushCard(), installCard()];
   if (student) cards.unshift(`<section class="me-card" id="inviteCard"><h2 class="panel-title">학부모 연결</h2>${loading}</section>`);
   $('#meMore').innerHTML = cards.join('');
   if (student) await renderInvites(live);
@@ -3212,22 +3310,113 @@ let installPrompt = null; // 크롬이 주는 '설치' 창
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; if (document.body.dataset.page === 'install') renderInstall(); });
 window.addEventListener('appinstalled', () => { installPrompt = null; toast('홈 화면에 설치했어요.'); });
 
+const THEMES = {wine: ['와인', '#7D1F3F'], indigo: ['딥 인디고', '#3A2F98'], mint: ['민트 · 청록', '#077562'], coral: ['코랄 · 피치', '#BA3B29'], sky: ['스카이 블루', '#1A62B8']};
+const MODES = { light: '밝게', dark: '어둡게', auto: '기기 설정대로' };
+let authKnown = false; // 첫 로그인 상태 확인이 끝났는지 (그 전에는 테마를 건드리지 않음)
+// 로그인한 사람은 이 기기에 고른 테마, 로그인 전 화면은 기본 와인
+function applyTheme() {
+  if (!authKnown) return;
+  const on = isIn(), r = document.documentElement;
+  lsSet('kh_theme_on', on ? '1' : '0');
+  const t = lsGet('kh_theme'), m = lsGet('kh_mode');
+  r.dataset.theme = on && THEMES[t] ? t : 'wine';
+  r.dataset.mode = on && MODES[m] ? m : 'auto';
+  window.__khMode?.();
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = getComputedStyle(r).getPropertyValue('--bg').trim() || '#FBF6F7';
+}
+function themeCard() {
+  const r = document.documentElement, cur = r.dataset.theme || 'wine', mode = r.dataset.mode || 'auto';
+  return `<section class="me-card" id="themeCard"><h2 class="panel-title">화면 테마</h2><p class="note">마음에 드는 색을 골라 보세요. 이 기기에만 저장돼요.</p>`
+    + `<div class="th-grid" role="radiogroup" aria-label="테마 색">${Object.entries(THEMES).map(([k, [name, c]]) => `<button type="button" class="th-pick${k === cur ? ' on' : ''}" data-theme-pick="${k}" role="radio" aria-checked="${k === cur}"><i style="--sw:${c}"></i><span>${name}${k === 'wine' ? ' <em>기본</em>' : ''}</span></button>`).join('')}</div>`
+    + `<div class="th-mode" role="radiogroup" aria-label="밝기">${Object.entries(MODES).map(([k, name]) => `<button type="button" class="${k === mode ? 'on' : ''}" data-mode-pick="${k}" role="radio" aria-checked="${k === mode}">${name}</button>`).join('')}</div></section>`;
+}
+function pickTheme(el) {
+  if (el.dataset.themePick) lsSet('kh_theme', el.dataset.themePick);
+  if (el.dataset.modePick) lsSet('kh_mode', el.dataset.modePick);
+  applyTheme();
+  const card = $('#themeCard');
+  if (card) card.outerHTML = themeCard();
+}
+
 function installCard() {
   if (IS_STANDALONE()) return '';
   return '<section class="me-card"><h2 class="panel-title">앱으로 설치</h2><p class="note">홈 화면에 아이콘을 추가하면 앱처럼 바로 열 수 있어요.</p><a class="btn btn-line btn-sm" href="#/install">설치 방법 보기</a></section>';
 }
+// 설치 안내 그림: 실제 화면을 단순하게 흉내 낸 그림 (파일 없이 페이지 안에서 그려서 로딩에 영향 없음)
+const INST_ART = (() => {
+  const ln = (x, y, w, h = 5) => `<rect class="a-ln" x="${x}" y="${y}" width="${w}" height="${h}" rx="2.5"/>`;
+  const tx = (x, y, t, cls = 'a-tx', anchor = 'start') => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${anchor}">${t}</text>`;
+  const ring = (cx, cy, rx, ry) => `<path class="a-mk" d="M${cx - rx} ${cy + 1}C${cx - rx} ${cy - ry - 1} ${cx + rx + 2} ${cy - ry} ${cx + rx} ${cy + 1}S${cx - rx + 4} ${cy + ry + 2} ${cx - rx - 2} ${cy - 2}"/>`;
+  const page = (top) => ln(18, top, 60) + ln(18, top + 12, 84) + ln(18, top + 22, 76) + `<rect class="a-card" x="18" y="${top + 36}" width="84" height="34" rx="6"/>` + ln(26, top + 46, 50) + ln(26, top + 56, 36);
+  const phone = (inner) => `<svg class="inst-art" viewBox="0 0 120 200" aria-hidden="true" focusable="false"><rect class="a-ph" x="4" y="3" width="112" height="194" rx="17"/><rect class="a-sc" x="9" y="8" width="102" height="184" rx="13"/><rect class="a-notch" x="46" y="12" width="28" height="6" rx="3"/>${inner}</svg>`;
+  const share = (x, y) => `<path class="a-ic" d="M${x - 5} ${y - 3}h-2v11h14v-11h-2M${x} ${y + 3}v-11m-4 4l4-4 4 4"/>`;
+  const dots = (x, y) => `<circle class="a-dot" cx="${x}" cy="${y - 5}" r="1.6"/><circle class="a-dot" cx="${x}" cy="${y}" r="1.6"/><circle class="a-dot" cx="${x}" cy="${y + 5}" r="1.6"/>`;
+  const icon = (x, y, s) => `<rect class="a-app" x="${x}" y="${y}" width="${s}" height="${s}" rx="${s * 0.24}"/>${tx(x + s / 2, y + s * 0.66, '수', 'a-app-t', 'middle')}`;
+  const sheet = (top) => `<rect class="a-shade" x="9" y="8" width="102" height="184" rx="13"/><rect class="a-sheet" x="9" y="${top}" width="102" height="${192 - top}" rx="12"/>`;
+  return {
+    iosOpen: phone(page(30) + `<rect class="a-bar" x="9" y="160" width="102" height="32" rx="0"/><rect class="a-pill" x="20" y="166" width="80" height="16" rx="8"/>${tx(60, 177, 'kimmhb.github.io', 'a-tx-s', 'middle')}` + ring(60, 174, 46, 13)),
+    iosShare: phone(page(30) + `<rect class="a-bar" x="9" y="160" width="102" height="32"/>${tx(22, 180, '‹', 'a-tx-b')}${tx(38, 180, '›', 'a-tx-b')}${share(60, 173)}<path class="a-ic" d="M78 168h9v11h-9zM96 166h8v8h-8z"/>` + ring(60, 174, 12, 12) + `<path class="a-arw" d="M88 128c-10 8-18 18-22 30m0 0l-1-8m1 8l7-4"/>`),
+    iosSheet: phone(page(30) + sheet(84) + `<rect class="a-grab" x="50" y="89" width="20" height="3" rx="1.5"/>` + ln(20, 100, 50) + ln(20, 116, 62)
+      + `<rect class="a-row" x="15" y="128" width="90" height="20" rx="5"/>${tx(22, 142, '홈 화면에 추가', 'a-tx-b')}<path class="a-ic" d="M92 132h9v11h-9zM96.5 134.5v6m-3-3h6"/>` + ring(60, 138, 47, 13) + ln(20, 160, 56) + ln(20, 174, 44)),
+    iosAdd: phone(`${tx(20, 36, '취소', 'a-tx-s')}${tx(60, 36, '홈 화면에 추가', 'a-tx-s', 'middle')}${tx(100, 36, '추가', 'a-tx-k', 'end')}` + ring(94, 33, 11, 9)
+      + `<rect class="a-card" x="16" y="48" width="88" height="40" rx="8"/>${icon(22, 54, 28)}${tx(56, 66, '김현보 수학', 'a-tx-b')}${tx(56, 79, 'kimmhb.github.io', 'a-tx-s')}` + ln(18, 100, 80) + ln(18, 110, 60)
+      + `<path class="a-arw" d="M70 140c14-20 26-50 26-90m0 0l-5 7m5-7l4 8"/>`),
+    home: phone([0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => (r === 2 && c === 1 ? '' : `<rect class="a-app0" x="${18 + c * 22}" y="${30 + r * 30}" width="16" height="16" rx="4"/>`)).join('')).join('')
+      + icon(40, 90, 16) + tx(48, 116, '김현보 수학', 'a-tx-s', 'middle') + ring(48, 103, 18, 18)),
+    andOpen: phone(`<rect class="a-bar" x="9" y="22" width="102" height="22"/><rect class="a-pill" x="15" y="26" width="80" height="14" rx="7"/>${tx(55, 36, 'kimmhb.github.io', 'a-tx-s', 'middle')}${dots(104, 33)}` + ring(55, 33, 44, 11) + page(56)),
+    andDots: phone(`<rect class="a-bar" x="9" y="22" width="102" height="22"/><rect class="a-pill" x="15" y="26" width="80" height="14" rx="7"/>${tx(55, 36, 'kimmhb.github.io', 'a-tx-s', 'middle')}${dots(104, 33)}` + ring(104, 33, 8, 11) + page(56) + `<path class="a-arw" d="M70 110c18-14 30-40 33-62m0 0l-5 6m5-6l3 7"/>`),
+    andMenu: phone(`<rect class="a-bar" x="9" y="22" width="102" height="22"/>` + page(56) + `<rect class="a-menu" x="36" y="26" width="72" height="118" rx="7"/>` + ln(44, 38, 48) + ln(44, 54, 40) + ln(44, 70, 52)
+      + `<rect class="a-row" x="40" y="80" width="64" height="20" rx="5"/>${tx(47, 94, '앱 설치', 'a-tx-b')}` + ring(72, 90, 34, 12) + ln(44, 112, 46) + ln(44, 128, 36)),
+    andInstall: phone(page(30) + `<rect class="a-shade" x="9" y="8" width="102" height="184" rx="13"/><rect class="a-menu" x="16" y="62" width="88" height="80" rx="10"/>${tx(24, 80, '앱 설치', 'a-tx-b')}${icon(24, 88, 20)}${tx(50, 102, '김현보 수학', 'a-tx-s')}${tx(54, 132, '취소', 'a-tx-s', 'middle')}${tx(86, 132, '설치', 'a-tx-k', 'middle')}` + ring(86, 129, 13, 10)),
+    samMenu: phone(page(30) + `<rect class="a-bar" x="9" y="160" width="102" height="32"/>${tx(20, 180, '‹', 'a-tx-b')}${tx(36, 180, '›', 'a-tx-b')}<path class="a-ic" d="M54 168l6-5 6 5v9h-12z"/><path class="a-ic" d="M74 168h9v9h-9z"/><path class="a-ic" d="M94 168h11M94 173h11M94 178h11"/>` + ring(99.5, 173, 11, 11) + `<path class="a-arw" d="M60 128c16 4 30 14 36 30m0 0l-7-3m7 3l0-8"/>`),
+    samAdd: phone(page(30) + sheet(92) + [0, 1, 2, 3].map((c) => `<rect class="a-app0" x="${18 + c * 23}" y="${104}" width="16" height="16" rx="4"/>`).join('') + [0, 2, 3].map((c) => `<rect class="a-app0" x="${18 + c * 23}" y="${136}" width="16" height="16" rx="4"/>`).join('')
+      + `<path class="a-ic" d="M43 138h12v12h-12zM49 141v6m-3-3h6"/>${tx(49, 165, '현재 페이지 추가', 'a-tx-s', 'middle')}` + ring(49, 151, 30, 22)),
+    samHome: phone(page(30) + sheet(104) + `<rect class="a-grab" x="50" y="109" width="20" height="3" rx="1.5"/>${tx(20, 130, '북마크', 'a-tx-s')}${tx(20, 150, '빠른 실행', 'a-tx-s')}<rect class="a-row" x="15" y="158" width="90" height="20" rx="5"/>${tx(22, 172, '홈 화면', 'a-tx-b')}` + ring(60, 168, 47, 13)),
+  };
+})();
+
 function renderInstall() {
   const ua = navigator.userAgent;
   const samsung = /SamsungBrowser/i.test(ua), android = /Android/i.test(ua), inApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
-  let html;
-  if (IS_STANDALONE()) html = '<p class="lead-sm">이미 앱으로 실행 중이에요.</p>';
-  else if (inApp) html = `<p class="lead-sm">카카오톡·네이버 같은 앱 안에서 열린 화면에서는 설치할 수 없어요.</p><ol class="steps"><li>오른쪽 위(또는 아래) <b>⋮</b> 메뉴를 누르고</li><li><b>다른 브라우저로 열기</b>를 고른 뒤</li><li>${IS_IOS ? 'Safari' : 'Chrome'}에서 이 페이지를 다시 열어 주세요.</li></ol>`;
-  else if (IS_IOS) html = '<p class="lead-sm">아이폰·아이패드 (Safari)</p><ol class="steps"><li>Safari로 이 사이트를 열고</li><li>아래쪽 <b>공유</b> 버튼(네모에 위쪽 화살표)을 누른 뒤</li><li><b>홈 화면에 추가</b> → <b>추가</b>를 누르세요.</li></ol><p class="note">홈 화면에 생긴 아이콘으로 열면 알림도 켤 수 있어요 (iOS 16.4 이상).</p>';
-  else if (installPrompt) html = '<p class="lead-sm">버튼을 누르면 설치 창이 떠요.</p><button class="btn" data-install="go">홈 화면에 설치하기</button>';
-  else if (samsung) html = '<p class="lead-sm">삼성 인터넷</p><ol class="steps"><li>아래쪽 <b>≡</b> 메뉴를 누르고</li><li><b>현재 페이지 추가</b> → <b>홈 화면</b>을 누르세요.</li></ol><p class="note">잘 안 되면 Chrome으로 이 사이트를 열어 설치해 주세요.</p>';
-  else if (android) html = '<p class="lead-sm">안드로이드 (Chrome)</p><ol class="steps"><li>오른쪽 위 <b>⋮</b> 메뉴를 누르고</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누르세요.</li></ol>';
-  else html = '<p class="lead-sm">컴퓨터 (Chrome · Edge)</p><ol class="steps"><li>주소창 오른쪽의 <b>설치</b> 아이콘을 누르거나</li><li>메뉴(⋮) → <b>앱 설치</b> 또는 <b>이 사이트를 앱으로 설치</b>를 누르세요.</li></ol><p class="note">폰에서는 이 주소를 열어 같은 방법으로 설치할 수 있어요.</p>';
-  $('#installBody').innerHTML = html;
+  if (IS_STANDALONE()) { $('#installBody').innerHTML = '<p class="lead-sm">이미 앱으로 실행 중이에요.</p><p class="note">다음부터도 홈 화면의 <b>김현보 수학</b> 아이콘으로 들어오면 돼요.</p>'; return; }
+  const mine = IS_IOS ? 'ios' : android ? 'android' : 'pc';
+  const steps = (list) => `<ol class="inst-steps">${list.map(([art, title, more]) => `<li>${art ? INST_ART[art] : ''}<div class="inst-txt"><p class="inst-t">${title}</p>${more ? `<p class="inst-m">${more}</p>` : ''}</div></li>`).join('')}</ol>`;
+  const tip = (t) => `<p class="inst-tip"><b>잘 안 될 때</b> ${t}</p>`;
+  const btn = installPrompt ? '<div class="inst-quick"><button class="btn" data-install="go">홈 화면에 설치하기</button><p class="note">이 버튼을 누르고, 뜨는 창에서 <b>설치</b>만 누르면 끝이에요. 버튼이 안 되면 아래 순서대로 해 주세요.</p></div>' : '';
+  const box = (k, title, body) => `<details class="inst-box" data-os="${k}"${k === mine ? ' open' : ''}><summary><b>${title}</b>${k === mine ? '<i class="stamp sm">내 기기</i>' : ''}</summary><div class="inst-in">${body}</div></details>`;
+
+  const ios = '<p class="inst-lead">아이폰은 꼭 <b>Safari</b>(파란 나침반 모양 앱)에서 해 주세요. 3분이면 끝나요.</p>' + steps([
+    ['iosOpen', '① Safari로 이 사이트를 열어요', '주소창에 <b>kimmhb.github.io</b>가 보이면 맞게 연 거예요. 카카오톡에서 링크를 눌렀다면 아래 <b>잘 안 될 때</b>를 먼저 봐 주세요.'],
+    ['iosShare', '② 아래쪽 <b>공유</b> 버튼을 눌러요', '네모에서 화살표가 위로 나온 모양이에요. 안 보이면 화면을 살짝 아래로 내려 보거나, 오른쪽 아래 <b>⋯</b>를 먼저 누르면 나와요.'],
+    ['iosSheet', '③ <b>홈 화면에 추가</b>를 눌러요', '올라온 메뉴를 손가락으로 위로 밀면 아래쪽에 있어요. (<b>⋯ 더 보기</b> 안에 있을 때도 있어요.)'],
+    ['iosAdd', '④ 오른쪽 위 <b>추가</b>를 눌러요', '이름이 <b>김현보 수학</b>인지 확인하세요. 이름은 바꾸지 않아도 돼요.'],
+    ['home', '⑤ 홈 화면의 <b>김현보 수학</b> 아이콘으로 들어와요', '처음 한 번 로그인하면 다음부터는 아이콘만 누르면 돼요. 이 앱 안에서는 새 소식 <b>알림</b>도 켤 수 있어요 (iOS 16.4 이상).'],
+  ]) + tip('카카오톡 안에서 열렸다면 오른쪽 아래 <b>⋯</b> 또는 나침반 모양을 눌러 <b>Safari로 열기</b>를 고른 뒤 다시 해 주세요. 크롬 앱보다 Safari가 가장 확실해요.');
+
+  const and = (mine === 'android' ? btn : '') + '<p class="inst-lead">안드로이드는 <b>Chrome</b>(빨강·노랑·초록 동그라미 앱)에서 하는 게 가장 쉬워요.</p>'
+    + '<h3 class="inst-h">Chrome에서</h3>' + steps([
+      ['andOpen', '① Chrome으로 이 사이트를 열어요', '위쪽 주소창에 <b>kimmhb.github.io</b>가 보이면 맞게 연 거예요.'],
+      ['andDots', '② 오른쪽 위 <b>⋮</b>(점 세 개)를 눌러요', '주소창 바로 오른쪽에 있어요.'],
+      ['andMenu', '③ <b>앱 설치</b>를 눌러요', '<b>앱 설치</b>가 없으면 <b>홈 화면에 추가</b>를 눌러요. (폰마다 이름이 조금 달라요.)'],
+      ['andInstall', '④ 뜨는 창에서 <b>설치</b>(또는 <b>추가</b>)를 눌러요', '잠깐 기다리면 홈 화면이나 앱 목록에 아이콘이 생겨요.'],
+      ['home', '⑤ <b>김현보 수학</b> 아이콘으로 들어와요', '처음 한 번 로그인하면 다음부터는 아이콘만 누르면 돼요. 앱 안에서 새 소식 <b>알림</b>도 켤 수 있어요.'],
+    ])
+    + '<h3 class="inst-h">삼성 인터넷에서</h3>' + steps([
+      ['samMenu', '① 아래쪽 오른쪽 <b>≡</b>(줄 세 개)를 눌러요', ''],
+      ['samAdd', '② <b>현재 페이지 추가</b>를 눌러요', '안 보이면 메뉴를 옆으로 넘기거나 위로 밀어 보세요.'],
+      ['samHome', '③ <b>홈 화면</b>을 고르면 끝이에요', '홈 화면에 <b>김현보 수학</b> 아이콘이 생겨요.'],
+    ])
+    + tip('카카오톡 안에서 열렸다면 오른쪽 위 <b>⋮</b>를 눌러 <b>다른 브라우저로 열기</b> → <b>Chrome</b>을 고른 뒤 다시 해 주세요. 삼성 인터넷에서 잘 안 되면 Chrome으로 해 보세요.');
+
+  const pc = (mine === 'pc' ? btn : '') + '<p class="inst-lead">컴퓨터에서는 <b>Chrome</b>이나 <b>Edge</b>에서 설치할 수 있어요.</p>' + steps([
+    ['', '① 주소창 오른쪽 끝의 <b>설치</b> 아이콘(모니터에 화살표 모양)을 눌러요', '아이콘이 없으면 오른쪽 위 메뉴(⋮ 또는 ⋯) → <b>앱 설치</b> 또는 <b>이 사이트를 앱으로 설치</b>를 눌러요.'],
+    ['', '② 뜨는 창에서 <b>설치</b>를 누르면 끝이에요', '바탕화면이나 시작 메뉴에서 <b>김현보 수학</b>으로 열 수 있어요.'],
+  ]);
+  const warn = inApp ? `<div class="inst-warn"><p class="lead-sm">지금은 ${/KAKAOTALK/i.test(ua) ? '카카오톡' : '다른 앱'} 안에서 열린 화면이라 설치가 안 돼요.</p><ol class="steps"><li>화면 ${IS_IOS ? '오른쪽 아래' : '오른쪽 위'} <b>${IS_IOS ? '⋯' : '⋮'}</b> 메뉴를 누르고</li><li><b>${IS_IOS ? 'Safari로 열기' : '다른 브라우저로 열기'}</b>를 고른 뒤</li><li>${IS_IOS ? 'Safari' : samsung ? '삼성 인터넷이나 Chrome' : 'Chrome'}에서 아래 순서대로 해 주세요.</li></ol></div>` : '';
+  const order = { ios: ['ios', 'android', 'pc'], android: ['android', 'ios', 'pc'], pc: ['pc', 'ios', 'android'] }[mine];
+  const parts = { ios: box('ios', '아이폰 · 아이패드', ios), android: box('android', '안드로이드 폰 · 태블릿', and), pc: box('pc', '컴퓨터', pc) };
+  $('#installBody').innerHTML = warn + order.map((k) => parts[k]).join('') + '<p class="note inst-foot">다른 기기 안내도 눌러서 볼 수 있어요. 그래도 어려우면 선생님께 물어보세요!</p>';
 }
 async function runInstallPrompt() {
   installPrompt.prompt();
@@ -4473,6 +4662,7 @@ document.addEventListener('click', async (e) => {
     return;
   }
   // 알림 · 설치
+  if ((el = hit('[data-theme-pick],[data-mode-pick]'))) { pickTheme(el); return; }
   if ((el = hit('[data-push]'))) { pushButton(el); return; }
   if (hit('[data-install]') && installPrompt) { runInstallPrompt(); return; }
   // 학생 · 학부모 화면
