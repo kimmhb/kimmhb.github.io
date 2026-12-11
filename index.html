@@ -759,6 +759,44 @@ body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px
 .rep-tip{position:absolute;z-index:2;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--rule-strong);border-radius:var(--radius);box-shadow:0 4px 14px rgba(20,10,60,.14);padding:8px 10px;font-size:.82rem;line-height:1.5;max-width:230px}
 .rep-tip b{display:block;font-size:.85rem}
 .rep-tip span{color:var(--muted)}
+
+/* ==========================================================================
+   v6 (12.11): 메뉴 · 버튼 · 간격 정리
+   ========================================================================== */
+/* B2. 주 버튼은 모두 보라 */
+.btn{--btn-bg:var(--accent);--btn-ink:var(--accent-ink);--btn-hover:var(--accent-hover)}
+/* B1. 메뉴는 모두 같은 모양, '상담 신청'은 따로 버튼으로 */
+.nav a.nav-cta{color:var(--accent-ink);background:var(--accent);font-weight:700;text-align:center;border-radius:999px}
+.nav a.nav-cta:hover{background:var(--accent-hover);color:var(--accent-ink)}
+.nav a.nav-cta[aria-current]{background:var(--accent-hover);color:var(--accent-ink);box-shadow:0 0 0 3px var(--accent-soft)}
+.nav .lbl-short{display:none}
+@media (min-width:861px){
+  .nav a.nav-cta{margin-top:auto;padding:12px}
+  /* B3. 메인 구역 카드 사이 약 48px */
+  .home-sec{padding:24px 0}
+  .hero{padding-bottom:56px}
+  /* B6. 모든 화면의 본문 폭을 메인 카드와 같게 */
+  .page.wrap,.page.narrow{max-width:min(1032px,calc(100% - 64px))}
+}
+/* B4. 공지 화면: 글이 없을 때 빈 카드가 길지 않게 */
+#view-notice .page{min-height:0}
+/* B5. 폰 · 태블릿에서는 첫 화면 목차 숨김 */
+@media (max-width:860px){.toc{display:none}}
+@media (max-width:760px){
+  /* B7. 아래 탭 글자 12px */
+  .nav a,.nav a.nav-home{flex:1 1 0;min-width:46px;font-size:12px;letter-spacing:-.02em;padding:5px 1px}
+  .nav .lbl-full{display:none}
+  .nav .lbl-short{display:inline}
+  .nav a.nav-cta{flex:1.25 1 0;margin:2px 2px 2px 6px;border-radius:12px;color:var(--accent-ink)}
+  .nav a.nav-cta[aria-current]{color:var(--accent-ink)}
+}
+/* 질문 게시판 */
+.qna-board .q-who{display:inline-block;margin-right:6px;font-size:.78rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:0 8px}
+.qna-board .q-who.me{color:var(--accent-ink);background:var(--accent)}
+.qna-anon{margin:-4px 0 8px;font-size:.86rem;color:var(--muted)}
+/* 과제 질문: 내가 고른 문항 */
+.sent-nums{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.sent-nums .ask-num{font-size:1rem;padding:4px 12px}
 </style>
 </head>
 <body data-page="home">
@@ -776,14 +814,14 @@ body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px
       <a href="#/" data-nav="home" class="nav-home">홈</a>
       <a href="#/notice" data-nav="notice">공지</a>
       <a href="#/classes" data-nav="classes" id="navClasses">수업 안내</a>
-      <a href="#/consult" data-nav="consult" id="navConsult" class="nav-cta">상담 신청</a>
       <a href="#/videos" data-nav="videos">수업 영상</a>
       <a href="#/materials" data-nav="materials">학습 자료</a>
       <a href="#/clinic" data-nav="clinic">클리닉</a>
-      <a href="#/qna" data-nav="qna">질문<em class="nav-badge" id="qnaBadge" hidden></em></a>
+      <a href="#/qna" data-nav="qna" aria-label="질문 게시판"><span class="lbl-full">질문 게시판</span><span class="lbl-short">게시판</span><em class="nav-badge" id="qnaBadge" hidden></em></a>
       <a href="#/hw" data-nav="hw">과제 질문</a>
       <a href="#/record" data-nav="record" hidden>학습 기록</a>
       <a href="#/admin" data-nav="admin" id="navAdmin" hidden>관리<em class="nav-badge" id="adminBadge" hidden></em></a>
+      <a href="#/consult" data-nav="consult" id="navConsult" class="nav-cta">상담 신청</a>
     </nav>
     <div class="account"><a href="#/me" id="navMe" class="me-link" data-nav="me" hidden><span id="whoami" class="whoami"></span><span class="me-short">내 정보</span></a><a href="#/login" id="navLogin" class="account-btn">로그인</a></div>
   </div>
@@ -808,7 +846,7 @@ body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px
           <li><a href="#/about"><span>강사 소개</span><i></i><b>01</b></a></li>
           <li><a href="#/classes"><span>수업 안내</span><i></i><b>02</b></a></li>
           <li><a href="#/faq"><span>자주 묻는 질문</span><i></i><b>03</b></a></li>
-          <li><a href="#/notice"><span>공지사항</span><i></i><b>04</b></a></li>
+          <li id="tocNews"><a href="#/notice"><span>공지사항</span><i></i><b>04</b></a></li>
           <li><a href="#/contact"><span>상담 문의</span><i></i><b>05</b></a></li>
         </ol>
       </nav>
@@ -940,14 +978,14 @@ body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px
   <!-- ===================== 질문 게시판 ===================== -->
   <section id="view-qna" class="view" hidden>
     <div class="wrap page narrow">
-      <div class="page-head page-head-row"><div><h1>질문</h1><p class="page-desc" id="qnaDesc">모르는 문제를 사진으로 올리면 선생님이 답해 드려요.</p></div><a class="btn btn-sm" id="qnaNewBtn" href="#/qna/new">질문하기</a></div>
+      <div class="page-head page-head-row"><div><h1>질문 게시판</h1><p class="page-desc" id="qnaDesc">이름 없이 질문을 올리면 선생님이 답해 드려요. 다른 학생의 질문과 답변도 함께 볼 수 있어요.</p></div><a class="btn btn-sm" id="qnaNewBtn" href="#/qna/new">질문하기</a></div>
       <div id="qnaList"></div>
       <form id="qnaNew" class="form qna-form" hidden>
         <a class="back" href="#/qna">← 질문 목록</a>
         <div class="field"><label for="qTitle">제목</label><input id="qTitle" maxlength="100" placeholder="예: 쎈 B단계 1023번 (2)"></div>
         <div class="field"><label for="qBody">질문 내용</label><textarea id="qBody" rows="6" maxlength="3000" placeholder="어디까지 풀었고 어디서 막혔는지 적어 주면 더 빨리 도와줄 수 있어요."></textarea></div>
         <div class="field"><span class="label">사진 (최대 3장)</span><div class="photo-pick" id="qPhotos"></div><label class="btn btn-line btn-sm photo-add" for="qFile">사진 추가</label><input type="file" id="qFile" accept="image/*" multiple hidden><small>사진은 자동으로 줄여서 올라갑니다.</small></div>
-        <label class="check"><input type="checkbox" id="qShared" checked> 같은 반 친구들도 볼 수 있게 올리기 <span class="muted">(이름은 가운데를 가려서 보여요)</span></label>
+        <p class="note qna-anon">질문은 <strong>이름 없이(익명)</strong> 모든 학생에게 보여요. 누가 올렸는지는 선생님만 알 수 있어요.</p>
         <button class="btn" type="submit">질문 올리기</button>
       </form>
       <article id="qnaDetail" hidden></article>
@@ -1001,7 +1039,7 @@ body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px
   <!-- ===================== 과제 질문 ===================== -->
   <section id="view-hw" class="view" hidden>
     <div class="wrap page narrow">
-      <div class="page-head"><h1>과제 질문</h1><p class="page-desc">과제에서 질문하고 싶은 문항 번호를 골라 보내면, 선생님이 수업·클리닉에서 다뤄 줍니다. 풀이가 올라온 문항은 바로 볼 수 있어요.</p></div>
+      <div class="page-head"><h1>과제 질문</h1><p class="page-desc">과제에서 질문하고 싶은 문항 번호를 골라 보내면, 선생님이 수업·클리닉에서 다뤄 줍니다. 보낸 뒤에도 마감 전까지 언제든 고칠 수 있어요.</p></div>
       <div id="hwBody"></div>
     </div>
   </section>
@@ -1465,15 +1503,30 @@ function noticeRows(list) {
     + `<time class="b-date">${fmtDate(x.date)}</time></a></li>`).join('');
 }
 
+// 메인 구역 번호(01, 02 …)를 보이는 구역 순서대로 다시 매깁니다. 목차 번호도 같이.
+function numberHomeSections() {
+  let k = 0;
+  $$('#view-home > .home-sec').forEach((sec) => {
+    if (sec.hidden) return;
+    const no = pad(++k), el = sec.querySelector('.sec-no');
+    if (el) el.textContent = no;
+    const t = $(`.toc a[href="#/${sec.id === 'news' ? 'notice' : sec.id}"] b`);
+    if (t) t.textContent = no;
+  });
+}
 async function renderHome(_, live = () => true) {
   renderPushBanner();
   renderMine(live).catch(() => {});
   const box = $('#homeNotices');
   if (!fb) { box.innerHTML = ''; return; }
-  try {
-    const list = await fetchNotices();
-    box.innerHTML = list.length ? `<ol class="board compact">${noticeRows(list.slice(0, 4))}</ol>` : '<p class="empty">아직 공지가 없습니다.</p>';
-  } catch { box.innerHTML = '<p class="empty">공지를 불러오지 못했습니다.</p>'; }
+  let list = [];
+  try { list = await fetchNotices(); } catch { list = null; }
+  // 공지가 하나도 없으면 공지 구역(클리닉 안내 포함)과 목차 줄을 숨깁니다.
+  const none = Array.isArray(list) && !list.length;
+  $('#news').hidden = none;
+  $('#tocNews').hidden = none;
+  numberHomeSections();
+  box.innerHTML = list === null ? '<p class="empty">공지를 불러오지 못했습니다.</p>' : list.length ? `<ol class="board compact">${noticeRows(list.slice(0, 4))}</ol>` : '';
 }
 
 /* ==========================================================================
@@ -1536,14 +1589,14 @@ async function renderMine(live) {
         todo.length ? '번호 고르러 가기' : '과제 목록'));
     }
     // 질문: 새 답변(7일 안) → 답변 대기 → 없음
-    if (!qs) cards.push(mineCard('#/qna', '질문', '–', fail, '질문'));
+    if (!qs) cards.push(mineCard('#/qna', '질문 게시판', '–', fail, '질문 게시판'));
     else {
       const wait = qs.filter((q) => !q.answered).length;
       const latest = qs.filter((q) => q.answered).sort((a, b) => String(b.answeredAt || '').localeCompare(String(a.answeredAt || '')))[0];
       const fresh = latest && (Date.now() - new Date(latest.answeredAt)) / 864e5 < 7;
-      cards.push(mineCard(fresh ? `#/qna/${encodeURIComponent(latest.id)}` : qs.length ? '#/qna' : '#/qna/new', '질문',
+      cards.push(mineCard(fresh ? `#/qna/${encodeURIComponent(latest.id)}` : qs.length ? '#/qna' : '#/qna/new', '질문 게시판',
         fresh ? '새 답변이 왔어요' : wait ? `답변 대기 ${wait}개` : qs.length ? '모두 답변 완료' : '질문해 보세요',
-        fresh ? esc(latest.title) : wait ? '선생님이 확인하고 답해 드려요' : '모르는 문제를 사진으로 올려 주세요',
+        fresh ? esc(latest.title) : wait ? '선생님이 확인하고 답해 드려요' : '이름 없이 올리는 질문 게시판이에요',
         fresh ? '답변 보기' : qs.length ? '내 질문' : '질문하기'));
     }
   }
@@ -1846,6 +1899,7 @@ const IMG_MAX = 3, IMG_SIDE = 1400, IMG_BYTES = 300000;
 let qDraft = [];        // 새 질문에 붙일 사진 (dataURL 목록)
 let aDraft = null;      // 답변에 붙일 사진 (null = 예전 사진 그대로 둠)
 let qnaFilter = 'wait'; // 관리자 목록: wait(답변 대기) | all(전체)
+let qnaView = 'all';    // 학생 목록: all(전체) | class(우리 반) | mine(내 질문)
 
 async function loadImage(file) {
   try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); }
@@ -1895,7 +1949,7 @@ function drawPhotos(list, boxSel) {
 // 올라간 사진 줄 (누르면 크게 보기)
 const photoStrip = (imgs) => (imgs?.length ? `<div class="q-photos">${imgs.map((src, i) => `<img src="${src}" alt="사진 ${i + 1}" data-zoom>`).join('')}</div>` : '');
 // 풀이 사진 고르기 칸 (질문 답변: a, 과제 풀이: s)
-const photoField = (prefix, extra = '') => `<div class="field"><span class="label">풀이 사진 (최대 ${IMG_MAX}장)</span>`
+const photoField = (prefix, extra = '') => `<div class="field"><span class="label">사진 (선택, 최대 ${IMG_MAX}장)</span>`
   + `<div class="photo-pick" id="${prefix}Photos"></div><label class="btn btn-line btn-sm photo-add" for="${prefix}File">사진 추가</label><input type="file" id="${prefix}File" accept="image/*" multiple hidden>${extra}</div>`;
 
 // 관리자 메뉴 옆 숫자: 답변을 기다리는 질문 수
@@ -1909,13 +1963,17 @@ async function refreshQnaBadge() {
   } catch { b.hidden = true; }
 }
 
-// mode: admin(이름 · 반 표시) | class(같은 반 친구 질문, 이름 가림) | mine(내 질문)
-function qnaRow(q, mode) {
-  const who = mode === 'admin' ? `${esc(q.authorName)} · ${esc(className(q.classId))}` : mode === 'class' ? esc(maskName(q.authorName)) : '';
-  const d = anyDate(q.createdAt);
+// 질문 게시판은 익명입니다. 학생 화면에는 이름 대신 '익명'(내 글은 '내 질문')과 반 이름만 보이고,
+// 질문 문서에도 이름을 저장하지 않습니다. 선생님 화면은 학생 목록(uid → 이름)으로 누가 올렸는지 보여 줍니다.
+const qnaWho = (q, names) => (isAdmin()
+  ? `${esc(names?.[q.uid] || q.authorName || '(삭제된 학생)')} · ${esc(className(q.classId))}`
+  : `${q.uid === authUser?.uid ? '내 질문' : '익명'} · ${esc(className(q.classId))}`);
+function qnaRow(q, names) {
+  const d = anyDate(q.createdAt), mine = !isAdmin() && q.uid === authUser?.uid;
   return `<li><a href="#/qna/${esc(q.id)}">`
     + `<span class="q-state${q.answered ? ' done' : ''}">${q.answered ? '답변 완료' : '답변 대기'}</span>`
-    + `<span class="b-title">${esc(q.title)}${q.imageCount ? `<em class="q-img">사진 ${q.imageCount}</em>` : ''}${who ? `<span class="sub">${who}</span>` : ''}</span>`
+    + `<span class="b-title">${esc(q.title)}${q.imageCount ? `<em class="q-img">사진 ${q.imageCount}</em>` : ''}`
+    + `<span class="sub">${isAdmin() ? '' : `<span class="q-who${mine ? ' me' : ''}">${mine ? '내 질문' : '익명'}</span>`}${isAdmin() ? qnaWho(q, names) : esc(className(q.classId))}</span></span>`
     + `<time class="b-date">${isNaN(d) ? '' : `${d.getMonth() + 1}.${pad(d.getDate())}`}</time></a></li>`;
 }
 
@@ -1923,7 +1981,7 @@ async function renderQna([id], live) {
   const listBox = $('#qnaList'), detail = $('#qnaDetail'), form = $('#qnaNew');
   listBox.hidden = detail.hidden = form.hidden = true;
   $('#qnaNewBtn').hidden = isAdmin() || !!id;
-  $('#qnaDesc').textContent = isAdmin() ? '학생들이 올린 질문입니다. 답변을 달면 학생 화면에 바로 보여요.' : '모르는 문제를 사진으로 올리면 선생님이 답해 드려요.';
+  $('#qnaDesc').textContent = isAdmin() ? '학생들이 이름 없이 올린 질문입니다. 학생 이름은 선생님 화면에만 보여요. 답변은 모든 학생이 볼 수 있어요.' : '이름 없이 질문을 올리면 선생님이 답해 드려요. 다른 학생의 질문과 답변도 함께 볼 수 있어요.';
   await getClasses();
   if (id === 'new') {
     if (isAdmin()) { go('#/qna'); return; }
@@ -1936,25 +1994,37 @@ async function renderQna([id], live) {
   listBox.hidden = false;
   listBox.innerHTML = loading;
   if (isAdmin()) {
-    const list = (await all(C('questions'))).sort(byCreatedDesc);
+    const [list, users] = await Promise.all([all(C('questions')), getUsers().catch(() => [])]);
     if (!live()) return;
+    list.sort(byCreatedDesc);
+    const names = {};
+    users.forEach((u) => (names[u.id] = u.name));
     const waiting = list.filter((q) => !q.answered), shown = qnaFilter === 'wait' ? waiting : list;
     const tab = (k, label) => `<a href="#/qna" data-qfilter="${k}"${qnaFilter === k ? ' aria-current="page"' : ''}>${label}</a>`;
     listBox.innerHTML = `<div class="seg-tabs">${tab('wait', `답변 대기 ${waiting.length}`)}${tab('all', `전체 ${list.length}`)}</div>
-      ${shown.length ? `<ol class="board qna-board">${shown.map((q) => qnaRow(q, 'admin')).join('')}</ol>` : `<p class="empty">${qnaFilter === 'wait' ? '답변을 기다리는 질문이 없어요.' : '아직 질문이 없어요.'}</p>`}`;
+      ${shown.length ? `<ol class="board qna-board">${shown.map((q) => qnaRow(q, names)).join('')}</ol>` : `<p class="empty">${qnaFilter === 'wait' ? '답변을 기다리는 질문이 없어요.' : '아직 질문이 없어요.'}</p>`}`;
     return;
   }
-  // 학생: 내 질문 + 같은 반 친구들이 공개로 올린 질문
+  // 학생: 게시판 전체(익명) + 내 질문(예전 방식으로 올린 '나만 보기' 질문 포함)
   const uid = authUser.uid;
-  const [mine, shared] = await Promise.all([
-    all(Q('questions', ['uid', '==', uid])),
-    all(Q('questions', ['classId', '==', profile.code || ''], ['shared', '==', true])).catch(() => []),
+  const [board, mine] = await Promise.all([
+    all(Q('questions', ['board', '==', true])).catch(() => []),
+    all(Q('questions', ['uid', '==', uid])).catch(() => []),
   ]);
   if (!live()) return;
-  const others = shared.filter((q) => q.uid !== uid).sort(byCreatedDesc);
-  mine.sort(byCreatedDesc);
-  listBox.innerHTML = `<h2 class="admin-sub">내 질문</h2>${mine.length ? `<ol class="board qna-board">${mine.map((q) => qnaRow(q, 'mine')).join('')}</ol>` : '<p class="empty">아직 올린 질문이 없어요. 위의 [질문하기]를 눌러 보세요.</p>'}
-    <h2 class="admin-sub">우리 반 질문</h2>${others.length ? `<ol class="board qna-board">${others.slice(0, 30).map((q) => qnaRow(q, 'class')).join('')}</ol>` : '<p class="empty">반 친구들이 공개로 올린 질문이 여기에 보여요.</p>'}`;
+  const byId = {};
+  [...board, ...mine].forEach((q) => (byId[q.id] = q));
+  const every = Object.values(byId).sort(byCreatedDesc);
+  const lists = {
+    all: every.filter((q) => q.board || q.uid === uid),
+    class: every.filter((q) => q.classId === (profile.code || '') && (q.board || q.uid === uid)),
+    mine: every.filter((q) => q.uid === uid),
+  };
+  const LIMIT = 60, shown = lists[qnaView] || lists.all;
+  const tab = (k, label) => `<a href="#/qna" data-qview="${k}"${qnaView === k ? ' aria-current="page"' : ''}>${label} ${lists[k].length}</a>`;
+  const emptyMsg = { all: '아직 올라온 질문이 없어요. 첫 질문을 올려 보세요.', class: '우리 반에서 올린 질문이 아직 없어요.', mine: '아직 올린 질문이 없어요. 위의 [질문하기]를 눌러 보세요.' }[qnaView];
+  listBox.innerHTML = `<div class="seg-tabs">${tab('all', '전체')}${tab('class', '우리 반')}${tab('mine', '내 질문')}</div>
+    ${shown.length ? `<ol class="board qna-board">${shown.slice(0, LIMIT).map((q) => qnaRow(q)).join('')}</ol>${shown.length > LIMIT ? `<p class="note">최근 ${LIMIT}개만 보여요.</p>` : ''}` : `<p class="empty">${emptyMsg}</p>`}`;
 }
 
 async function renderQnaDetail(id, live) {
@@ -1969,7 +2039,8 @@ async function renderQnaDetail(id, live) {
   ]);
   if (!live()) return;
   const mine = q.uid === authUser.uid, d = anyDate(q.createdAt), ad = q.answeredAt ? anyDate(q.answeredAt) : null;
-  const who = isAdmin() ? `${esc(q.authorName)} · ${esc(className(q.classId))}` : mine ? '내 질문' : esc(maskName(q.authorName));
+  const who = isAdmin() ? `${esc((await userLabel(q.uid)).replace(/^\(삭제된 학생\)$/, q.authorName || '(삭제된 학생)'))}` : qnaWho(q);
+  if (!live()) return;
   aDraft = null;
 
   const answer = q.answered
@@ -1983,7 +2054,7 @@ async function renderQnaDetail(id, live) {
       </form>`;
   const canDelete = isAdmin() || (mine && !q.answered);
   box.innerHTML = `${back}
-    <header class="post-head"><p class="post-kicker">${q.answered ? '답변 완료' : '답변 대기'}${q.shared ? '' : ' · 비공개'}</p><h2>${esc(q.title)}</h2><time>${who} · ${isNaN(d) ? '' : fmtDT(d)}</time></header>
+    <header class="post-head"><p class="post-kicker">${q.answered ? '답변 완료' : '답변 대기'}${q.board ? '' : ' · 나만 보기(예전 질문)'}</p><h2>${esc(q.title)}</h2><time>${who} · ${isNaN(d) ? '' : fmtDT(d)}</time></header>
     <div class="post-body">${richText(q.body) || '<span class="muted">(내용 없음)</span>'}</div>${photoStrip(qImgs?.images)}
     ${answer}
     ${answerForm}
@@ -1992,7 +2063,7 @@ async function renderQnaDetail(id, live) {
 
 async function submitQuestion(e) {
   e.preventDefault();
-  const title = $('#qTitle').value.trim(), body = $('#qBody').value.trim(), shared = $('#qShared').checked;
+  const title = $('#qTitle').value.trim(), body = $('#qBody').value.trim();
   if (!title) return toast('제목을 적어 주세요.');
   if (!body && !qDraft.length) return toast('질문 내용이나 사진을 넣어 주세요.');
   const btn = e.target.querySelector('button[type=submit]');
@@ -2000,12 +2071,12 @@ async function submitQuestion(e) {
   btn.textContent = '올리는 중…';
   try {
     const id = newId('q'), b = fb.F.writeBatch(fb.db);
-    b.set(D('questions', id), { uid: authUser.uid, authorName: profile.name, classId: profile.code || '', title, body, shared, imageCount: qDraft.length, answered: false, createdAt: nowISO() });
+    // 익명 게시판: 이름은 저장하지 않습니다 (선생님은 uid로 학생을 찾음).
+    b.set(D('questions', id), { uid: authUser.uid, classId: profile.code || '', title, body, board: true, imageCount: qDraft.length, answered: false, createdAt: nowISO() });
     if (qDraft.length) b.set(D('questionImages', id), { images: qDraft });
     await b.commit();
     qDraft = [];
     e.target.reset();
-    $('#qShared').checked = true;
     drawPhotos(qDraft, '#qPhotos');
     toast('질문을 올렸어요. 답변이 달리면 알려 드릴게요.');
     go(`#/qna/${id}`);
@@ -2057,10 +2128,9 @@ async function deleteQuestion(id) {
 
 /* ==========================================================================
    3-10. 과제 질문
-   선생님이 과제(문항 번호 목록)를 등록 → 학생이 질문하고 싶은 번호를 골라 보냄
-   → 선생님은 문항별로 몇 명이 질문했는지 보고, 번호마다 풀이를 올릴 수 있음
-   → 풀이는 그 번호를 질문한 학생에게만 보임
-   데이터: hw/{과제}, hwChecks/{과제_학생}(보낸 번호: wrong), hwSols/{과제_번호순서}(풀이)
+   선생님이 과제(문항 번호 목록)를 등록 → 학생이 질문하고 싶은 번호를 골라 보냄(마감 전까지 언제든 고침)
+   → 선생님은 문항별로 몇 명이 질문했는지, 누가 어떤 번호를 골랐는지 봄
+   데이터: hw/{과제}, hwChecks/{과제_학생}(보낸 번호: wrong). 예전 풀이(hwSols)는 더 쓰지 않습니다.
    ========================================================================== */
 const HW_MAX = 200;
 // '1-30, 45, 서술1-3' → ['1', …, '30', '45', '서술1', '서술2', '서술3']
@@ -2116,7 +2186,7 @@ async function renderHw([id], live) {
     : '<p class="empty">아직 등록된 과제가 없어요. 선생님이 과제를 올리면 여기에 보여요.</p>';
 }
 
-// 학생: 번호 고르기 + 보낸 번호의 풀이
+// 학생: 번호 고르기 + 내가 보낸 번호 확인
 async function renderHwDetail(id, live) {
   const box = $('#hwBody'), uid = authUser.uid, back = '<a class="back" href="#/hw">← 과제 목록</a>';
   let h = null;
@@ -2127,27 +2197,12 @@ async function renderHwDetail(id, live) {
   if (hwPickFor !== id || !hwPick) { hwPick = new Set(c?.wrong || []); hwPickFor = id; }
   hwSent = c;
   hwShown = h;
-  // 보낸 번호 중 풀이가 올라온 것만 불러옵니다.
-  const hasSol = new Set(h.sols || []), sols = {};
-  await Promise.all((c?.wrong || []).filter((n) => hasSol.has(n)).map(async (n) => {
-    const s = await one('hwSols', `${id}_${h.numbers.indexOf(n)}`).catch(() => null);
-    if (s) sols[n] = s;
-  }));
-  if (!live()) return;
-
-  const card = (n) => {
-    const s = sols[n];
-    const sol = s
-      ? `<div class="sol-box"><p class="sol-label">선생님 풀이</p>${s.text ? `<div class="post-body">${richText(s.text)}</div>` : ''}${photoStrip(s.images)}`
-        + `${s.video ? `<p><a class="btn btn-line btn-sm" href="${esc(s.video)}" target="_blank" rel="noopener">풀이 영상 보기</a></p>` : ''}</div>`
-      : '<p class="sol-none">아직 올라온 풀이가 없어요. 선생님이 수업이나 클리닉에서 설명해 줄 거예요.</p>';
-    return `<article class="ask-card"><div class="ask-card-head"><span class="pen-num">${esc(n)}</span></div>${sol}</article>`;
-  };
-  const sentList = !c ? '' : `<h2 class="admin-sub hw-sub">내가 보낸 질문 문항 ${c.wrong.length ? `<span>${c.wrong.length}문항</span>` : ''}</h2>`
-    + (c.wrong.length ? c.wrong.map(card).join('') : '<p class="empty">질문할 문항이 없다고 보냈어요.</p>');
+  const sentList = !c ? '' : `<h2 class="admin-sub hw-sub">선생님께 보낸 문항 ${c.wrong.length ? `<span>${c.wrong.length}문항</span>` : ''}</h2>`
+    + (c.wrong.length ? `<div class="sent-nums">${c.wrong.map((n) => `<span class="ask-num">${esc(n)}</span>`).join('')}</div><p class="note">선생님이 수업이나 클리닉에서 다뤄 줄 거예요.</p>`
+      : '<p class="empty">질문할 문항이 없다고 보냈어요.</p>');
   box.innerHTML = `${back}
     <header class="post-head"><p class="post-kicker">${esc(className(h.classId))}${h.due ? ` · ${dueLabel(h.due)}` : ''}${h.open ? '' : ' · 마감'}</p><h2>${esc(h.title)}</h2><time>${h.numbers.length}문항${c ? ` · 보낸 시각 ${fmtDT(new Date(c.updatedAt))}` : ' · 아직 안 보냄'}</time></header>
-    <p class="note hw-lead">${h.open ? '질문하고 싶은 <strong>문항 번호</strong>를 모두 누르고 보내세요. 다시 누르면 취소돼요.' : '마감된 과제라 번호를 더 바꿀 수 없어요.'}</p>
+    <p class="note hw-lead">${h.open ? '질문하고 싶은 <strong>문항 번호</strong>를 모두 누르고 보내세요. 다시 누르면 취소돼요. 보낸 뒤에도 마감 전까지 언제든 고쳐서 다시 보낼 수 있어요.' : '마감된 과제라 번호를 더 바꿀 수 없어요.'}</p>
     <div class="num-grid" role="group" aria-label="질문할 문항 고르기">${h.numbers.map((n) => `<button type="button" class="num${hwPick.has(n) ? ' on' : ''}" data-pick="${esc(n)}" aria-pressed="${hwPick.has(n)}"${h.open ? '' : ' disabled'}>${esc(n)}</button>`).join('')}</div>
     ${h.open ? '<div class="send-bar" id="sendBar" hidden></div>' : ''}
     ${sentList}`;
@@ -2358,8 +2413,10 @@ async function renderConsult() {
   $('#consultForm').hidden = false;
   $('#consultDone').hidden = true;
   if (fb) await getClasses();
+  // 선택지는 메인 '수업 안내' 표의 반 이름을 그대로 씁니다 (표를 고치면 같이 바뀜).
   const s = $('#cClass'), cur = s.value;
-  s.innerHTML = `<option value="">아직 잘 모르겠어요</option>${(classCache || []).map((c) => `<option>${esc(c.name)}</option>`).join('')}`;
+  const names = [...$$('#classes .class-tbl tbody tr strong')].map((el) => el.textContent.trim()).filter(Boolean);
+  s.innerHTML = `<option value="">아직 잘 모르겠어요</option>${names.map((n) => `<option>${esc(n)}</option>`).join('')}`;
   s.value = cur;
 }
 
@@ -2975,7 +3032,6 @@ adminActions.delRecordDay = async () => {
 let hwClass = '';      // 목록에서 고른 반
 let hwResult = null;   // 결과 화면의 과제와 집계 { h, cnt, who, total }
 let hwSelected = null; // 결과 화면에서 고른 번호 순서
-let solDraft = [];     // 풀이 사진
 
 adminTabs.hw = async (body, live, hwId) => {
   if (!classCache.length) { body.innerHTML = needClasses(); return; }
@@ -2993,11 +3049,11 @@ adminTabs.hw = async (body, live, hwId) => {
       <div class="field"><label for="hwDue">마감일 (선택)</label><input type="date" id="hwDue"></div>
       <label class="check"><input type="checkbox" id="hwNotify" checked> 그 반 학생에게 폰 알림 보내기</label>
       <button class="btn" type="submit">과제 등록</button>
-      <p class="note">풀이는 등록한 뒤 결과 화면에서 번호를 눌러 올릴 수 있어요. 풀이는 <strong>그 번호를 질문한 학생에게만</strong> 보입니다.</p>
+      <p class="note">학생이 고른 문항은 결과 화면에서 문항별 · 학생별로 볼 수 있어요.</p>
     </form>
     <div>
       <div class="toolbar"><select id="hwFilter" aria-label="반 고르기"><option value="">전체 반</option>${classOptions(hwClass)}</select><span class="muted">${shown.length}개</span></div>
-      ${shown.map((h) => `<div class="admin-item"><div class="admin-item-head"><strong>${h.open ? '' : '<span class="tag">마감</span>'}${esc(h.title)}</strong><time class="admin-date">${h.due ? `${fmtDate(h.due)} 마감` : ''}</time></div><p class="admin-names">${esc(className(h.classId))} · ${h.numbers.length}문항 · 풀이 ${(h.sols || []).length}개</p><div class="admin-actions"><a class="link-btn" href="#/admin/hw/${esc(h.id)}">결과 · 풀이</a></div></div>`).join('') || '<p class="empty">아직 등록한 과제가 없어요.</p>'}
+      ${shown.map((h) => `<div class="admin-item"><div class="admin-item-head"><strong>${h.open ? '' : '<span class="tag">마감</span>'}${esc(h.title)}</strong><time class="admin-date">${h.due ? `${fmtDate(h.due)} 마감` : ''}</time></div><p class="admin-names">${esc(className(h.classId))} · ${h.numbers.length}문항</p><div class="admin-actions"><a class="link-btn" href="#/admin/hw/${esc(h.id)}">결과 보기</a></div></div>`).join('') || '<p class="empty">아직 등록한 과제가 없어요.</p>'}
     </div>
   </div>`;
 };
@@ -3039,16 +3095,15 @@ async function renderHwResult(body, live, hwId) {
   const total = checks.length, pct = (n) => (total ? Math.round((cnt[n] / total) * 100) : 0);
   const top = h.numbers.filter((n) => cnt[n]).sort((a, b) => cnt[b] - cnt[a]).slice(0, 8);
   const avgAsk = total ? (checks.reduce((s, c) => s + c.wrong.length, 0) / total).toFixed(1) : '–';
-  const hasSol = new Set(h.sols || []);
   hwResult = { h, cnt, who, total };
 
   const stats = statBox('제출', `${total}<small>/${studs.length}명</small>`, missing.length ? `미제출 ${missing.length}명` : studs.length ? '모두 제출' : '반에 학생 없음')
     + statBox('1인당 질문', avgAsk, '평균 문항 수')
     + statBox('가장 많이 질문한 문항', top[0] ? esc(top[0]) : '–', top[0] ? `${cnt[top[0]]}명 · ${pct(top[0])}%` : '아직 없음');
-  const topList = !top.length ? '' : `<h2 class="admin-sub">질문이 많은 문항 <span>수업·클리닉에서 먼저 다뤄 보세요</span></h2><ol class="top-list">${top.map((n) => `<li><button class="link-btn" data-hwn="${h.numbers.indexOf(n)}">${esc(n)}</button><span class="top-bar"><i style="width:${pct(n)}%"></i></span><span class="muted">${cnt[n]}명 · ${pct(n)}%</span>${hasSol.has(n) ? '<span class="sol-dot">풀이 있음</span>' : ''}</li>`).join('')}</ol>`;
+  const topList = !top.length ? '' : `<h2 class="admin-sub">질문이 많은 문항 <span>수업·클리닉에서 먼저 다뤄 보세요</span></h2><ol class="top-list">${top.map((n) => `<li><button class="link-btn" data-hwn="${h.numbers.indexOf(n)}">${esc(n)}</button><span class="top-bar"><i style="width:${pct(n)}%"></i></span><span class="muted">${cnt[n]}명 · ${pct(n)}%</span></li>`).join('')}</ol>`;
   const heat = h.numbers.map((n, i) => {
-    const cls = `num${hasSol.has(n) ? ' has-sol' : ''}${total && cnt[n] / total >= 0.5 ? ' hot' : ''}${i === hwSelected ? ' sel' : ''}`;
-    return `<button type="button" class="${cls}" data-hwn="${i}" style="--r:${total ? (cnt[n] / total).toFixed(2) : 0}" aria-label="${esc(n)}번, ${cnt[n]}명 질문${hasSol.has(n) ? ', 풀이 있음' : ''}">${esc(n)}${cnt[n] ? `<em>${cnt[n]}</em>` : ''}</button>`;
+    const cls = `num${total && cnt[n] / total >= 0.5 ? ' hot' : ''}${i === hwSelected ? ' sel' : ''}`;
+    return `<button type="button" class="${cls}" data-hwn="${i}" style="--r:${total ? (cnt[n] / total).toFixed(2) : 0}" aria-label="${esc(n)}번, ${cnt[n]}명 질문">${esc(n)}${cnt[n] ? `<em>${cnt[n]}</em>` : ''}</button>`;
   }).join('');
   const studentTable = !rows.length ? '<p class="empty">이 반에 가입한 학생이 없어요.</p>'
     : `<table class="tbl rec-tbl"><thead><tr><th>학생</th><th>질문 수</th><th>질문 문항</th></tr></thead><tbody>${rows.map((u) => {
@@ -3063,69 +3118,31 @@ async function renderHwResult(body, live, hwId) {
     <div class="stats">${stats}</div>
     ${missing.length ? `<p class="admin-names hw-missing">미제출: ${missing.map((u) => esc(u.name)).join(', ')}</p>` : ''}
     ${topList}
-    <h2 class="admin-sub">문항별 질문 <span>번호를 누르면 질문한 학생과 풀이 등록 칸이 열려요</span></h2>
+    <h2 class="admin-sub">문항별 질문 <span>번호를 누르면 그 문항을 고른 학생이 보여요</span></h2>
     <div class="num-grid heat">${heat}</div>
-    <p class="note">색이 진할수록 질문이 많은 문항, 숫자는 질문한 학생 수, 밑줄은 풀이를 올린 문항입니다.</p>
+    <p class="note">색이 진할수록 질문이 많은 문항, 숫자는 질문한 학생 수입니다.</p>
     <div id="hwPanel"></div>
     <h2 class="admin-sub">학생별</h2>
     ${studentTable}`;
   if (hwSelected != null && hwSelected < h.numbers.length) await openHwNumber(hwSelected, false);
 }
 
-// 번호 하나: 질문한 학생 + 풀이 올리기 칸
+// 번호 하나: 그 문항을 고른 학생
 async function openHwNumber(i, scroll = true) {
-  const { h, cnt, who } = hwResult, n = h.numbers[i];
+  const { cnt, who, h } = hwResult, n = h.numbers[i];
   hwSelected = i;
   $$('.num-grid.heat .num').forEach((b) => b.classList.toggle('sel', +b.dataset.hwn === i));
   const panel = $('#hwPanel');
-  panel.innerHTML = loading;
-  const sol = (h.sols || []).includes(n) ? await one('hwSols', `${h.id}_${i}`).catch(() => null) : null;
-  solDraft = sol?.images ? [...sol.images] : [];
   panel.innerHTML = `<div class="panel hw-panel"><h3 class="panel-title">${esc(n)}번 <span class="muted">${cnt[n]}명 질문</span></h3>
-    <p class="admin-names">${who[n].length ? who[n].map(esc).join(', ') : '이 문항을 질문한 학생이 없어요.'}</p>
-    <form class="form" data-form="sol" data-i="${i}">
-      <div class="field"><label for="sText">풀이 메모</label><textarea id="sText" rows="3" maxlength="2000" placeholder="핵심 아이디어, 놓치기 쉬운 조건 등">${esc(sol?.text || '')}</textarea></div>
-      ${photoField('s')}
-      <div class="field"><label for="sVideo">풀이 영상 링크 (선택)</label><input id="sVideo" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://youtu.be/… (시작 시간이 들어간 링크도 돼요)" value="${esc(sol?.video || '')}"></div>
-      <div class="rec-save"><button class="btn" type="submit">${sol ? '풀이 저장' : '풀이 올리기'}</button>${sol ? '<button type="button" class="link-danger" data-act="delSol">풀이 삭제</button>' : ''}</div>
-      <p class="note">이 번호를 질문한 학생에게만 보여요. 나중에 이 번호를 질문하는 학생에게도 바로 보입니다.</p>
-    </form></div>`;
-  drawPhotos(solDraft, '#sPhotos');
+    <p class="admin-names">${who[n].length ? who[n].map(esc).join(', ') : '이 문항을 고른 학생이 없어요.'}</p></div>`;
   if (scroll) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-
-// 풀이는 hwSols/{과제_번호순서}, 풀이가 있는 번호 목록은 hw.sols
-adminForms.sol = async (form) => {
-  const i = +form.dataset.i, { h } = hwResult, n = h.numbers[i], text = $('#sText').value.trim(), video = $('#sVideo').value.trim();
-  if (video && !/^https:\/\/[^\s"'<>]+$/.test(video)) return toast('영상 링크는 https://로 시작하는 주소를 붙여 넣어 주세요.');
-  if (!text && !solDraft.length && !video) return toast('풀이 메모, 사진, 영상 링크 중 하나는 넣어 주세요.');
-  const cur = await one('hw', h.id);
-  if (!cur) throw '지워진 과제입니다.';
-  const sols = cur.numbers.filter((x) => x === n || (cur.sols || []).includes(x));
-  const b = fb.F.writeBatch(fb.db);
-  b.set(D('hwSols', `${h.id}_${i}`), { hwId: h.id, n, text, images: solDraft, video, updatedAt: nowISO() });
-  b.update(D('hw', h.id), { sols });
-  try { await b.commit(); } catch (err) { throw saveError(err); }
-  toast(`${n}번 풀이를 올렸어요.`);
-  return true;
-};
-adminActions.delSol = async () => {
-  const { h } = hwResult, i = hwSelected, n = h.numbers[i];
-  if (!confirm(`${n}번 풀이를 삭제할까요?`)) return false;
-  const cur = await one('hw', h.id);
-  if (!cur) return false;
-  const b = fb.F.writeBatch(fb.db);
-  b.delete(D('hwSols', `${h.id}_${i}`));
-  b.update(D('hw', h.id), { sols: (cur.sols || []).filter((x) => x !== n) });
-  await b.commit();
-  toast('풀이를 삭제했어요.');
-};
 adminActions.toggleHwOpen = async (on) => {
   await fb.F.updateDoc(D('hw', hwResult.h.id), { open: on === '1' });
-  toast(on === '1' ? '다시 열었어요. 학생이 번호를 고칠 수 있어요.' : '마감했어요. 학생은 번호를 더 바꿀 수 없고, 풀이는 계속 볼 수 있어요.');
+  toast(on === '1' ? '다시 열었어요. 학생이 번호를 고칠 수 있어요.' : '마감했어요. 학생은 번호를 더 바꿀 수 없어요.');
 };
 adminActions.delHw = async () => {
-  if (!confirm('이 과제를 삭제할까요? 학생들이 보낸 질문 문항과 올린 풀이도 모두 지워집니다.')) return false;
+  if (!confirm('이 과제를 삭제할까요? 학생들이 보낸 질문 문항도 모두 지워집니다.')) return false;
   const id = hwResult.h.id, h = await one('hw', id);
   if (h) {
     const checks = await all(Q('hwChecks', ['hwId', '==', id]));
@@ -3762,7 +3779,7 @@ document.addEventListener('click', async (e) => {
   if ((el = hit('[data-rep-zoom]'))) { el.parentElement.classList.toggle('is-zoom'); return; }
   // 고른 사진 빼기 (질문 · 답변 · 풀이)
   if ((el = hit('[data-photo-del]'))) {
-    const list = el.dataset.box === '#aPhotos' ? aDraft : el.dataset.box === '#sPhotos' ? solDraft : qDraft;
+    const list = el.dataset.box === '#aPhotos' ? aDraft : qDraft;
     list.splice(+el.dataset.photoDel, 1);
     drawPhotos(list, el.dataset.box);
     return;
@@ -3775,6 +3792,7 @@ document.addEventListener('click', async (e) => {
   if ((el = hit('[data-book],[data-cancel],[data-wait],[data-unwait]'))) { bookingButton(el); return; }
   if ((el = hit('[data-qdel]'))) { deleteQuestion(el.dataset.qdel); return; }
   if ((el = hit('[data-qfilter]'))) { e.preventDefault(); qnaFilter = el.dataset.qfilter; renderQna([], () => true); return; }
+  if ((el = hit('[data-qview]'))) { e.preventDefault(); qnaView = el.dataset.qview; renderQna([], () => true); return; }
   if ((el = hit('[data-inv]'))) { inviteAction(el.dataset.inv, el.dataset.id, el); return; }
   if (hit('[data-rec-all]')) { recShowAll = !recShowAll; renderRecord([], () => true); return; }
   if ((el = hit('[data-pick]'))) { togglePick(el); return; }
@@ -3819,7 +3837,6 @@ document.addEventListener('change', async (e) => {
   if (t.id === 'qFile') { await addPhotos(files(), qDraft, '#qPhotos'); return; }
   if (t.id === 'aFile') { aDraft = aDraft || []; await addPhotos(files(), aDraft, '#aPhotos'); return; }
   if (!isAdmin()) return;
-  if (t.id === 'sFile') { await addPhotos(files(), solDraft, '#sPhotos'); return; }
   if (t.name === 'mType') { $$('[data-for]').forEach((el) => (el.hidden = el.dataset.for !== t.value)); return; }
   if (t.id === 'recClass') { recClass = t.value; rerenderAdmin(); return; }
   if (t.id === 'recDate') { recDate = t.value || todayStr(); rerenderAdmin(); return; }
