@@ -910,7 +910,7 @@ body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px
 .nav a[data-more]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Ccircle cx='5' cy='12' r='2'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='19' cy='12' r='2'/%3E%3C/svg%3E")}
 @media (max-width:760px){
   body[data-role="student"] .nav a.nav-more,body[data-role="admin"] .nav a.nav-more{display:flex}
-  body[data-role="student"] .nav :is([data-nav="videos"],[data-nav="materials"],[data-nav="record"]),
+  body[data-role="student"] .nav :is([data-nav="clinic"],[data-nav="hw"],[data-nav="record"]),
   body[data-role="admin"] .nav :is([data-nav="videos"],[data-nav="materials"],[data-nav="hw"]){display:none}
   .nav a.nav-more.is-cur{background:var(--accent-soft);color:var(--accent)}
   .todo li{grid-template-columns:52px minmax(0,1fr)}
@@ -1037,6 +1037,34 @@ html,body{overflow-x:clip}
 .kk-dot::after{content:"";position:absolute;left:5px;top:6px;width:8px;height:5px;border-radius:50%;background:#3C1E1E}
 .auth-side .btn-kakao{margin-top:10px}
 .cta-pair .btn{white-space:nowrap}
+
+/* v10: 학부모 연결 자리 · 관계 고르기 */
+.rel-slots{list-style:none;margin:12px 0 14px;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.rel-slot{display:flex;align-items:center;gap:10px;padding:8px 14px;border:1px dashed var(--rule);border-radius:var(--radius);font-size:.92rem}
+.rel-slot.is-on{border-style:solid;background:var(--surface)}
+.rel-name{font-weight:700}
+.seg-pick label.is-off{opacity:.45;text-decoration:line-through}
+#pNamePreview{margin:-6px 0 14px;color:var(--accent)}
+
+/* v10: 선생님께 문의 · 폰 표 칸 이름 · 요약 한 줄 */
+.nav a[data-nav="ask"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E")}
+@media (max-width:860px){ body[data-role="student"] #navAsk{display:none} }
+@media (max-width:760px){
+  .rec-tbl td[data-l]{display:flex;align-items:center;gap:6px}
+  .rec-tbl td[data-l]::before{content:attr(data-l);font-size:.76rem;color:var(--muted)}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .stat{padding-top:8px}
+  .stat-label{font-size:.74rem}
+  .stat-big{font-size:1.3rem}
+  .stat-big .red-pen{font-size:1.9rem}
+  .stat-sub{font-size:.74rem;line-height:1.4}
+}
+
+/* v10: 학생 폰 탭 순서 — 홈 · 게시판 · 수업 영상 · 학습 자료 · 더보기 */
+@media (max-width:760px){
+  body[data-role="student"] .nav [data-nav="home"]{order:-2}
+  body[data-role="student"] .nav [data-nav="qna"]{order:-1}
+}
 </style>
 </head>
 <body data-page="home">
@@ -1063,6 +1091,7 @@ html,body{overflow-x:clip}
       <a href="#/admin" data-nav="admin" id="navAdmin" hidden>관리<em class="nav-badge" id="adminBadge" hidden></em></a>
       <a href="#/more" class="nav-more" id="navMore" data-more role="button" aria-haspopup="dialog">더보기</a>
       <a href="#/consult" data-nav="consult" id="navConsult" class="nav-cta">상담 신청</a>
+      <a href="https://pf.kakao.com/_EMvxmX/chat" target="_blank" rel="noopener" data-nav="ask" id="navAsk" class="nav-cta nav-ask" aria-label="선생님께 문의" hidden><span class="lbl-full">선생님께 문의</span><span class="lbl-short">문의</span></a>
     </nav>
     <div class="account"><a href="#/me" id="navMe" class="me-link" data-nav="me" hidden><span id="whoami" class="whoami"></span><span class="me-short">내 정보</span></a><a href="#/login" id="navLogin" class="account-btn">로그인</a></div>
   </div>
@@ -1361,8 +1390,10 @@ html,body{overflow-x:clip}
           <p class="form-alt">이미 계정이 있나요? <a href="#/login">로그인</a></p>
         </form>
         <form id="parentForm" class="form" hidden>
-          <div class="field"><label for="pName">학부모 이름</label><input type="text" id="pName" autocomplete="name" placeholder="예: 홍길동 어머니"></div>
           <div class="field"><label for="pCode">초대 코드</label><input type="text" id="pCode" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="자녀에게 받은 코드 (예: abcd-1234)"><small id="pCodeInfo" class="field-msg" aria-live="polite"></small></div>
+          <fieldset class="field seg-pick" id="pRelBox"><legend class="label">자녀와의 관계</legend>
+            <label><input type="radio" name="pRel" value="mother" checked> 어머님</label><label><input type="radio" name="pRel" value="father"> 아버님</label></fieldset>
+          <p class="field-msg" id="pNamePreview" aria-live="polite"></p>
           <div class="field"><label for="pId">아이디</label><input type="text" id="pId" autocomplete="username" autocapitalize="off" spellcheck="false"><small>영문·숫자 3~20자</small></div>
           <div class="field"><label for="pPw">비밀번호</label><input type="password" id="pPw" autocomplete="new-password"><small>6자리 이상</small></div>
           <button class="btn" type="submit">학부모로 가입하기</button>
@@ -1516,6 +1547,17 @@ const callName = (n) => {
 const ddays = (s) => Math.round((new Date(s + 'T00:00') - new Date(todayStr() + 'T00:00')) / 864e5);
 const ddayLabel = (s) => { const n = ddays(s); return n > 0 ? `D-${n}` : n === 0 ? 'D-day' : '마감 지남'; };
 // 채점 도장 배지
+// '홍길동 어머님' 같은 이름 뒤에는 '님'을 또 붙이지 않습니다.
+const withNim = (n) => (/님$/.test(String(n || '')) ? String(n) : `${n}님`);
+const REL_LABEL = { mother: '어머님', father: '아버님' };
+// 자녀 이름에서 성을 뗍니다. 두 글자 성(남궁·제갈 등)은 네 글자 이름일 때만, 두 글자 이름은 그대로 둡니다.
+const DOUBLE_SURNAME = ['남궁', '제갈', '선우', '황보', '독고', '사공', '서문', '동방', '어금', '망절', '장곡'];
+const givenName = (n) => { n = String(n || '').trim(); if (n.length >= 4 && DOUBLE_SURNAME.includes(n.slice(0, 2))) return n.slice(2); if (n.length >= 3 && !DOUBLE_SURNAME.includes(n.slice(0, 2))) return n.slice(1); return n; };
+const parentRel = (p) => p?.relation || (/아버|아빠|부친/.test(p?.name || '') ? 'father' : 'mother');
+// 화면에 부르는 이름: 학부모는 '길동 어머님', 그 밖에는 저장된 이름
+const callParent = (p) => (p?.childName ? `${givenName(p.childName)} ${REL_LABEL[parentRel(p)]}` : withNim(p?.name));
+// 관리 화면처럼 누구 학부모인지 구분해야 하는 곳: '홍길동 어머님'
+const fullParent = (p) => (p?.childName ? `${p.childName} ${REL_LABEL[parentRel(p)]}` : p?.name);
 const stamp = (text, kind = '', sm = false) => `<span class="stamp${kind ? ' ' + kind : ''}${sm ? ' sm' : ''}">${text}</span>`;
 
 // 빈 화면 손그림 (연보라 선 + 형광펜 한 줄)
@@ -1539,6 +1581,9 @@ function toggleWatched(id) {
   lsSet(watchedKey(), JSON.stringify([...w]));
   return w.has(id);
 }
+// 학생·학부모 화면: 응시 3명 미만이면 반 평균·최고 점수를 감춥니다.
+const avgOk = (x) => x?.avg != null && (x.avgManual || (x.count ?? 0) >= 3);
+const hideSmall = (list) => (isAdmin() ? list : list.map((x) => (avgOk(x) ? x : { ...x, avg: null, top: null })));
 const statBox = (label, big, sub) => `<div class="stat"><span class="stat-label">${label}</span><span class="stat-big">${big}</span><span class="stat-sub">${sub}</span></div>`;
 
 // 화면 아래에 잠깐 뜨는 안내
@@ -1553,6 +1598,7 @@ function toast(msg) {
 // 오류를 사람이 읽을 수 있는 문장으로. 우리 코드가 throw '문장' 으로 던진 것은 그대로 보여 줍니다.
 function fbError(e) {
   const c = String(e?.code || '');
+  if (c === 'invite-closed') return '이 초대 코드로는 가입할 수 없어요. 자녀에게 새 코드를 받아 주세요. (같은 관계로 이미 가입했거나, 코드가 바뀌었을 수 있어요)';
   if (c.includes('email-already-in-use')) return '이미 사용 중인 아이디입니다.';
   if (c.includes('invalid-email')) return '아이디는 영문과 숫자로만 만들어 주세요.';
   if (c.includes('weak-password')) return '비밀번호는 6자리 이상이어야 합니다.';
@@ -1661,9 +1707,10 @@ function updateHeader() {
   else { loginBtn.textContent = '로그인'; loginBtn.href = '#/login'; }
   loginBtn.classList.toggle('is-out', !!authUser); // 로그아웃은 눈에 덜 띄는 글자 링크로
   $('#navMe').hidden = !isIn();
-  $('#whoami').textContent = isAdmin() ? '관리자' : profile ? `${profile.name}님` : '';
+  $('#whoami').textContent = isAdmin() ? '관리자' : profile ? (isParent() ? callParent(profile) : withNim(profile.name)) : '';
   $('#navAdmin').hidden = !isAdmin();
   $('#navConsult').hidden = !!authUser;
+  $('#navAsk').hidden = !isIn() || isAdmin();
   $('#navClasses').hidden = !!authUser;
   // 로그인 전: 공지 · 수업 안내 · 상담 신청만 (수강생 메뉴는 로그인 뒤에 보임. 주소로 들어오면 로그인 화면으로 안내)
   // 학부모: 영상·자료·질문·과제 질문 메뉴는 숨기고, 클리닉은 '자녀 클리닉'
@@ -1692,7 +1739,7 @@ const go = (hash) => { if (location.hash === hash) route(); else location.hash =
 const hiddenInTabs = (a) => !a.hidden && getComputedStyle(a).display === 'none';
 function openMore() {
   const items = [...$$('.nav a[data-nav]')].filter((a) => hiddenInTabs(a) && a.dataset.nav !== 'home');
-  const tile = (a) => `<a href="${a.getAttribute('href')}" data-nav="${a.dataset.nav}"${a.hasAttribute('aria-current') ? ' aria-current="page"' : ''} style="--ic:${esc(getComputedStyle(a).getPropertyValue('--ic').trim())}">${esc(a.getAttribute('aria-label') || a.textContent.trim())}</a>`;
+  const tile = (a) => `<a href="${a.getAttribute('href')}"${a.target ? ' target="_blank" rel="noopener"' : ''} data-nav="${a.dataset.nav}"${a.hasAttribute('aria-current') ? ' aria-current="page"' : ''} style="--ic:${esc(getComputedStyle(a).getPropertyValue('--ic').trim())}">${esc(a.getAttribute('aria-label') || a.textContent.trim())}</a>`;
   $('#moreGrid').innerHTML = items.map(tile).join('')
     + (isIn() ? `<a href="#/me" data-k="me"${document.body.dataset.page === 'me' ? ' aria-current="page"' : ''}>내 정보</a>` : '')
     + '<a href="#/install" data-k="install">앱으로 설치</a><a href="#/logout" data-k="logout">로그아웃</a>';
@@ -1804,7 +1851,7 @@ function noticeRows(list) {
 function numberHomeSections() {
   let k = 0;
   $$('#view-home > .home-sec').forEach((sec) => {
-    if (sec.hidden || getComputedStyle(sec).display === 'none') return;
+    if (sec.hidden || getComputedStyle(sec).display === 'none') { const e0 = sec.querySelector('.sec-no'); if (e0) e0.textContent = ''; return; }
     const no = pad(++k), el = sec.querySelector('.sec-no');
     if (el) el.textContent = no;
     const t = $(`.toc a[href="#/${sec.id === 'news' ? 'notice' : sec.id}"] b`);
@@ -1840,7 +1887,7 @@ async function renderMine(live) {
   box.hidden = !member;
   if (!member) { box.innerHTML = ''; return; }
   const parent = isParent(), uid = parent ? profile.childUid : authUser.uid;
-  const now = new Date(), dateLine = `<p class="note-date">${now.getMonth() + 1}월 ${now.getDate()}일 ${WD[now.getDay()]}요일${parent ? ` · ${esc(profile.name)}님, 안녕하세요` : ''}</p>`;
+  const now = new Date(), dateLine = `<p class="note-date">${now.getMonth() + 1}월 ${now.getDate()}일 ${WD[now.getDay()]}요일${parent ? ` · ${esc(callParent(profile))}, 안녕하세요` : ''}</p>`;
   const hiFor = (n) => (parent ? `${esc(profile.childName)} 학생의 <em>이번 주</em>` : n == null ? `${esc(callName(profile.name))}, 이번 주 노트`
     : n ? `${esc(callName(profile.name))}, 이번 주 할 일 <em>${n}개</em>` : `${esc(callName(profile.name))}, 이번 주 할 일은 <em>다 했어요</em>`);
   box.innerHTML = `<div class="mine-head"><h1 class="note-hi">${hiFor(null)}</h1>${dateLine}</div>${loading}`;
@@ -1852,8 +1899,8 @@ async function renderMine(live) {
     get(all(Q('hwChecks', ['uid', '==', uid]))),
     parent ? null : get(all(Q('questions', ['uid', '==', uid]))),
     get(all(Q('logs', ['uid', '==', uid]))),
-    get(all(Q('scores', ['uid', '==', uid]))),
-    get(all(Q('reports', ['uid', '==', uid]))),
+    get(all(Q('scores', ['uid', '==', uid])).then(hideSmall)),
+    get(all(Q('reports', ['uid', '==', uid])).then(hideSmall)),
     get(fetchNotices()),
     parent ? null : get(fetchMine('materials')),
     parent ? null : get(fetchMine('videos')),
@@ -1894,7 +1941,7 @@ async function renderMine(live) {
     (logs || []).filter((l) => l.date >= wk && l.date <= todayStr()).forEach((l) => {
       const d = dayInfo(l.date);
       items.push({ key: l.date + 'c', html: `<li class="is-done"><span class="dday">${d.md}</span>`
-        + `<div><strong>수업 ${d.md} (${d.wd[0]})</strong><span class="sub">${l.attend ? stamp(esc(l.attend), attKind(l.attend), true) : ''} ${l.homework ? stamp(`과제 ${esc(l.homework)}`, hwKind(l.homework), true) : ''}${l.memo ? ` · ${esc(l.memo)}` : ''}</span></div>`
+        + `<div><strong>수업 (${d.wd[0]})</strong><span class="sub">${l.attend ? stamp(esc(l.attend), attKind(l.attend), true) : ''} ${l.homework ? stamp(`과제 ${esc(l.homework)}`, hwKind(l.homework), true) : ''}${l.memo ? ` · ${esc(l.memo)}` : ''}</span></div>`
         + '</li>' });
     });
     (checks || []).filter((c) => String(c.submittedAt || c.updatedAt || '').slice(0, 10) >= wk).forEach((c) => {
@@ -1938,7 +1985,7 @@ async function renderMine(live) {
 
   box.innerHTML = `<div class="mine-head"><h1 class="note-hi">${hiFor(parent ? 0 : todoCount)}</h1>${dateLine}</div>
     <div class="note-grid">
-      <section class="note-card"><h2 class="note-label">${parent ? '이번 주 일정' : '이번 주'}<a href="${parent ? '#/clinic' : '#/hw'}">${parent ? '자녀 클리닉 →' : '과제 질문 →'}</a></h2>${weekBody}</section>
+      <section class="note-card"><h2 class="note-label">${parent ? '이번 주 일정' : '이번 주'}<a href="${parent ? '#/record' : '#/hw'}">${parent ? '학습 기록 →' : '과제 질문 →'}</a></h2>${weekBody}</section>
       <section class="note-card"><h2 class="note-label">새 소식<a href="#/notice">공지 →</a></h2>${newsBody}</section>
       <section class="note-card wide"><h2 class="note-label">최근 성적<a href="#/record">학습 기록 →</a></h2>${scoreBody}</section>
     </div>
@@ -2596,9 +2643,9 @@ async function renderRecord(parts = [], live) {
   $('#recDesc').textContent = '선생님이 기록한 출결·과제, 시험 점수와 성취도 보고서입니다.';
   const [logs, scores, checks, reports] = await Promise.all([
     all(Q('logs', ['uid', '==', uid])),
-    all(Q('scores', ['uid', '==', uid])),
+    all(Q('scores', ['uid', '==', uid])).then(hideSmall),
     all(Q('hwChecks', ['uid', '==', uid])).catch(() => []),
-    all(Q('reports', ['uid', '==', uid])).catch(() => []),
+    all(Q('reports', ['uid', '==', uid])).then(hideSmall).catch(() => []),
   ]);
   if (!live()) return;
   logs.sort((a, b) => b.date.localeCompare(a.date));
@@ -2619,7 +2666,7 @@ async function renderRecord(parts = [], live) {
   const summary = `<div class="stats">
     ${statBox('최근 4주 출석', att.length ? `${present}/${att.length}` : '–', att.length ? `지각 ${late} · 결석 ${absent}` : '기록 없음')}
     ${statBox('최근 4주 과제', hw.length ? `${Math.round((hwDone / hw.length) * 100)}%` : '–', hw.length ? `완료 ${hwDone} / ${hw.length}회` : '기록 없음')}
-    ${statBox('최근 시험', last ? `<span class="red-pen">${fmtScore(last.score)}</span><small>/${fmtScore(last.maxScore)}</small>` : '–', last ? `${esc(last.title)} · 반 평균 ${fmtScore(last.avg)}` : '기록 없음')}
+    ${statBox('최근 시험', last ? `<span class="red-pen">${fmtScore(last.score)}</span><small>/${fmtScore(last.maxScore)}</small>` : '–', last ? `${esc(last.title)}${last.avg != null ? ` · 반 평균 ${fmtScore(last.avg)}` : ''}` : '기록 없음')}
   </div>`;
 
   // 출결 · 과제 (처음엔 최근 15개)
@@ -2627,7 +2674,7 @@ async function renderRecord(parts = [], live) {
   const logTable = !logs.length ? '<p class="empty">아직 출결·과제 기록이 없어요.</p>'
     : `<table class="tbl rec-tbl"><thead><tr><th>날짜</th><th>출결</th><th>과제</th><th>메모</th></tr></thead><tbody>${shown.map((l) => {
       const d = dayInfo(l.date);
-      return `<tr><td class="c-day">${d.md} <span class="muted">${d.wd[0]}</span></td><td>${chip(l.attend)}</td><td>${chip(l.homework)}</td><td class="c-memo">${esc(l.memo || '')}</td></tr>`;
+      return `<tr><td class="c-day">${d.md} <span class="muted">${d.wd[0]}</span></td><td data-l="출결">${chip(l.attend)}</td><td data-l="과제">${chip(l.homework)}</td><td class="c-memo">${esc(l.memo || '')}</td></tr>`;
     }).join('')}</tbody></table>`
     + (logs.length > 15 ? `<button class="link-btn more-btn" data-rec-all>${recShowAll ? '최근 15개만 보기' : `전체 ${logs.length}개 보기`}</button>` : '');
 
@@ -2644,10 +2691,10 @@ async function renderRecord(parts = [], live) {
   const scoreTable = !scores.length ? '<p class="empty">아직 시험 점수가 없어요.</p>'
     : `<table class="tbl rec-tbl score-tbl"><thead><tr><th>날짜</th><th>시험</th><th>점수</th><th class="c-bar">반 평균 대비</th></tr></thead><tbody>${scores.map((x) => {
       const d = dayInfo(x.date), my = x.maxScore ? (x.score / x.maxScore) * 100 : 0, avg = x.maxScore ? (x.avg / x.maxScore) * 100 : 0;
-      return `<tr><td class="c-day">${d.md}</td><td>${esc(x.title)}<span class="sub">반 평균 ${fmtScore(x.avg)} · 최고 ${fmtScore(x.top)} · ${x.count}명 응시</span></td>`
+      return `<tr><td class="c-day">${d.md}</td><td>${esc(x.title)}<span class="sub">${x.avg != null ? `반 평균 ${fmtScore(x.avg)} · 최고 ${fmtScore(x.top)} · ` : ''}${x.count}명 응시${x.avg == null && x.count < 3 ? ' · 3명 미만이라 반 평균은 숨겨요' : ''}</span></td>`
         + `<td class="c-score"><strong>${fmtScore(x.score)}</strong><span class="muted">/${fmtScore(x.maxScore)}</span></td>`
-        + `<td class="c-bar"><span class="score-bar" title="내 점수 ${fmtScore(x.score)}, 반 평균 ${fmtScore(x.avg)}"><i style="width:${Math.min(100, my)}%"></i><b style="left:${Math.min(100, avg)}%"></b></span></td></tr>`;
-    }).join('')}</tbody></table><p class="note">막대는 내 점수, 세로선은 반 평균입니다.</p>`;
+        + `<td class="c-bar"><span class="score-bar" title="${isParent() ? '자녀' : '내'} 점수 ${fmtScore(x.score)}${x.avg != null ? `, 반 평균 ${fmtScore(x.avg)}` : ''}"><i style="width:${Math.min(100, my)}%"></i>${x.avg != null ? `<b style="left:${Math.min(100, avg)}%"></b>` : ''}</span></td></tr>`;
+    }).join('')}</tbody></table><p class="note">막대는 ${isParent() ? '자녀' : '내'} 점수, 세로선은 반 평균입니다. 응시 인원이 3명 미만이면 반 평균은 보이지 않아요.</p>`;
   // 시험이 두 번 이상 쌓이면 모눈 위 꺾은선 (내 점수 · 반 평균)
   const scoreChart = scores.length > 1 ? '<div class="rep-chart" id="scoreChart" data-title="시험 점수 흐름"></div>' : '';
 
@@ -2697,8 +2744,8 @@ function drawRepChart(box, list) {
   g += `<rect x="0" y="0" width="${W}" height="${H}" fill="transparent" data-rep-hit/>`;
   const not100 = pts.some((r) => +r.maxScore !== 100);
   box.hidden = false;
-  box.innerHTML = `<div class="rep-chart-head"><strong>${esc(box.dataset.title || '최근 점수 흐름')}</strong><span class="rep-legend"><span><i></i>내 점수</span><span><i class="avg"></i>반 평균</span></span></div>`
-    + `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="최근 ${pts.length}번 시험의 내 점수와 반 평균. 자세한 숫자는 아래 목록에 있습니다.">${g}</svg>`
+  box.innerHTML = `<div class="rep-chart-head"><strong>${esc(box.dataset.title || '최근 점수 흐름')}</strong><span class="rep-legend"><span><i></i>${isParent() ? '자녀 점수' : isAdmin() ? '점수' : '내 점수'}</span><span><i class="avg"></i>반 평균</span></span></div>`
+    + `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="최근 ${pts.length}번 시험의 ${isParent() ? '자녀' : '내'} 점수와 반 평균. 자세한 숫자는 아래 목록에 있습니다.">${g}</svg>`
     + `<div class="rep-tip" hidden></div>${not100 ? '<p class="note">만점이 다른 시험은 100점 기준으로 바꿔 그렸어요.</p>' : ''}`;
   const svg = box.querySelector('svg'), tip = box.querySelector('.rep-tip'), cross = box.querySelector('.rep-cross');
   const show = (ev) => {
@@ -2707,7 +2754,7 @@ function drawRepChart(box, list) {
     pts.forEach((_, j) => { if (Math.abs(x(j) - px) < Math.abs(x(i) - px)) i = j; });
     const r = pts[i];
     cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
-    tip.innerHTML = `<span>${fmtDate(r.date)}</span><b>${esc(r.title)}</b>내 점수 <strong>${fmtScore(r.score)}</strong>/${fmtScore(r.maxScore)}${r.avg != null ? ` · 반 평균 ${fmtScore(r.avg)}` : ''}`;
+    tip.innerHTML = `<span>${fmtDate(r.date)}</span><b>${esc(r.title)}</b>${isParent() ? '자녀' : '내'} 점수 <strong>${fmtScore(r.score)}</strong>/${fmtScore(r.maxScore)}${r.avg != null ? ` · 반 평균 ${fmtScore(r.avg)}` : ''}`;
     tip.hidden = false;
     const bx = box.getBoundingClientRect(), cx = k.left - bx.left + (x(i) / W) * k.width;
     tip.style.left = Math.max(6, Math.min(cx - tip.offsetWidth / 2, bx.width - tip.offsetWidth - 6)) + 'px';
@@ -2814,9 +2861,10 @@ async function renderMe(_, live) {
   await getClasses();
   const row = (dt, dd) => `<div><dt>${dt}</dt><dd>${esc(dd)}</dd></div>`;
   const rows = isAdmin() ? row('아이디', authUser.email) + row('권한', '관리자')
-    : isParent() ? row('이름', profile.name) + row('아이디', profile.userId) + `<div><dt>자녀</dt><dd>${esc(profile.childName)} 학생${stamp('연결됨', 'ok', true).replace('class="stamp', 'class="me-stamp stamp')}</dd></div>`
+    : isParent() ? row('호칭', callParent(profile)) + row('아이디', profile.userId) + `<div><dt>자녀</dt><dd>${esc(profile.childName)} 학생<span id="meChildClass"></span>${stamp('연결됨', 'ok', true).replace('class="stamp', 'class="me-stamp stamp')}</dd></div>` + row('관계', REL_LABEL[parentRel(profile)])
     : row('이름', profile.name) + row('아이디', profile.userId) + row('반', className(profile.code));
   $('#meInfo').innerHTML = `<dl class="cv">${rows}</dl><p class="note">이름이나 ${isParent() ? '연결된 자녀가' : '반이'} 틀렸다면 선생님께 말해 주세요.</p>`;
+  if (isParent()) all(Q('logs', ['uid', '==', profile.childUid])).then((l) => { const c = l.sort((a, b) => b.date.localeCompare(a.date))[0]?.classId; const el = $('#meChildClass'); if (c && el) el.textContent = ` · ${className(c)}`; }).catch(() => {});
   $('#pwUser').value = isAdmin() ? authUser.email : profile.userId; // 비밀번호 관리자 앱이 계정을 알아보도록
   const student = !isAdmin() && !isParent();
   const cards = [pushCard(), installCard()];
@@ -2825,29 +2873,40 @@ async function renderMe(_, live) {
   if (student) await renderInvites(live);
 }
 
-// 학생이 만드는 학부모 초대 코드 (한 코드 = 학부모 한 분)
+// 학생이 만드는 학부모 초대 코드: 살아 있는 코드는 한 번에 하나, 학부모는 어머님·아버님 최대 두 분
 async function renderInvites(live) {
   const card = $('#inviteCard');
   if (!card) return;
-  const list = (await all(Q('parentInvites', ['studentUid', '==', authUser.uid]))).sort(byCreatedDesc);
+  const [link, list] = await Promise.all([one('parentLinks', authUser.uid).catch(() => null), all(Q('parentInvites', ['studentUid', '==', authUser.uid]))]);
   if (live && !live()) return;
-  const used = list.filter((i) => i.used), open = list.filter((i) => !i.used);
+  const cur = link?.invite ? list.find((i) => i.id === link.invite && !i.used) : null;
+  const full = !!(link?.mother && link?.father);
+  const slot = (k) => `<li class="rel-slot${link?.[k] ? ' is-on' : ''}"><span class="rel-name">${REL_LABEL[k]}</span>${link?.[k] ? stamp('연결됨', 'ok', true) : '<span class="muted">아직 연결 안 됨</span>'}</li>`;
   card.innerHTML = `<h2 class="panel-title">학부모 연결</h2>
-    <p class="note">초대 코드를 부모님께 보내 드리면, 부모님이 [회원가입 → 학부모로 가입]에서 그 코드로 가입합니다. 부모님은 공지사항과 내 클리닉 예약 현황만 볼 수 있어요. 코드 하나는 한 분만 쓸 수 있습니다.</p>
-    ${used.length ? `<ul class="codes">${used.map((i) => `<li><span class="code-state">연결됨</span><span>${esc(i.usedByName || '학부모')}</span></li>`).join('')}</ul>` : ''}
-    ${open.length ? `<ul class="codes">${open.map((i) => `<li><code>${esc(i.id)}</code><span class="code-state">대기 중</span><button class="link-btn" data-inv="copy" data-id="${esc(i.id)}">복사</button><button class="link-danger" data-inv="del" data-id="${esc(i.id)}">삭제</button></li>`).join('')}</ul>` : ''}
-    <button class="btn btn-line btn-sm" data-inv="new">학부모 초대 코드 만들기</button>`;
+    <p class="note">초대 코드를 부모님께 보내 드리면, 부모님이 [회원가입 → 학부모로 가입]에서 그 코드로 가입합니다. 부모님은 공지사항, 내 클리닉 예약, 학습 기록을 볼 수 있어요. 어머님·아버님 두 분까지 연결할 수 있습니다.</p>
+    <ul class="rel-slots">${slot('mother')}${slot('father')}</ul>
+    ${full ? '<p class="note">부모님 두 분이 모두 연결되었어요. 바꿔야 하면 선생님께 말해 주세요.</p>'
+      : cur ? `<ul class="codes"><li><code>${esc(cur.id)}</code><span class="code-state">쓸 수 있는 코드</span><button class="link-btn" data-inv="copy" data-id="${esc(cur.id)}">복사</button><button class="link-danger" data-inv="del" data-id="${esc(cur.id)}">지우기</button></li></ul>
+        <button class="btn btn-line btn-sm" data-inv="new">새 코드로 바꾸기</button><p class="note">새 코드를 만들면 지금 코드는 쓸 수 없게 돼요.</p>`
+      : '<button class="btn btn-line btn-sm" data-inv="new">학부모 초대 코드 만들기</button>'}`;
 }
 
 async function inviteAction(kind, id, btn) {
   try {
     if (kind === 'new') {
       btn.disabled = true;
-      const mine = await all(Q('parentInvites', ['studentUid', '==', authUser.uid]));
-      if (mine.filter((i) => !i.used).length >= 3) { toast('아직 쓰지 않은 초대 코드가 3개 있어요. 그 코드를 먼저 쓰거나 지워 주세요.'); return renderInvites(); }
+      const uid = authUser.uid;
+      const [link, mine] = await Promise.all([one('parentLinks', uid).catch(() => null), all(Q('parentInvites', ['studentUid', '==', uid]))]);
+      if (link?.mother && link?.father) { toast('부모님 두 분이 모두 연결되어 있어요.'); return renderInvites(); }
       let code;
       do { code = newJoinCode(); } while (await one('parentInvites', code));
-      await fb.F.setDoc(D('parentInvites', code), { studentUid: authUser.uid, studentName: profile.name, used: false, createdAt: nowISO() });
+      // 아직 안 쓴 예전 코드는 모두 지우고, 새 코드 하나만 남깁니다.
+      const b = fb.F.writeBatch(fb.db);
+      mine.filter((i) => !i.used).forEach((i) => b.delete(D('parentInvites', i.id)));
+      b.set(D('parentInvites', code), { studentUid: uid, studentName: profile.name, used: false, createdAt: nowISO(), taken: ['mother', 'father'].filter((k) => link?.[k]) });
+      if (link) b.update(D('parentLinks', uid), { invite: code });
+      else b.set(D('parentLinks', uid), { mother: null, father: null, invite: code });
+      await b.commit();
       toast(`초대 코드를 만들었어요: ${code}`);
     } else if (kind === 'copy') {
       const text = `[김현보 수학] ${profile.name} 학생의 학부모 초대 코드: ${id}\n${location.origin}${location.pathname}#/signup/parent 에서 가입해 주세요.`;
@@ -2855,7 +2914,10 @@ async function inviteAction(kind, id, btn) {
       return;
     } else if (kind === 'del') {
       if (!confirm('이 초대 코드를 지울까요?')) return;
-      await fb.F.deleteDoc(D('parentInvites', id));
+      const b = fb.F.writeBatch(fb.db);
+      b.delete(D('parentInvites', id));
+      b.update(D('parentLinks', authUser.uid), { invite: null });
+      await b.commit();
     }
   } catch (e) { toast(fbError(e)); }
   await renderInvites();
@@ -2961,7 +3023,7 @@ async function doSignup(e) {
     readyResolve();
     e.target.reset();
     await getClasses();
-    toast(`${name}님, ${className(j.classId)} 반으로 가입되었습니다.`);
+    toast(`${withNim(name)}, ${className(j.classId)} 반으로 가입되었습니다.`);
     goAfterLogin();
   } catch (err) { await signupFailed(err); }
   signingUp = false;
@@ -2976,31 +3038,49 @@ async function checkInvite() {
   const inv = await one('parentInvites', code).catch(() => null);
   if (!inv) { show('맞지 않는 코드입니다. 자녀에게 다시 확인해 주세요.', 'bad'); return null; }
   if (inv.used) { show('이미 사용된 코드입니다. 자녀에게 새 코드를 받아 주세요.', 'bad'); return null; }
-  show(`${inv.studentName} 학생의 학부모로 가입합니다.`, 'ok');
+  const taken = inv.taken || [];
+  $$('input[name="pRel"]').forEach((r) => { r.disabled = taken.includes(r.value); r.closest('label').classList.toggle('is-off', r.disabled); });
+  if (taken.length >= 2) { show('이미 학부모 두 분이 연결되어 있어요. 선생님께 문의해 주세요.', 'bad'); return null; }
+  const pick = $('input[name="pRel"]:checked');
+  if (!pick || pick.disabled) [...$$('input[name="pRel"]')].find((r) => !r.disabled).checked = true;
+  show(`${inv.studentName} 학생의 학부모로 가입합니다.${taken.length ? ` (${REL_LABEL[taken[0]]}은 이미 연결되어 있어요)` : ''}`, 'ok');
+  pInv = inv; showParentName();
   return inv;
+}
+let pInv = null;
+function showParentName() {
+  const out = $('#pNamePreview'), rel = $('input[name="pRel"]:checked')?.value;
+  out.textContent = pInv && rel ? `가입하면 '${givenName(pInv.studentName)} ${REL_LABEL[rel]}'으로 불러 드려요.` : '';
 }
 
 // 학부모 가입: 초대 코드 → 그 학생의 학부모로 등록 (코드는 사용됨으로 바뀜)
 async function doParentSignup(e) {
   e.preventDefault();
-  const name = $('#pName').value.trim(), code = $('#pCode').value.trim().toLowerCase(), id = $('#pId').value.trim(), pw = $('#pPw').value;
-  const problem = accountProblem(name, code, id, pw);
+  const rel = $('input[name="pRel"]:checked')?.value, code = $('#pCode').value.trim().toLowerCase(), id = $('#pId').value.trim(), pw = $('#pPw').value;
+  const problem = !rel ? '어머님·아버님 중 하나를 골라 주세요.' : accountProblem('학부모', code, id, pw);
   if (problem) return toast(problem);
   const btn = e.target.querySelector('button[type=submit]');
   btn.disabled = true;
   try {
     const inv = await checkInvite();
     if (!inv) { btn.disabled = false; return toast('초대 코드를 확인해 주세요.'); }
+    if ((inv.taken || []).includes(rel)) { btn.disabled = false; return toast(`${inv.studentName} 학생의 ${REL_LABEL[rel]}은 이미 가입되어 있어요.`); }
+    const name = `${inv.studentName} ${REL_LABEL[rel]}`;
     signingUp = true;
     const cred = await fb.A.createUserWithEmailAndPassword(fb.auth, id + EMAIL_DOMAIN, pw);
     const uid = cred.user.uid;
-    const data = { userId: id, name, role: 'parent', childUid: inv.studentUid, childName: inv.studentName, inviteCode: code, createdAt: nowISO() };
+    const data = { userId: id, name, role: 'parent', relation: rel, childUid: inv.studentUid, childName: inv.studentName, inviteCode: code, createdAt: nowISO() };
     try {
       const b = fb.F.writeBatch(fb.db);
       b.set(D('users', uid), data);
       b.update(D('parentInvites', code), { used: true, usedBy: uid, usedByName: name });
+      b.update(D('parentLinks', inv.studentUid), { [rel]: uid, invite: null });
       await b.commit();
-    } catch (err) { await cred.user.delete().catch(() => {}); throw err; }
+    } catch (err) {
+      await cred.user.delete().catch(() => {});
+      if (err?.code === 'permission-denied' || err?.code === 'not-found') { const e2 = new Error('invite'); e2.code = 'invite-closed'; throw e2; }
+      throw err;
+    }
     authUser = cred.user;
     profile = data;
     signingUp = false;
@@ -3008,7 +3088,8 @@ async function doParentSignup(e) {
     readyResolve();
     e.target.reset();
     $('#pCodeInfo').textContent = '';
-    toast(`${name}님, ${inv.studentName} 학생의 학부모로 가입되었습니다.`);
+    pInv = null; $('#pNamePreview').textContent = '';
+    toast(`${callParent(data)}, 가입되었습니다. ${inv.studentName} 학생과 연결됐어요.`);
     goAfterLogin();
   } catch (err) { await signupFailed(err); }
   signingUp = false;
@@ -3021,7 +3102,7 @@ function renderSignup([mode]) {
   $('#parentForm').hidden = !parent;
   $$('#signupSeg a').forEach((a) => (a.dataset.mode === (parent ? 'parent' : 'student') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   $('#signupLead').textContent = parent
-    ? '자녀가 [내 정보 → 학부모 연결]에서 만든 초대 코드가 있어야 가입할 수 있습니다. 가입하면 공지사항과 자녀의 클리닉 예약 현황을 볼 수 있어요.'
+    ? '자녀가 [내 정보 → 학부모 연결]에서 만든 초대 코드가 있어야 가입할 수 있습니다. 가입하면 공지사항, 자녀의 클리닉 예약과 학습 기록을 볼 수 있어요. 어머님·아버님 한 분씩, 두 분까지 가입할 수 있습니다.'
     : '수업 시간에 받은 입장 코드가 있어야 가입할 수 있습니다. 코드에 따라 내 반 영상과 자료가 열립니다.';
 }
 
@@ -3183,7 +3264,35 @@ async function refreshAdminMenuBadges() {
   set('hw', hws.filter((h) => h.open && h.due && h.due < todayStr()).length);
 }
 
+// v10 이전에 가입한 학부모: 어머님/아버님 자리를 이름으로 짐작해 맞춰 둡니다 (관리자 화면을 처음 열 때 한 번).
+let parentSyncDone = false;
+async function syncParentLinks() {
+  if (parentSyncDone || !isAdmin()) return;
+  parentSyncDone = true;
+  try {
+    const users = await getUsers(true), parents = users.filter((u) => u.role === 'parent');
+    const links = Object.fromEntries((await all(C('parentLinks')).catch(() => [])).map((l) => [l.id, l]));
+    const byChild = {};
+    parents.forEach((p) => (byChild[p.childUid] ||= []).push(p));
+    for (const [sid, list] of Object.entries(byChild)) {
+      if (!users.some((u) => u.id === sid)) continue;
+      const link = { mother: null, father: null, invite: null, ...(links[sid] || {}) };
+      delete link.id;
+      let changed = !links[sid];
+      for (const p of list) {
+        if (link.mother === p.id || link.father === p.id) continue;
+        let rel = p.relation || (/아버|아빠|부친/.test(p.name || '') ? 'father' : 'mother');
+        if (link[rel]) rel = rel === 'mother' ? 'father' : 'mother';
+        if (link[rel]) continue; // 세 번째 분은 자리 없이 그대로 둡니다
+        link[rel] = p.id; changed = true;
+        if (p.relation !== rel) await fb.F.updateDoc(D('users', p.id), { relation: rel, userId: p.userId });
+      }
+      if (changed) await fb.F.setDoc(D('parentLinks', sid), link);
+    }
+  } catch (err) { console.warn('학부모 자리 맞추기', err); }
+}
 async function renderAdmin([tab = 'home', sub], live) {
+  syncParentLinks();
   if (!adminTabs[tab]) tab = 'home';
   $('#adminTabs').innerHTML = adminMenu(tab);
   refreshAdminBadge();
@@ -3665,7 +3774,7 @@ adminForms.scores = async (form) => {
   for (const r of rows) {
     const ref = D('scores', `${examId}_${r.uid}`);
     if (r.v === '') b.delete(ref);
-    else b.set(ref, { uid: r.uid, examId, classId: x.classId, title: x.title, date: x.date, score: +r.v, maxScore: x.maxScore, avg, top, count, updatedAt: now });
+    else b.set(ref, { uid: r.uid, examId, classId: x.classId, title: x.title, date: x.date, score: +r.v, maxScore: x.maxScore, avg: count >= 3 ? avg : null, top: count >= 3 ? top : null, count, updatedAt: now });
   }
   b.update(D('exams', examId), { stats: { count, avg, top }, updatedAt: now });
   await b.commit();
@@ -3958,7 +4067,8 @@ async function syncReportAvg(classId, title, manual) {
   const isManual = manual != null || kept != null;
   const avg = manual != null ? manual : kept != null ? kept : scored.length ? Math.round((scored.reduce((a, r) => a + r.score, 0) / scored.length) * 10) / 10 : null;
   const b = fb.F.writeBatch(fb.db);
-  group.forEach((r) => b.update(D('reports', r.id), { avg, avgManual: isManual, count: scored.length }));
+  // 직접 적은 반 평균이 아니면, 3명 이상 올렸을 때만 평균을 적습니다 (1~2명이면 다른 학생 점수를 거꾸로 알 수 있어요).
+  group.forEach((r) => b.update(D('reports', r.id), { avg: isManual || scored.length >= 3 ? avg : null, avgManual: isManual, count: scored.length }));
   await b.commit();
 }
 
@@ -4238,7 +4348,7 @@ async function studentSheet(body, live, uid) {
   const pts = [...scores, ...reports.filter((r) => r.score != null)].filter((x) => x.maxScore);
   const last = [...pts].sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
   const empty = (t) => `<p class="muted">${t}</p>`;
-  const parentLine = parents.length ? parents.map((p) => `${esc(p.name)} <span class="muted">(${esc(p.userId)})</span>`).join(', ')
+  const parentLine = parents.length ? parents.map((p) => `${esc(fullParent(p))} <span class="muted">(${esc(p.userId)})</span>`).join(', ')
     : invites.some((i) => !i.used) ? '<span class="muted">초대 코드는 만들었지만 아직 가입 안 함</span>' : '<span class="muted">연결된 학부모 없음</span>';
   const upClinic = clinics.filter((c) => clinicOpen(c) && ((c.booked_users || []).includes(uid) || (c.waitlist || []).includes(uid)));
   body.innerHTML = `${back}<div id="resetResult"></div><div class="stu-sheet">
@@ -4273,12 +4383,12 @@ async function moveStudent(sel) {
 // 임시 비밀번호 발급 (서버 함수 resetStudentPassword 가 설치되어 있어야 합니다)
 adminActions.resetPw = async (uid, btn) => {
   const name = btn.dataset.name, pw = newTempPw();
-  if (!confirm(`${name} 님의 비밀번호를 임시 비밀번호로 바꿀까요?`)) return false;
+  if (!confirm(`${withNim(name)}의 비밀번호를 임시 비밀번호로 바꿀까요?`)) return false;
   const box = $('#resetResult');
   try {
     const M = await functionsMod();
     await M.httpsCallable(M.fns, 'resetStudentPassword')({ uid, password: pw });
-    box.innerHTML = `<div class="notice-box ok"><strong>${esc(name)} 님 임시 비밀번호: <code class="big">${pw}</code></strong><p>본인에게 알려 주고, 로그인한 뒤 [내 정보]에서 비밀번호를 바꾸라고 해 주세요. 이 화면을 벗어나면 다시 볼 수 없습니다.</p></div>`;
+    box.innerHTML = `<div class="notice-box ok"><strong>${esc(withNim(name))} 임시 비밀번호: <code class="big">${pw}</code></strong><p>본인에게 알려 주고, 로그인한 뒤 [내 정보]에서 비밀번호를 바꾸라고 해 주세요. 이 화면을 벗어나면 다시 볼 수 없습니다.</p></div>`;
   } catch (e) {
     console.error(e);
     box.innerHTML = /[가-힣]/.test(e?.message || '') // 서버 함수가 직접 돌려준 한국어 오류
@@ -4291,7 +4401,7 @@ adminActions.resetPw = async (uid, btn) => {
 
 adminActions.delStudent = async (id, btn) => {
   const parent = btn.dataset.role === 'parent';
-  if (!confirm(`${btn.dataset.name} 님의 계정 정보를 삭제할까요?\n${parent ? '' : '앞으로의 클리닉 예약, 연결된 학부모 계정, 학습 기록·과제 질문과 질문 게시판 글도 함께 지워집니다.\n'}더 이상 로그인해서 이용할 수 없습니다. (로그인 계정 자체는 Firebase 콘솔 → Authentication에서 지워야 합니다)`)) return false;
+  if (!confirm(`${withNim(btn.dataset.name)}의 계정 정보를 삭제할까요?\n${parent ? '' : '앞으로의 클리닉 예약, 연결된 학부모 계정, 학습 기록·과제 질문과 질문 게시판 글도 함께 지워집니다.\n'}더 이상 로그인해서 이용할 수 없습니다. (로그인 계정 자체는 Firebase 콘솔 → Authentication에서 지워야 합니다)`)) return false;
   btn.disabled = true;
   await removeAccount(id);
   toast('삭제했습니다.');
@@ -4307,7 +4417,10 @@ async function removeAccount(id) {
   const delAll = (list, col) => Promise.all(list.map((x) => F.deleteDoc(D(col, x.id))));
   if (u.role === 'parent') {
     if (u.inviteCode) await F.deleteDoc(D('parentInvites', u.inviteCode)).catch(() => {});
+    const link = await one('parentLinks', u.childUid).catch(() => null);
+    if (link) { const fix = {}; ['mother', 'father'].forEach((k) => { if (link[k] === id) fix[k] = null; }); if (Object.keys(fix).length) await F.updateDoc(D('parentLinks', u.childUid), fix); }
   } else {
+    await F.deleteDoc(D('parentLinks', id)).catch(() => {});
     const parents = await all(Q('users', ['childUid', '==', id]));
     for (const p of parents) { uids.push(p.id); await F.deleteDoc(D('users', p.id)); }
     await delAll(await all(Q('parentInvites', ['studentUid', '==', id])), 'parentInvites');
@@ -4444,6 +4557,7 @@ $('#loginForm').addEventListener('submit', doLogin);
 $('#signupForm').addEventListener('submit', doSignup);
 $('#parentForm').addEventListener('submit', doParentSignup);
 $('#pCode').addEventListener('blur', () => { if (fb) checkInvite(); });
+document.addEventListener('change', (e) => { if (e.target.name === 'pRel') showParentName(); });
 $('#forgotBtn').addEventListener('click', () => { $('#forgotInfo').hidden = !$('#forgotInfo').hidden; });
 $('#pwForm').addEventListener('submit', changePassword);
 $('#qnaNew').addEventListener('submit', submitQuestion);
