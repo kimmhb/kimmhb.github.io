@@ -925,6 +925,89 @@ body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px
 .more-grid a[data-k="me"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7'/%3E%3C/svg%3E")}
 .more-grid a[data-k="install"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h10v18H7zM12 7v7M9 11l3 3 3-3M10 18h4'/%3E%3C/svg%3E")}
 .more-grid a[data-k="logout"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4H5v16h9M10 12h10M17 9l3 3-3 3'/%3E%3C/svg%3E")}
+
+/* ==========================================================================
+   v8 (12.12): 관리 화면 — 선생님 노트 첫 장 · 묶음 메뉴 · 목록 먼저 · 학생 한 장 · 보고서 한꺼번에
+   ========================================================================== */
+/* 관리 메뉴: 소통 · 수업 · 올리기 · 설정 */
+.admin-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 30px}
+.am-group{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:10px 12px 12px;min-width:0}
+.am-label{display:block;margin:0 0 6px 4px;font-family:var(--font-hand);font-size:1.35rem;line-height:1;color:var(--accent)}
+.am-links{display:flex;flex-wrap:wrap;gap:4px}
+.am-links a{display:inline-flex;align-items:center;gap:4px;text-decoration:none;padding:5px 11px;border-radius:999px;font-size:.9rem;color:var(--ink2);white-space:nowrap}
+.am-links a:hover{background:var(--surface-2);color:var(--ink)}
+.am-links a[aria-current]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.am-links .nav-badge{float:none;position:static;margin:0;padding:1px 6px}
+.am-links a[aria-current] .nav-badge{background:var(--accent-ink);color:var(--accent)}
+@media (max-width:1100px){.admin-menu{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){
+  .admin-menu{grid-template-columns:1fr;gap:6px}
+  .am-group{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;padding:8px 10px}
+  .am-label{margin:0}
+}
+/* 목록 먼저, '＋ 새 공지' 버튼을 누르면 입력 칸 */
+.admin-grid.is-stacked{display:block}
+.add-box{margin:0 0 22px}
+.add-box > summary{list-style:none;display:inline-flex;cursor:pointer}
+.add-box > summary::-webkit-details-marker{display:none}
+.add-box[open] > summary{--btn-bg:var(--surface-2);--btn-ink:var(--accent);--btn-hover:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.add-box > form.panel{margin-top:12px;max-width:640px;border:1.5px dashed var(--accent);background:color-mix(in srgb,var(--accent-soft) 45%,var(--surface))}
+.add-box > form.panel .panel-title{font-family:var(--font-hand);font-weight:400;font-size:1.6rem;color:var(--accent)}
+/* 관리 목록: 영상 썸네일 · 자료 아이콘 */
+.adm-media{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:start}
+.adm-thumb{display:block;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;position:relative;background:var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a90c8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7.5v9l7.5-4.5z'/%3E%3C/svg%3E") center/30px no-repeat;border:1px solid var(--rule)}
+.adm-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.adm-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-family:var(--font-hand);font-size:1.15rem}
+.adm-file{grid-template-columns:46px minmax(0,1fr)}
+@media (max-width:560px){.adm-media{grid-template-columns:96px minmax(0,1fr);gap:10px}.adm-file{grid-template-columns:46px minmax(0,1fr)}}
+/* 파일 넣기 점선 상자 (끌어다 놓기) */
+.file-drop{display:flex;align-items:center;gap:12px;padding:16px 18px;border:1.5px dashed var(--accent);border-radius:var(--radius-lg);background:color-mix(in srgb,var(--accent-soft) 60%,transparent);color:var(--accent);cursor:pointer;font-weight:700}
+.file-drop:hover,.file-drop.is-over{background:var(--accent-soft)}
+.file-drop svg{width:30px;height:30px;flex:none}
+.file-drop small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+.file-name{font-size:.86rem;color:var(--ink2);margin:2px 0 0}
+/* 보고서 한꺼번에 */
+.bulk-tbl td{vertical-align:middle;padding:8px 8px 8px 0}
+.bulk-tbl select,.bulk-tbl input{padding:7px 9px;font-size:.9rem}
+.bulk-tbl input{max-width:96px}
+.bulk-tbl .f-name{font-size:.88rem}
+.bulk-tbl tr.is-miss select{border-color:var(--pen);outline:2px solid color-mix(in srgb,var(--pen) 30%,transparent)}
+.bulk-x{background:none;border:0;color:var(--muted);font-size:1.2rem;cursor:pointer;padding:0 4px}
+.bulk-x:hover{color:var(--danger)}
+@media (max-width:760px){
+  .bulk-tbl thead{display:none}
+  .bulk-tbl tr{display:grid;grid-template-columns:1fr auto;gap:6px 8px;padding:10px 0;border-bottom:1px solid var(--rule)}
+  .bulk-tbl td{padding:0;border:0}
+  .bulk-tbl td:nth-child(2){grid-column:1}
+  .bulk-tbl td:nth-child(3){grid-column:1}
+  .bulk-tbl td:last-child{grid-row:1;grid-column:2}
+}
+/* 관리 첫 장 · 학생 한 장 */
+.admin-note .note-hi{font-size:clamp(1.9rem,3.6vw,2.5rem)}
+.adm-rows{list-style:none;margin:0;padding:0}
+.adm-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
+.adm-rows li:first-child{border-top:0}
+.adm-rows a{text-decoration:none}
+.adm-rows a:hover strong{color:var(--accent)}
+.adm-rows strong{display:block;overflow-wrap:anywhere}
+.stu-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin:0 0 20px}
+.stu-head h2{margin:0;font-size:1.9rem;font-weight:800;letter-spacing:-.02em}
+.stu-head h2 small{font-size:.95rem;color:var(--muted);font-weight:500;margin-left:8px}
+.stu-tbl a{text-decoration:none}
+.stu-tbl a:hover strong{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.stu-sheet .stats{margin-bottom:24px}
+.stu-sheet .note-grid{margin-top:16px}
+/* 작은 오류: 사이드바 가로 스크롤 · 긴 화면 스프링 */
+@media (min-width:861px){
+  .nav{overflow-x:hidden;margin-right:-22px}
+  .nav a{margin-right:22px}
+  .nav a[aria-current]:not(.nav-cta){margin-right:0}
+  .site-header{background:transparent}
+  .site-header::after{display:none}
+  body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='28' viewBox='0 0 40 28'%3E%3Cdefs%3E %3CradialGradient id='h' cx='50%' cy='38%' r='62%'%3E%3Cstop offset='0' stop-color='%23000' stop-opacity='.62'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='.3'/%3E%3C/radialGradient%3E %3ClinearGradient id='m' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fdfdfd'/%3E%3Cstop offset='.5' stop-color='%23b7bcc2'/%3E%3Cstop offset='1' stop-color='%23666b72'/%3E%3C/linearGradient%3E %3Cfilter id='b' x='-20%' y='-60%' width='140%' height='220%'%3E%3CfeGaussianBlur stdDeviation='1.1'/%3E%3C/filter%3E%3C/defs%3E %3Cellipse cx='9' cy='15' rx='3' ry='3.7' fill='url(%23h)'/%3E%3Cellipse cx='31' cy='15' rx='3' ry='3.7' fill='url(%23h)'/%3E %3Cpath d='M10.6 18 C 12 7, 28.5 6, 30.6 15.5' fill='none' stroke='%23000' stroke-opacity='.25' stroke-width='3.4' stroke-linecap='round' filter='url(%23b)'/%3E %3Cpath d='M9 15.5 C 10.4 3.6, 29.2 2.6, 31 14' fill='none' stroke='url(%23m)' stroke-width='3.3' stroke-linecap='round'/%3E %3Cpath d='M10.6 11.6 C 13 5.3, 26 4.6, 29.4 9.6' fill='none' stroke='%23fff' stroke-opacity='.85' stroke-width='.9' stroke-linecap='round'/%3E%3C/svg%3E"),linear-gradient(90deg,var(--surface) var(--side),transparent var(--side)),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:40px 28px,100% 100%,24px 24px,24px 24px;background-position:calc(var(--side) - 20px) 8px,0 0,0 0,0 0;background-repeat:repeat-y,no-repeat,repeat,repeat;background-attachment:scroll}
+}
+html,body{overflow-x:clip}
 </style>
 </head>
 <body data-page="home">
@@ -1208,7 +1291,7 @@ body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px
   <section id="view-admin" class="view" hidden>
     <div class="wrap page">
       <div class="page-head"><h1>관리</h1><p class="page-desc">공지·영상·자료·반·학생을 여기서 관리합니다. 코드를 고칠 필요가 없습니다.</p></div>
-      <nav class="tabs" id="adminTabs" aria-label="관리 메뉴"></nav>
+      <nav class="admin-menu" id="adminTabs" aria-label="관리 메뉴"></nav>
       <div id="adminBody"></div>
     </div>
   </section>
@@ -2674,7 +2757,7 @@ async function refreshAdminBadge() {
   if (!fb || !isAdmin()) return;
   let n = 0;
   try { n = (await all(Q('consults', ['status', '==', 'new']))).length; } catch { /* 표시만 안 함 */ }
-  ['#adminBadge', '#consultTabBadge'].forEach((s) => { const b = $(s); if (b) { b.textContent = n; b.hidden = !n; } });
+  ['#adminBadge', '[data-am-badge="consult"]'].forEach((s) => { const b = $(s); if (b) { b.textContent = n; b.hidden = !n; } });
 }
 
 /* ==========================================================================
@@ -3031,25 +3114,121 @@ async function runInstallPrompt() {
    저장 버튼이 있는 양식은 data-form="이름" → adminForms.이름 이 처리합니다.
    그 밖의 버튼은 data-act="이름" → adminActions.이름 이 처리합니다.
    ========================================================================== */
-const ADMIN_TABS = [['consult', '상담'], ['clinic', '클리닉'], ['record', '수업 기록'], ['hw', '과제 질문'], ['exam', '시험 성적'], ['report', '성취도 보고서'], ['notice', '공지'], ['video', '수업 영상'], ['material', '학습 자료'], ['class', '반 · 입장 코드'], ['student', '학생']];
+// 관리 메뉴: 소통 · 수업 · 올리기 · 설정 (주소가 #으로 시작하면 관리 밖 화면)
+const ADMIN_GROUPS = [
+  ['소통', [['home', '첫 장'], ['#/qna', '질문 게시판', 'qna'], ['consult', '상담'], ['clinic', '클리닉']]],
+  ['수업', [['record', '수업 기록'], ['hw', '과제 질문'], ['exam', '시험 성적'], ['report', '성취도 보고서']]],
+  ['올리기', [['notice', '공지'], ['video', '수업 영상'], ['material', '학습 자료']]],
+  ['설정', [['class', '반 · 입장 코드'], ['student', '학생']]],
+];
+const ADMIN_TABS = ADMIN_GROUPS.flatMap(([, l]) => l).filter(([k]) => !k.startsWith('#'));
 // 이름표만 있는 빈 객체 (주소창에 엉뚱한 이름을 넣어도 기본 기능이 불리지 않게)
 const adminTabs = Object.create(null), adminForms = Object.create(null), adminActions = Object.create(null);
 const editing = {}; // 수정 중인 공지 · 영상
+const adminMenu = (tab) => ADMIN_GROUPS.map(([g, list]) => `<div class="am-group"><span class="am-label">${g}</span><div class="am-links">${list.map(([k, label, badge]) => `<a href="${k.startsWith('#') ? k : `#/admin/${k}`}"${k === tab ? ' aria-current="page"' : ''}>${label}<em class="nav-badge" data-am-badge="${badge || k}" hidden></em></a>`).join('')}</div></div>`).join('');
+// 처리할 일 숫자: 답변 대기 질문, 새 상담, 마감일이 지났는데 열려 있는 과제
+async function refreshAdminMenuBadges() {
+  const set = (k, n) => { const b = $(`[data-am-badge="${k}"]`); if (b) { b.textContent = n; b.hidden = !n; } };
+  const get = (p) => p.catch(() => []);
+  const [qs, cs, hws] = await Promise.all([get(all(Q('questions', ['answered', '==', false]))), get(all(Q('consults', ['status', '==', 'new']))), get(all(C('hw')))]);
+  set('qna', qs.length);
+  set('consult', cs.length);
+  set('hw', hws.filter((h) => h.open && h.due && h.due < todayStr()).length);
+}
 
-async function renderAdmin([tab = 'clinic', sub], live) {
-  if (!adminTabs[tab]) tab = 'clinic';
-  $('#adminTabs').innerHTML = ADMIN_TABS.map(([k, label]) => `<a href="#/admin/${k}"${k === tab ? ' aria-current="page"' : ''}>${label}${k === 'consult' ? '<em class="nav-badge" id="consultTabBadge" hidden></em>' : ''}</a>`).join('');
+async function renderAdmin([tab = 'home', sub], live) {
+  if (!adminTabs[tab]) tab = 'home';
+  $('#adminTabs').innerHTML = adminMenu(tab);
   refreshAdminBadge();
+  refreshAdminMenuBadges();
   const body = $('#adminBody');
   body.innerHTML = loading;
   await getClasses(true);
   if (!live()) return;
   await adminTabs[tab](body, live, sub);
+  if (live()) stackAdmin(tab);
 }
+
+// 등록 화면은 목록을 먼저 보여 주고, '＋ 새 공지' 같은 버튼을 누르면 입력 칸이 열립니다.
+const ADD_LABEL = { clinic: '새 클리닉 일정', hw: '새 과제', exam: '새 시험', report: '보고서 올리기', notice: '새 공지', video: '영상 올리기', material: '자료 올리기', class: '새 반 만들기' };
+const KEEP_OPEN = new Set(['report']); // 보고서는 다음 학생을 이어서 올리도록 열어 둡니다.
+const addOpen = {};
+const curAdminTab = () => location.hash.split('/')[2] || 'home';
+function stackAdmin(tab) {
+  const grid = $('#adminBody .admin-grid'), form = grid?.querySelector(':scope > form.panel');
+  if (!form || !ADD_LABEL[tab]) return;
+  const edit = !!form.querySelector('[data-act="cancelEdit"]');
+  const d = document.createElement('details');
+  d.className = 'add-box';
+  d.open = edit || !!addOpen[tab];
+  d.innerHTML = `<summary class="btn btn-sm">${edit ? '수정하는 중' : '＋ ' + ADD_LABEL[tab]}</summary>`;
+  grid.before(d);
+  d.appendChild(form);
+  grid.classList.add('is-stacked');
+  d.addEventListener('toggle', () => { addOpen[tab] = d.open; if (d.open) form.querySelector('input:not([type=hidden]):not([hidden]),select,textarea')?.focus({ preventScroll: true }); });
+}
+const openAddBtn = (label) => `<button type="button" class="btn btn-sm" data-open-add>＋ ${label}</button>`;
+const adminEmpty = (art, line, sub, label) => emptyArt(art, line, sub, label ? openAddBtn(label) : '');
+
+/* ---------- 관리: 첫 장 (선생님 노트) ---------- */
+adminTabs.home = async (body, live) => {
+  const get = (p) => p.catch(() => null);
+  const today = todayStr();
+  const [qs, consults, hws, checks, users, lessons, clinics] = await Promise.all([
+    get(all(Q('questions', ['answered', '==', false]))), get(all(C('consults'))), get(all(C('hw'))), get(all(C('hwChecks'))),
+    get(getUsers(true)), get(all(Q('lessons', ['date', '==', today]))), get(fetchClinics()),
+  ]);
+  if (!live()) return;
+  const fail = '<p class="muted">불러오지 못했어요.</p>', names = {};
+  (users || []).forEach((u) => (names[u.id] = u.name));
+  const noteEmpty = (t, btn = '') => `<div class="note-empty"><p class="empty-hand">${t}</p>${btn}</div>`;
+
+  const waitQ = (qs || []).sort(byCreatedDesc);
+  const qHtml = !qs ? fail : !waitQ.length ? noteEmpty('답변을 기다리는 질문이 없어요')
+    : `<ul class="adm-rows">${waitQ.slice(0, 6).map((q) => { const d = anyDate(q.createdAt); return `<li><a href="#/qna/${esc(q.id)}"><strong>${esc(q.title)}</strong><span class="sub">${esc(names[q.uid] || '(삭제된 학생)')} · ${esc(className(q.classId))}${isNaN(d) ? '' : ` · ${d.getMonth() + 1}.${pad(d.getDate())}`}</span></a>${stamp('답변 대기', '', true)}</li>`; }).join('')}</ul>${waitQ.length > 6 ? `<p class="note">외 ${waitQ.length - 6}개</p>` : ''}`;
+
+  const openC = (consults || []).filter((x) => x.status === 'new' || x.status === 'contacted').map((x) => ({ ...x, _t: tsDate(x.createdAt) })).sort((a, b) => (b._t || 0) - (a._t || 0));
+  const newC = openC.filter((x) => x.status === 'new').length;
+  const cHtml = !consults ? fail : !openC.length ? noteEmpty('진행 중인 상담이 없어요')
+    : `<ul class="adm-rows">${openC.slice(0, 5).map((x) => `<li><a href="#/admin/consult"><strong>${esc(x.name)} <span class="muted">${esc(x.school)} ${esc(x.grade)}</span></strong><span class="sub">${esc(x.phone)}${x._t ? ' · ' + fmtDT(x._t) : ''}</span></a>${x.status === 'new' ? stamp('새 신청', 'todo', true) : stamp('연락함', 'done', true)}</li>`).join('')}</ul>`;
+
+  const done = {};
+  (lessons || []).forEach((l) => (done[l.classId] = l));
+  const rHtml = !lessons ? fail : !classCache.length ? noteEmpty('먼저 반을 만들어 주세요', '<a class="btn btn-sm btn-line" href="#/admin/class">반 만들기</a>')
+    : `<ul class="adm-rows">${classCache.map((c) => { const l = done[c.id]; return `<li><div><strong>${esc(c.name)}</strong><span class="sub">${l ? `${l.count}명 기록${l.absent ? ` · 결석 ${l.absent}` : ''}` : '오늘 수업이 있었다면 기록해 주세요'}</span></div>`
+      + (l ? `<button type="button" class="link-btn" data-recgo="${esc(c.id)}">고치기</button>` : `<button type="button" class="btn btn-sm" data-recgo="${esc(c.id)}">기록하기</button>`) + '</li>'; }).join('')}</ul>`;
+
+  const sentBy = {};
+  (checks || []).forEach((c) => { (sentBy[c.hwId] = sentBy[c.hwId] || new Set()).add(c.uid); });
+  const soonHw = (hws || []).filter((h) => h.open && h.due && ddays(h.due) <= 7).sort((a, b) => a.due.localeCompare(b.due));
+  const hHtml = !hws ? fail : !soonHw.length ? noteEmpty('일주일 안에 마감되는 과제가 없어요', `<a class="btn btn-sm btn-line" href="#/admin/hw">과제 목록</a>`)
+    : `<ul class="todo">${soonHw.map((h) => { const total = users ? studentsOf(users, h.classId).length : 0, n = sentBy[h.id]?.size || 0, late = ddays(h.due) < 0;
+      return `<li><span class="dday${ddays(h.due) <= 1 ? ' soon' : ''}">${late ? '지남' : ddayLabel(h.due)}</span><div><strong>${esc(h.title)}</strong><span class="sub">${esc(className(h.classId))} · 보낸 학생 ${n}${total ? `/${total}` : ''}명${late ? ' · 마감일이 지났는데 열려 있어요' : ''}</span></div><a class="btn btn-sm btn-line" href="#/admin/hw/${esc(h.id)}">결과 보기</a></li>`; }).join('')}</ul>`;
+
+  const soonClinic = (clinics || []).filter((c) => clinicOpen(c) && ddays(c.date) <= 7);
+  const kHtml = !clinics ? fail : !soonClinic.length ? noteEmpty('일주일 안에 잡힌 클리닉이 없어요', openLink('#/admin/clinic', '클리닉 일정 열기'))
+    : `<ul class="adm-rows">${soonClinic.map((c) => { const d = dayInfo(c.date), n = (c.booked_users || []).length; return `<li><a href="#/admin/clinic"><strong>${d.md} (${d.wd[0]}) ${esc(c.time)}</strong><span class="sub">예약 ${n}/${c.max_capacity}명${(c.waitlist || []).length ? ` · 대기 ${c.waitlist.length}` : ''}</span></a><span class="dday">${ddayLabel(c.date)}</span></li>`; }).join('')}</ul>`;
+
+  const lateHw = soonHw.filter((h) => ddays(h.due) < 0).length;
+  const todo = waitQ.length + newC + lateHw;
+  const now = new Date();
+  body.innerHTML = `<div class="admin-note"><div class="mine-head"><h2 class="note-hi">${todo ? `선생님, 오늘 챙길 일 <em>${todo}개</em>` : '선생님, 지금 밀린 일은 <em>없어요</em>'}</h2><p class="note-date">${now.getMonth() + 1}월 ${now.getDate()}일 ${WD[now.getDay()]}요일 · 답변 대기 ${waitQ.length} · 새 상담 ${newC}${lateHw ? ` · 마감 지난 과제 ${lateHw}` : ''}</p></div>
+    <div class="note-grid">
+      <section class="note-card"><h2 class="note-label">답변 대기 질문<a href="#/qna">질문 게시판 →</a></h2>${qHtml}</section>
+      <section class="note-card"><h2 class="note-label">진행 중 상담<a href="#/admin/consult">상담 →</a></h2>${cHtml}</section>
+      <section class="note-card"><h2 class="note-label">오늘 수업 기록<a href="#/admin/record">수업 기록 →</a></h2>${rHtml}</section>
+      <section class="note-card"><h2 class="note-label">마감 가까운 과제<a href="#/admin/hw">과제 질문 →</a></h2>${hHtml}</section>
+      <section class="note-card wide"><h2 class="note-label">다가오는 클리닉<a href="#/admin/clinic">클리닉 →</a></h2>${kHtml}</section>
+    </div></div>`;
+};
+const openLink = (href, label) => `<a class="btn btn-sm btn-line" href="${href}">${label}</a>`;
+
 // 저장 · 삭제 뒤 지금 탭을 다시 그립니다.
-const rerenderAdmin = () => {
-  const p = location.hash.split('/');
-  return adminTabs[p[2] || 'clinic']?.($('#adminBody'), () => true, p[3] && decodeURIComponent(p[3]));
+const rerenderAdmin = async () => {
+  const p = location.hash.split('/'), tab = adminTabs[p[2]] ? p[2] : 'home';
+  await adminTabs[tab]($('#adminBody'), () => true, p[3] && decodeURIComponent(p[3]));
+  stackAdmin(tab);
+  refreshAdminMenuBadges();
 };
 const needClasses = () => (classCache.length ? '' : '<p class="warn">먼저 [반 · 입장 코드] 탭에서 반을 등록해 주세요.</p>');
 
@@ -3149,7 +3328,7 @@ adminTabs.clinic = async (body, live) => {
       <button class="btn" type="submit">일정 열기</button>
       <p class="note">정원이 차면 학생이 대기 신청을 할 수 있고, 누가 취소하면 대기 1번이 자동으로 예약됩니다.</p>
     </form>
-    <div><p class="admin-sub">다가오는 일정</p>${upHtml || '<p class="empty">열린 일정이 없습니다.</p>'}${pastHtml ? `<details class="past"><summary>지난 일정 보기</summary>${pastHtml}</details>` : ''}</div>
+    <div><p class="admin-sub">다가오는 일정</p>${upHtml || adminEmpty('calendar', '열린 클리닉 일정이 없어요', '일정을 열면 학생이 선착순으로 예약해요.', '새 클리닉 일정')}${pastHtml ? `<details class="past"><summary>지난 일정 보기</summary>${pastHtml}</details>` : ''}</div>
   </div>`;
 };
 adminForms.clinic = async (form) => {
@@ -3263,7 +3442,7 @@ adminTabs.hw = async (body, live, hwId) => {
     </form>
     <div>
       <div class="toolbar"><select id="hwFilter" aria-label="반 고르기"><option value="">전체 반</option>${classOptions(hwClass)}</select><span class="muted">${shown.length}개</span></div>
-      ${shown.map((h) => `<div class="admin-item"><div class="admin-item-head"><strong>${h.open ? '' : '<span class="tag">마감</span>'}${esc(h.title)}</strong><time class="admin-date">${h.due ? `${fmtDate(h.due)} 마감` : ''}</time></div><p class="admin-names">${esc(className(h.classId))} · ${h.numbers.length}문항</p><div class="admin-actions"><a class="link-btn" href="#/admin/hw/${esc(h.id)}">결과 보기</a></div></div>`).join('') || '<p class="empty">아직 등록한 과제가 없어요.</p>'}
+      ${shown.map((h) => `<div class="admin-item"><div class="admin-item-head"><strong>${h.open ? '' : '<span class="tag">마감</span>'}${esc(h.title)}</strong><time class="admin-date">${h.due ? `${fmtDate(h.due)} 마감` : ''}</time></div><p class="admin-names">${esc(className(h.classId))} · ${h.numbers.length}문항</p><div class="admin-actions"><a class="link-btn" href="#/admin/hw/${esc(h.id)}">결과 보기</a></div></div>`).join('') || adminEmpty('check', '아직 등록한 과제가 없어요', '과제를 등록하면 학생이 질문할 문항 번호를 골라 보내요.', '새 과제')}
     </div>
   </div>`;
 };
@@ -3390,7 +3569,7 @@ adminTabs.exam = async (body, live, examId) => {
     </form>
     <div>
       <div class="toolbar"><select id="exFilter" aria-label="반 고르기"><option value="">전체 반</option>${classOptions(examClass)}</select><span class="muted">${shown.length}개</span></div>
-      ${shown.map(item).join('') || '<p class="empty">아직 만든 시험이 없어요.</p>'}
+      ${shown.map(item).join('') || adminEmpty('chart', '아직 만든 시험이 없어요', '시험을 만들고 점수를 넣으면 학생 화면에 반 평균과 함께 보여요.', '새 시험')}
     </div>
   </div>`;
 };
@@ -3464,6 +3643,71 @@ adminActions.delExam = async (id) => {
 const REP_MAX_PAGES = 4, REP_SIDE = 2000, REP_BYTES = 900000;
 const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
 let rpClass = '', rpStudent = '', rpTitle = '', rpDate = '', rpScore = '', rpAvg = '', repDraft = [], pdfjsLib = null;
+let rpMode = 'single', repBulk = []; // 여러 명 한꺼번에: [{ file, pages, uid, score }]
+// '80' · '80/100' · '80점' → { score, maxScore }
+function parseRepScore(v) {
+  if (!v) return { score: null, maxScore: null };
+  const m = String(v).replace(/\s|점/g, '').match(/^(\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?$/);
+  if (!m) throw '점수는 80 또는 80/100처럼 적어 주세요.';
+  const score = +m[1], maxScore = m[2] ? +m[2] : 100;
+  if (score > maxScore) throw '점수가 만점보다 커요.';
+  return { score, maxScore };
+}
+// 파일 이름 속 학생 이름 찾기 (예: '2학기 기말_홍길동_80점.pdf' → 홍길동, 80)
+function matchStudent(fileName, users) {
+  const base = fileName.replace(/\.[^.]+$/, '').normalize('NFC');
+  const studs = users.filter((u) => u.role !== 'parent' && notReserved(u) && u.name);
+  const hits = studs.filter((u) => base.includes(u.name)).sort((a, b) => b.name.length - a.name.length);
+  const inClass = hits.filter((u) => u.code === rpClass);
+  const pick = (inClass.length ? inClass : hits);
+  const best = pick.length && (pick.length === 1 || pick[0].name.length > pick[1].name.length) ? pick[0] : null;
+  const sc = base.match(/(\d{1,3}(?:\.\d)?)\s*점/);
+  return { uid: best?.id || '', score: sc ? sc[1] : '' };
+}
+async function fileToPages(f) {
+  if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) return pdfToPages(f, REP_MAX_PAGES);
+  if (/^image\//.test(f.type) || /\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)) {
+    let img;
+    try { img = await loadImage(f); } catch { throw '이 그림은 열 수 없어요. JPG나 PNG로 저장해 올려 주세요.'; }
+    return [sheetToJpeg(img, img.width, img.height)];
+  }
+  throw 'PDF 또는 그림 파일(JPG·PNG)만 올릴 수 있어요.';
+}
+async function addBulkFiles(files) {
+  const st = $('#rpStatus'), users = await getUsers();
+  for (const f of files) {
+    if (st) st.textContent = `${f.name} 준비 중…`;
+    try {
+      const pages = await fileToPages(f), m = matchStudent(f.name, users);
+      repBulk.push({ file: f.name, pages, uid: m.uid, score: m.score });
+    } catch (e) { toast(`${f.name}: ${typeof e === 'string' ? e : '파일을 열지 못했어요.'}`); }
+  }
+  drawBulk();
+}
+function drawBulk() {
+  const box = $('#rpBulk'), st = $('#rpStatus');
+  if (!box) return;
+  const users = usersCache || [], studs = studentsOf(users, rpClass);
+  const opts = (r) => {
+    const list = studs.slice(), other = r.uid && !studs.some((u) => u.id === r.uid) ? users.find((u) => u.id === r.uid) : null;
+    if (other) list.unshift({ ...other, name: `${other.name} (${className(other.code)})` });
+    return `<option value="">학생 고르기</option>${list.map((u) => `<option value="${esc(u.id)}"${u.id === r.uid ? ' selected' : ''}>${esc(u.name)}</option>`).join('')}`;
+  };
+  box.innerHTML = repBulk.length ? `<table class="tbl bulk-tbl"><thead><tr><th>파일</th><th>학생</th><th>점수</th><th></th></tr></thead><tbody>${repBulk.map((r, i) => `<tr class="${r.uid ? '' : 'is-miss'}">`
+    + `<td class="f-name">${esc(r.file)}<span class="sub">${r.pages.length}쪽${r.uid ? ' · 이름으로 찾음' : ' · 학생을 골라 주세요'}</span></td>`
+    + `<td><select data-bulk-uid="${i}" aria-label="${esc(r.file)} 학생">${opts(r)}</select></td>`
+    + `<td><input data-bulk-score="${i}" value="${esc(r.score)}" placeholder="80/100" inputmode="decimal" aria-label="점수"></td>`
+    + `<td><button type="button" class="bulk-x" data-bulk-del="${i}" aria-label="${esc(r.file)} 빼기">×</button></td></tr>`).join('')}</tbody></table>` : '';
+  const miss = repBulk.filter((r) => !r.uid).length;
+  if (st) st.textContent = repBulk.length ? `${repBulk.length}명 준비됨${miss ? ` · ${miss}개는 학생을 골라 주세요` : ' · 모두 학생을 찾았어요'}` : '';
+}
+// 보고서 하나 저장 (쪽 그림 + 목록 정보)
+async function saveReport(u, pages, score, maxScore) {
+  const id = newId('r'), b = fb.F.writeBatch(fb.db);
+  pages.forEach((image, i) => b.set(D('reportPages', `${id}_${i + 1}`), { uid: u.id, reportId: id, n: i + 1, image }));
+  b.set(D('reports', id), { uid: u.id, classId: u.code || '', name: u.name, title: rpTitle, date: rpDate, score, maxScore, pages: pages.length, createdAt: nowISO() });
+  await b.commit();
+}
 
 const repScore = (r) => (r.score != null && r.score !== '' ? `${fmtScore(r.score)}<small>/${fmtScore(r.maxScore)}</small>` : '');
 // 보고서 쪽 그림을 차례대로 읽어 옵니다 (못 읽은 쪽은 빈 문자열).
@@ -3561,23 +3805,26 @@ adminTabs.report = async (body, live, repId) => {
     <form class="form panel" data-form="report">
       <h2 class="panel-title">보고서 올리기</h2>
       <div class="field"><label for="rpClass">반</label><select id="rpClass">${classOptions(rpClass)}</select></div>
-      <div class="field"><label for="rpStudent">학생</label><select id="rpStudent" required><option value="">학생 고르기</option>${studs.map((u) => `<option value="${esc(u.id)}"${u.id === rpStudent ? ' selected' : ''}>${esc(u.name)}${done.has(u.id) ? ' ✓ 올림' : ''}</option>`).join('')}</select></div>
+      <div class="seg" role="radiogroup" aria-label="올리는 방법"><label><input type="radio" name="rpMode" value="single"${rpMode === 'single' ? ' checked' : ''}> 한 명씩</label><label><input type="radio" name="rpMode" value="bulk"${rpMode === 'bulk' ? ' checked' : ''}> 여러 명 한꺼번에</label></div>
+      ${rpMode === 'single' ? `<div class="field"><label for="rpStudent">학생</label><select id="rpStudent"><option value="">학생 고르기</option>${studs.map((u) => `<option value="${esc(u.id)}"${u.id === rpStudent ? ' selected' : ''}>${esc(u.name)}${done.has(u.id) ? ' ✓ 올림' : ''}</option>`).join('')}</select></div>` : ''}
       <div class="field"><label for="rpTitle">제목</label><input id="rpTitle" maxlength="80" value="${esc(rpTitle)}" placeholder="예: 2026학년도 2학기 2차 정기시험 · 공통수학2" required></div>
       <div class="row2"><div class="field"><label for="rpDate">날짜</label><input type="date" id="rpDate" value="${esc(rpDate || todayStr())}" required></div>
-        <div class="field"><label for="rpScore">점수 <span class="muted">(선택)</span></label><input id="rpScore" maxlength="12" inputmode="decimal" value="${esc(rpScore)}" placeholder="80/100"></div></div>
+        ${rpMode === 'single' ? `<div class="field"><label for="rpScore">점수 <span class="muted">(선택)</span></label><input id="rpScore" maxlength="12" inputmode="decimal" value="${esc(rpScore)}" placeholder="80/100"></div>` : '<div></div>'}</div>
       <div class="field"><label for="rpAvg">반 평균 <span class="muted">(선택 · 비우면 올린 학생들 점수로 자동 계산)</span></label><input id="rpAvg" maxlength="8" inputmode="decimal" value="${esc(rpAvg)}" placeholder="예: 72.5"></div>
-      <div class="field"><label for="rpFile">보고서 파일 <span class="muted">(PDF 또는 그림, ${REP_MAX_PAGES}쪽까지)</span></label><input type="file" id="rpFile" accept="application/pdf,.pdf,image/*" multiple></div>
-      <div class="rep-thumbs" id="rpPages"></div>
+      <div class="field"><span class="label">보고서 파일 <span class="muted">${rpMode === 'single' ? `(PDF 또는 그림, ${REP_MAX_PAGES}쪽까지)` : '(학생마다 PDF 한 개 · 파일 이름에 학생 이름)'}</span></span>
+        <label class="file-drop" for="rpFile" data-drop="rpFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M12 11v6M9 14l3-3 3 3"/></svg><span>${rpMode === 'single' ? 'PDF · 그림 넣기' : 'PDF 여러 개 한꺼번에 넣기'}<small>여기로 끌어다 놓아도 돼요</small></span></label><input type="file" id="rpFile" accept="application/pdf,.pdf,image/*" multiple hidden></div>
+      ${rpMode === 'single' ? '<div class="rep-thumbs" id="rpPages"></div>' : '<div id="rpBulk"></div>'}
       <p class="muted" id="rpStatus"></p>
-      <button class="btn" type="submit">올리기</button>
-      <p class="note">한글에서 [PDF로 저장] 또는 [그림으로 저장]한 파일을 넣으세요. 올리면 그 학생과 학부모의 [학습 기록]에 쌓입니다. 반 · 제목 · 날짜는 남아 있어 다음 학생을 바로 올릴 수 있어요.</p>
+      <button class="btn" type="submit">${rpMode === 'single' ? '올리기' : '한꺼번에 올리기'}</button>
+      <p class="note">${rpMode === 'bulk' ? '파일 이름에 학생 이름이 들어 있으면 자동으로 연결돼요 (예: 기말_홍길동_80점.pdf → 홍길동, 80점). 못 찾은 파일은 빨간 칸에서 직접 골라 주세요. ' : ''}한글에서 [PDF로 저장] 또는 [그림으로 저장]한 파일을 넣으세요. 올리면 그 학생과 학부모의 [학습 기록]에 쌓입니다. 반 · 제목 · 날짜는 남아 있어 다음 학생을 바로 올릴 수 있어요.</p>
     </form>
     <div>
       <div class="toolbar"><strong>${esc(className(rpClass))}</strong><span class="muted">${shown.length}개${rpTitle && studs.length ? ` · 이 제목 ${done.size}/${studs.length}명 올림` : ''}</span></div>
-      ${shown.map(item).join('') || '<p class="empty">이 반에 올린 보고서가 아직 없어요.</p>'}
+      ${shown.map(item).join('') || adminEmpty('paper', '이 반에 올린 보고서가 아직 없어요', 'PDF 여러 개를 한 번에 넣으면 파일 이름으로 학생을 찾아 줘요.', '보고서 올리기')}
     </div>
   </div>`;
   drawReportDraft();
+  drawBulk();
 };
 async function reportAdminView(body, live, id) {
   const back = '<a class="back" href="#/admin/report">← 보고서 목록</a>';
@@ -3591,6 +3838,8 @@ async function reportAdminView(body, live, id) {
 }
 adminForms.report = async (form, btn) => {
   rpKeep();
+  if (!rpTitle) throw '제목을 적어 주세요.';
+  if (rpMode === 'bulk') return uploadBulk(btn);
   const uid = rpStudent;
   if (!uid) throw '학생을 골라 주세요.';
   if (!repDraft.length) throw '보고서 파일(PDF 또는 그림)을 넣어 주세요.';
@@ -3610,10 +3859,7 @@ adminForms.report = async (form, btn) => {
   const users = await getUsers(), u = users.find((x) => x.id === uid);
   if (!u) throw '학생 정보를 찾지 못했어요. 새로고침해 주세요.';
   if (btn) btn.textContent = '올리는 중…';
-  const id = newId('r'), b = fb.F.writeBatch(fb.db);
-  repDraft.forEach((image, i) => b.set(D('reportPages', `${id}_${i + 1}`), { uid, reportId: id, n: i + 1, image }));
-  b.set(D('reports', id), { uid, classId: u.code || '', name: u.name, title: rpTitle, date: rpDate, score, maxScore, pages: repDraft.length, createdAt: nowISO() });
-  await b.commit();
+  await saveReport(u, repDraft, score, maxScore);
   await syncReportAvg(u.code || '', rpTitle, manualAvg).catch(() => {});
   toast(`${u.name} 학생의 보고서를 올렸어요.`);
   // 다음 학생을 미리 골라 둡니다.
@@ -3623,6 +3869,29 @@ adminForms.report = async (form, btn) => {
   repDraft = [];
   return true;
 };
+// 여러 명 한꺼번에 올리기
+async function uploadBulk(btn) {
+  if (!repBulk.length) throw '보고서 파일을 넣어 주세요.';
+  const miss = repBulk.find((r) => !r.uid);
+  if (miss) throw `${miss.file}: 학생을 골라 주세요.`;
+  const seen = new Set();
+  for (const r of repBulk) { if (seen.has(r.uid)) throw `같은 학생이 두 번 골라졌어요: ${r.file}`; seen.add(r.uid); }
+  let manualAvg = null;
+  if (rpAvg) { manualAvg = +rpAvg.replace(/\s|점/g, ''); if (isNaN(manualAvg) || manualAvg < 0) throw '반 평균은 숫자로 적어 주세요.'; }
+  const scores = repBulk.map((r) => { try { return parseRepScore(r.score); } catch (e) { throw `${r.file}: ${e}`; } });
+  const users = await getUsers(true), classes = new Set();
+  for (let i = 0; i < repBulk.length; i++) {
+    const r = repBulk[i], u = users.find((x) => x.id === r.uid);
+    if (!u) throw `${r.file}: 학생 정보를 찾지 못했어요.`;
+    if (btn) btn.textContent = `올리는 중… ${i + 1}/${repBulk.length}`;
+    await saveReport(u, r.pages, scores[i].score, scores[i].maxScore);
+    classes.add(u.code || '');
+  }
+  for (const c of classes) await syncReportAvg(c, rpTitle, manualAvg).catch(() => {});
+  toast(`${repBulk.length}명의 보고서를 올렸어요.`);
+  repBulk = [];
+  return true;
+}
 adminActions.delReport = async (id) => {
   if (!confirm('이 보고서를 삭제할까요? 학생·학부모 화면에서도 사라집니다.')) return false;
   const r = await one('reports', id), b = fb.F.writeBatch(fb.db);
@@ -3663,7 +3932,7 @@ adminTabs.notice = async (body, live) => {
       <button class="btn" type="submit">${e ? '수정 저장' : '공지 올리기'}</button>
       ${e ? '<button class="btn btn-line" type="button" data-act="cancelEdit" data-id="notice">수정 취소</button>' : ''}
     </form>
-    <div><p class="admin-sub">올린 공지 ${list.length}개</p>${list.map(item).join('') || '<p class="empty">아직 공지가 없습니다.</p>'}</div>
+    <div><p class="admin-sub">올린 공지 ${list.length}개</p>${list.map(item).join('') || adminEmpty('paper', '아직 올린 공지가 없어요', '공지는 로그인하지 않은 사람도 볼 수 있어요.', '새 공지')}</div>
   </div>`;
 };
 adminForms.notice = async () => {
@@ -3687,9 +3956,11 @@ adminActions.cancelEdit = async (kind) => { editing[kind] = null; };
 adminTabs.video = async (body, live) => {
   const list = await fetchMine('videos'), e = editing.video;
   if (!live()) return;
-  const item = (v) => `<div class="admin-item"><div class="admin-item-head"><strong><a href="#/videos/${esc(v.id)}">${esc(v.title)}</a></strong><time class="admin-date">${fmtDate(v.date)}</time></div>`
-    + (ytId(v.url) ? '' : '<p class="warn">유튜브 주소를 인식하지 못했습니다.</p>')
-    + `<div class="admin-actions"><button class="link-btn" data-act="editVideo" data-id="${esc(v.id)}">수정</button><button class="link-danger" data-act="delVideo" data-id="${esc(v.id)}">삭제</button></div></div>`;
+  const item = (v) => { const y = ytId(v.url); return `<div class="admin-item adm-media"><a class="adm-thumb" href="#/videos/${esc(v.id)}" aria-label="${esc(v.title)} 보기">${y ? `<img src="https://i.ytimg.com/vi/${y}/mqdefault.jpg" alt="" loading="lazy">` : ''}</a><div>`
+    + `<div class="admin-item-head"><strong><a href="#/videos/${esc(v.id)}">${esc(v.title)}</a></strong><time class="admin-date">${fmtDate(v.date)}</time></div>`
+    + `<p class="admin-names">${[v.unit && esc(v.unit), v.len && esc(v.len)].filter(Boolean).join(' · ') || '<span class="muted">단원 · 길이 없음 (수정에서 넣을 수 있어요)</span>'}</p>`
+    + (y ? '' : '<p class="warn">유튜브 주소를 인식하지 못했습니다.</p>')
+    + `<div class="admin-actions"><button class="link-btn" data-act="editVideo" data-id="${esc(v.id)}">수정</button><button class="link-danger" data-act="delVideo" data-id="${esc(v.id)}">삭제</button></div></div></div>`; };
   body.innerHTML = `<div class="admin-grid">
     <form class="form panel" data-form="video">
       <h2 class="panel-title">${e ? '영상 수정' : '영상 올리기'}</h2>${needClasses()}
@@ -3704,7 +3975,7 @@ adminTabs.video = async (body, live) => {
       <button class="btn" type="submit"${classCache.length ? '' : ' disabled'}>${e ? '수정 저장' : '영상 올리기'}</button>
       ${e ? '<button class="btn btn-line" type="button" data-act="cancelEdit" data-id="video">수정 취소</button>' : ''}
     </form>
-    <div>${groupByClass(list).map((g) => `<p class="admin-sub">${esc(className(g.id))} · ${g.items.length}개</p>${g.items.map(item).join('')}`).join('') || '<p class="empty">아직 올린 영상이 없습니다.</p>'}</div>
+    <div>${groupByClass(list).map((g) => `<p class="admin-sub">${esc(className(g.id))} · ${g.items.length}개</p>${g.items.map(item).join('')}`).join('') || adminEmpty('video', '아직 올린 영상이 없어요', '유튜브에 일부 공개로 올린 뒤 주소를 넣으면 그 반 학생에게만 보여요.', '영상 올리기')}</div>
   </div>`;
 };
 adminForms.video = async () => {
@@ -3728,22 +3999,22 @@ adminActions.delVideo = async (id) => {
 adminTabs.material = async (body, live) => {
   const list = await fetchMine('materials');
   if (!live()) return;
-  const item = (m) => `<div class="admin-item"><div class="admin-item-head"><strong>${esc(m.title)}</strong><time class="admin-date">${fmtDate(m.date)}</time></div>`
-    + `<p class="admin-names">${m.type === 'link' ? '링크 · ' + esc(m.url) : '파일 · ' + esc(m.name || '') + (m.size ? ' · ' + fileSize(m.size) : '')}</p>`
-    + `<div class="admin-actions">${materialOpenBtn(m, 'link-btn')}<button class="link-danger" data-act="delMaterial" data-id="${esc(m.id)}">삭제</button></div></div>`;
+  const item = (m) => `<div class="admin-item adm-media adm-file"><span class="adm-ico" aria-hidden="true">${m.type === 'link' ? '링크' : '파일'}</span><div><div class="admin-item-head"><strong>${esc(m.title)}</strong><time class="admin-date">${fmtDate(m.date)}</time></div>`
+    + `<p class="admin-names">${m.type === 'link' ? esc(m.url) : esc(m.name || '') + (m.size ? ' · ' + fileSize(m.size) : '')}</p>`
+    + `<div class="admin-actions">${materialOpenBtn(m, 'link-btn')}<button class="link-danger" data-act="delMaterial" data-id="${esc(m.id)}">삭제</button></div></div></div>`;
   body.innerHTML = `<div class="admin-grid">
     <form class="form panel" data-form="material">
       <h2 class="panel-title">자료 올리기</h2>${needClasses()}
       <div class="field"><label for="mClass">반</label><select id="mClass" required>${classOptions()}</select></div>
       <div class="field"><label for="mTitle">제목</label><input id="mTitle" maxlength="100" placeholder="비우면 파일 이름을 씁니다"></div>
-      <div class="seg" role="radiogroup"><label><input type="radio" name="mType" value="file" checked> 파일 올리기</label><label><input type="radio" name="mType" value="link"> 링크로 올리기</label></div>
-      <div class="field" data-for="file"><label for="mFile">파일 (50MB 이하)</label><input type="file" id="mFile"><small>Firebase Storage를 켠 경우에만 됩니다. 안 되면 '링크로 올리기'를 써 주세요.</small></div>
-      <div class="field" data-for="link" hidden><label for="mUrl">링크</label><input type="url" id="mUrl" placeholder="https://drive.google.com/…"><small>구글 드라이브 '링크가 있는 모든 사용자' 공유 링크 등. 링크는 그 반 학생에게만 보입니다.</small></div>
+      <div class="seg" role="radiogroup"><label><input type="radio" name="mType" value="link" checked> 링크로 올리기</label><label><input type="radio" name="mType" value="file"> 파일 올리기 <span class="muted">(Storage를 켠 뒤)</span></label></div>
+      <div class="field" data-for="file" hidden><span class="label">파일 (50MB 이하)</span><label class="file-drop" for="mFile" data-drop="mFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M12 11v6M9 14l3-3 3 3"/></svg><span>파일 고르기<small>여기로 끌어다 놓아도 돼요</small></span></label><input type="file" id="mFile" hidden><p class="file-name" id="mFileName"></p><small>Firebase Storage를 켠 경우에만 됩니다. 지금은 '링크로 올리기'를 써 주세요.</small></div>
+      <div class="field" data-for="link"><label for="mUrl">링크</label><input type="url" id="mUrl" placeholder="https://drive.google.com/…"><small>구글 드라이브 '링크가 있는 모든 사용자' 공유 링크 등. 링크는 그 반 학생에게만 보입니다.</small></div>
       <div class="field"><label for="mDate">날짜</label><input type="date" id="mDate" value="${todayStr()}" required></div>
       <label class="check"><input type="checkbox" id="mNotify" checked> 이 반 학생에게 폰 알림 보내기</label>
       <button class="btn" type="submit"${classCache.length ? '' : ' disabled'}>자료 올리기</button>
     </form>
-    <div>${groupByClass(list).map((g) => `<p class="admin-sub">${esc(className(g.id))} · ${g.items.length}개</p>${g.items.map(item).join('')}`).join('') || '<p class="empty">아직 올린 자료가 없습니다.</p>'}</div>
+    <div>${groupByClass(list).map((g) => `<p class="admin-sub">${esc(className(g.id))} · ${g.items.length}개</p>${g.items.map(item).join('')}`).join('') || adminEmpty('paper', '아직 올린 자료가 없어요', '구글 드라이브 공유 링크로 올리면 그 반 학생에게만 보여요.', '자료 올리기')}</div>
   </div>`;
 };
 adminForms.material = async (form, btn) => {
@@ -3822,7 +4093,7 @@ adminTabs.class = async (body, live) => {
         <button class="btn" type="submit">반 만들기</button>
         <p class="note">반을 만들면 입장 코드가 하나 자동으로 생깁니다. 학생에게 코드를 알려 주면 그 반으로 가입합니다.</p>
       </form>
-      <div>${classCache.map(card).join('') || '<p class="empty">아직 등록된 반이 없습니다.</p>'}
+      <div>${classCache.map(card).join('') || adminEmpty('check', '아직 등록된 반이 없어요', '반을 만들면 입장 코드가 생기고, 학생은 그 코드로 가입해요.', '새 반 만들기')}
         <p class="note">학기가 바뀌거나 코드가 퍼졌다면 새 코드를 만들고 예전 코드는 '끄기' 하세요. 이미 가입한 학생에게는 영향이 없습니다.</p>
       </div>
     </div>`;
@@ -3879,14 +4150,15 @@ adminActions.delCode = async (id) => {
 
 /* ---------- 관리: 학생 · 학부모 계정 ---------- */
 let studentFilter = '';
-adminTabs.student = async (body, live) => {
+adminTabs.student = async (body, live, uid) => {
+  if (uid) return studentSheet(body, live, uid);
   const everyone = (await all(C('users'))).filter(notReserved).sort(byName);
   if (!live()) return;
   const students = everyone.filter((u) => u.role !== 'parent'), parents = everyone.filter((u) => u.role === 'parent');
   const ids = [...new Set([...classCache.map((c) => c.id), ...students.map((u) => u.code)])];
   const buttons = (u) => `<td class="file-actions"><button class="link-btn" data-act="resetPw" data-id="${esc(u.id)}" data-name="${esc(u.name)}">비밀번호 초기화</button>`
     + `<button class="link-danger" data-act="delStudent" ${u.role === 'parent' ? 'data-role="parent" ' : ''}data-id="${esc(u.id)}" data-name="${esc(u.name)}">삭제</button></td>`;
-  const studentRow = (u) => `<tr data-q="${esc((u.name + ' ' + u.userId).toLowerCase())}"><td><strong>${esc(u.name)}</strong><span class="sub">${esc(u.userId)}${joined(u)}</span></td>
+  const studentRow = (u) => `<tr data-q="${esc((u.name + ' ' + u.userId).toLowerCase())}"><td><a href="#/admin/student/${esc(u.id)}"><strong>${esc(u.name)}</strong></a><span class="sub">${esc(u.userId)}${joined(u)}</span></td>
     <td><select data-act="moveStudent" data-id="${esc(u.id)}" aria-label="반 변경">${ids.map((id) => `<option value="${esc(id)}"${id === u.code ? ' selected' : ''}>${esc(className(id))}</option>`).join('')}</select></td>
     ${buttons(u)}</tr>`;
   const parentRow = (u) => `<tr data-q="${esc((u.name + ' ' + u.userId + ' ' + u.childName).toLowerCase())}"><td><strong>${esc(u.name)}</strong><span class="sub">${esc(u.userId)}${joined(u)}</span></td><td>${esc(u.childName)} 학생</td>${buttons(u)}</tr>`;
@@ -3898,6 +4170,47 @@ adminTabs.student = async (body, live) => {
     ${parents.length ? block('학부모', parents.length, '<th>학부모</th><th>자녀</th>', parents.map(parentRow).join('')) : ''}`;
   applyStudentFilter();
 };
+// 학생 한 장: 출결 · 과제 질문 · 성적 · 보고서 · 질문 · 클리닉 · 학부모 연결
+async function studentSheet(body, live, uid) {
+  const back = '<a class="back" href="#/admin/student">← 학생 목록</a>', get = (p) => p.catch(() => []);
+  const [u, logs, scores, reports, checks, qs, parents, invites, clinics] = await Promise.all([
+    one('users', uid).catch(() => null), get(all(Q('logs', ['uid', '==', uid]))), get(all(Q('scores', ['uid', '==', uid]))), get(all(Q('reports', ['uid', '==', uid]))),
+    get(all(Q('hwChecks', ['uid', '==', uid]))), get(all(Q('questions', ['uid', '==', uid]))), get(all(Q('users', ['childUid', '==', uid]))),
+    get(all(Q('parentInvites', ['studentUid', '==', uid]))), get(fetchClinics()),
+  ]);
+  if (!live()) return;
+  if (!u || u.role === 'parent') { body.innerHTML = back + '<p class="empty">없는 학생이거나 지워진 계정입니다.</p>'; return; }
+  logs.sort((a, b) => b.date.localeCompare(a.date));
+  scores.sort((a, b) => b.date.localeCompare(a.date));
+  reports.sort(byDateDesc);
+  checks.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  qs.sort(byCreatedDesc);
+  const since = new Date(); since.setDate(since.getDate() - 28);
+  const recent = logs.filter((l) => l.date >= ymd(since)), att = recent.filter((l) => l.attend), hw = recent.filter((l) => l.homework);
+  const present = att.filter((l) => l.attend !== '결석').length, hwDone = hw.filter((l) => l.homework === '완료').length;
+  const pts = [...scores, ...reports.filter((r) => r.score != null)].filter((x) => x.maxScore);
+  const last = [...pts].sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
+  const empty = (t) => `<p class="muted">${t}</p>`;
+  const parentLine = parents.length ? parents.map((p) => `${esc(p.name)} <span class="muted">(${esc(p.userId)})</span>`).join(', ')
+    : invites.some((i) => !i.used) ? '<span class="muted">초대 코드는 만들었지만 아직 가입 안 함</span>' : '<span class="muted">연결된 학부모 없음</span>';
+  const upClinic = clinics.filter((c) => clinicOpen(c) && ((c.booked_users || []).includes(uid) || (c.waitlist || []).includes(uid)));
+  body.innerHTML = `${back}<div id="resetResult"></div><div class="stu-sheet">
+    <div class="stu-head"><div><p class="eyebrow hand-kick">학생 한 장</p><h2>${esc(u.name)}<small>${esc(className(u.code))} · ${esc(u.userId)}${joined(u)}</small></h2><p class="note" style="margin-top:6px">학부모: ${parentLine}</p></div>
+      <div class="admin-actions"><button class="link-btn" data-act="resetPw" data-id="${esc(u.id)}" data-name="${esc(u.name)}">비밀번호 초기화</button><button class="link-danger" data-act="delStudent" data-id="${esc(u.id)}" data-name="${esc(u.name)}">삭제</button></div></div>
+    <div class="stats">
+      ${statBox('최근 4주 출석', att.length ? `${present}/${att.length}` : '–', att.length ? `결석 ${att.length - present}` : '기록 없음')}
+      ${statBox('최근 4주 과제', hw.length ? `${Math.round((hwDone / hw.length) * 100)}%` : '–', hw.length ? `완료 ${hwDone} / ${hw.length}회` : '기록 없음')}
+      ${statBox('최근 시험', last ? `<span class="red-pen">${fmtScore(last.score)}</span><small>/${fmtScore(last.maxScore)}</small>` : '–', last ? `${esc(last.title)}${last.avg != null ? ` · 반 평균 ${fmtScore(last.avg)}` : ''}` : '기록 없음')}
+    </div>
+    ${pts.length > 1 ? '<div class="rep-chart" id="stuChart" data-title="점수 흐름 (시험 · 보고서)"></div>' : ''}
+    <div class="note-grid">
+      <section class="note-card"><h2 class="note-label">출결 · 과제<a href="#/admin/record">수업 기록 →</a></h2>${logs.length ? `<ul class="adm-rows">${logs.slice(0, 8).map((l) => { const d = dayInfo(l.date); return `<li><div><strong>${d.md} (${d.wd[0]})</strong>${l.memo ? `<span class="sub">${esc(l.memo)}</span>` : ''}</div><span>${chip(l.attend)} ${chip(l.homework)}</span></li>`; }).join('')}</ul>` : empty('아직 기록이 없어요.')}</section>
+      <section class="note-card"><h2 class="note-label">과제 질문<a href="#/admin/hw">과제 →</a></h2>${checks.length ? `<ul class="adm-rows">${checks.slice(0, 8).map((c) => `<li><a href="#/admin/hw/${esc(c.hwId)}"><strong>${esc(c.title)}</strong><span class="sub">${c.wrong.length ? c.wrong.map(esc).join(', ') : '질문 없음'}</span></a>${c.wrong.length ? stamp(`${c.wrong.length}문항`, '', true) : stamp('없음', 'done', true)}</li>`).join('')}</ul>` : empty('보낸 과제 질문이 없어요.')}</section>
+      <section class="note-card"><h2 class="note-label">시험 · 보고서<a href="#/admin/report">보고서 →</a></h2>${scores.length || reports.length ? `<ul class="adm-rows">${scores.map((x) => `<li><div><strong>${esc(x.title)}</strong><span class="sub">${fmtDate(x.date)} · 반 평균 ${fmtScore(x.avg)}</span></div><span class="rep-score">${fmtScore(x.score)}<small>/${fmtScore(x.maxScore)}</small></span></li>`).join('')}${reports.map((r) => `<li><a href="#/admin/report/${esc(r.id)}"><strong>${esc(r.title)}</strong><span class="sub">${fmtDate(r.date)} · 성취도 보고서 ${r.pages}쪽</span></a><span class="rep-score">${repScore(r)}</span></li>`).join('')}</ul>` : empty('시험 점수와 보고서가 아직 없어요.')}</section>
+      <section class="note-card"><h2 class="note-label">질문 · 클리닉<a href="#/qna">게시판 →</a></h2>${qs.length || upClinic.length ? `<ul class="adm-rows">${upClinic.map((c) => { const d = dayInfo(c.date), w = (c.waitlist || []).indexOf(uid) + 1; return `<li><a href="#/admin/clinic"><strong>클리닉 ${d.md} (${d.wd[0]}) ${esc(c.time)}</strong><span class="sub">${w ? `대기 ${w}번째` : '예약함'}</span></a><span class="dday">${ddayLabel(c.date)}</span></li>`; }).join('')}${qs.slice(0, 6).map((q) => `<li><a href="#/qna/${esc(q.id)}"><strong>${esc(q.title)}</strong><span class="sub">질문 게시판</span></a>${q.answered ? stamp('답변 완료', 'done', true) : stamp('답변 대기', '', true)}</li>`).join('')}</ul>` : empty('올린 질문과 예약한 클리닉이 없어요.')}</section>
+    </div></div>`;
+  if (pts.length > 1) drawRepChart($('#stuChart'), pts);
+}
 function applyStudentFilter() {
   const q = studentFilter.trim().toLowerCase();
   $$('.stu-tbl tbody tr').forEach((tr) => { tr.hidden = !!q && !tr.dataset.q.includes(q); });
@@ -4017,6 +4330,9 @@ document.addEventListener('click', async (e) => {
   if (!isAdmin()) return;
   if ((el = hit('[data-cfilter]'))) { e.preventDefault(); consultFilter = el.dataset.cfilter; rerenderAdmin(); return; }
   if ((el = hit('[data-rep-del]'))) { repDraft.splice(+el.dataset.repDel, 1); drawReportDraft(); return; }
+  if ((el = hit('[data-bulk-del]'))) { repBulk.splice(+el.dataset.bulkDel, 1); drawBulk(); return; }
+  if (hit('[data-open-add]')) { const d = $('#adminBody .add-box'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
+  if ((el = hit('[data-recgo]'))) { recClass = el.dataset.recgo; recDate = todayStr(); go('#/admin/record'); return; }
   try {
     if ((el = hit('[data-hwn]')) && hwResult) { await openHwNumber(+el.dataset.hwn); return; }
     const btn = hit('button[data-act]');
@@ -4042,7 +4358,7 @@ document.addEventListener('submit', async (e) => {
   const btn = form.querySelector('button[type=submit]'), label = btn?.textContent;
   if (btn) btn.disabled = true;
   try {
-    if (await handler(form, btn)) { await getClasses(true); await rerenderAdmin(); }
+    if (await handler(form, btn)) { if (!KEEP_OPEN.has(curAdminTab())) addOpen[curAdminTab()] = false; editing[form.dataset.form] = null; await getClasses(true); await rerenderAdmin(); }
   } catch (err) { toast(fbError(err)); }
   if (btn?.isConnected) { btn.disabled = false; btn.textContent = label; }
 });
@@ -4056,7 +4372,10 @@ document.addEventListener('change', async (e) => {
   if (t.id === 'recClass') { recClass = t.value; rerenderAdmin(); return; }
   if (t.id === 'recDate') { recDate = t.value || todayStr(); rerenderAdmin(); return; }
   if (t.id === 'exFilter') { examClass = t.value; rerenderAdmin(); return; }
-  if (t.id === 'rpFile') { await addReportFiles(files()); return; }
+  if (t.id === 'rpFile') { if (rpMode === 'bulk') await addBulkFiles(files()); else await addReportFiles(files()); return; }
+  if (t.name === 'rpMode') { rpKeep(); rpMode = t.value; rerenderAdmin(); return; }
+  if (t.dataset.bulkUid) { repBulk[+t.dataset.bulkUid].uid = t.value; drawBulk(); return; }
+  if (t.id === 'mFile') { $('#mFileName').textContent = t.files[0] ? `${t.files[0].name} · ${fileSize(t.files[0].size)}` : ''; return; }
   if (t.id === 'rpClass') { rpKeep(); rpClass = t.value; rpStudent = ''; rerenderAdmin(); return; }
   if (t.id === 'rpStudent') { rpStudent = t.value; return; }
   if (t.id === 'hwFilter') { hwClass = t.value; rerenderAdmin(); return; }
@@ -4069,6 +4388,7 @@ document.addEventListener('input', (e) => {
   if (t.id === 'stuSearch') { studentFilter = t.value; applyStudentFilter(); }
   else if (t.matches('[data-score]')) updateScoreLive();
   else if (t.id === 'hwNums') previewHwNumbers(t);
+  else if (t.dataset.bulkScore) repBulk[+t.dataset.bulkScore].score = t.value.trim();
 });
 
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#lightbox').hidden) $('#lightbox').hidden = true; });
@@ -4109,6 +4429,20 @@ Object.entries(HAND_KICK).forEach(([k, t]) => {
   if (h) (h.classList.contains('page-head-row') ? h.firstElementChild : h).insertAdjacentHTML('afterbegin', `<p class="eyebrow hand-kick">${t}</p>`);
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMore(); });
+// 파일 점선 상자에 끌어다 놓기
+document.addEventListener('dragover', (e) => { const z = e.target.closest?.('[data-drop]'); if (!z) return; e.preventDefault(); z.classList.add('is-over'); });
+document.addEventListener('dragleave', (e) => { e.target.closest?.('[data-drop]')?.classList.remove('is-over'); });
+document.addEventListener('drop', async (e) => {
+  const z = e.target.closest?.('[data-drop]');
+  if (!z) return;
+  e.preventDefault();
+  z.classList.remove('is-over');
+  if (!isAdmin()) return;
+  const list = [...(e.dataTransfer?.files || [])];
+  if (!list.length) return;
+  if (z.dataset.drop === 'rpFile') { if (rpMode === 'bulk') await addBulkFiles(list); else await addReportFiles(list); }
+  else if (z.dataset.drop === 'mFile') { const inp = $('#mFile'); inp.files = e.dataTransfer.files; $('#mFileName').textContent = `${list[0].name} · ${fileSize(list[0].size)}`; }
+});
 window.addEventListener('hashchange', route);
 $('#year').textContent = new Date().getFullYear();
 initFirebase();
