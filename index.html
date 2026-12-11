@@ -4,13 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>김현보 수학 · POV</title>
-<meta name="description" content="김현보 고등 수학. '실전 관점'으로 접근하는 수학 — 수업 안내, 공지, 수업 영상, 클리닉 예약.">
-<meta property="og:title" content="김현보 수학 · POV">
-<meta property="og:description" content="'실전 관점'으로 접근하는 수학">
+<meta name="description" content="김현보 고등 수학 POV. 문제를 보는 관점이 바뀌면 풀이가 보입니다. 수업 안내, 공지, 수업 영상, 1:1 클리닉 예약, 성취도 보고서.">
+<meta property="og:site_name" content="김현보 수학">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="김현보 수학 POV · 고등 수학">
+<meta property="og:description" content="문제를 보는 관점이 바뀌면 풀이가 보입니다. 수업 영상 · 1:1 클리닉 예약 · 성취도 보고서를 한곳에서.">
 <meta property="og:type" content="website">
 <!-- ✎ 카카오톡 등에 링크를 붙였을 때 보이는 미리보기. 도메인을 바꾸면 아래 두 주소도 바꿔 주세요 -->
 <meta property="og:url" content="https://kimmhb.github.io/">
-<meta property="og:image" content="https://kimmhb.github.io/icons/og.png">
+<meta property="og:image" content="https://kimmhb.github.io/icons/og.png?v=9">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="김현보 수학 POV — 문제를 보는 관점이 바뀌면 풀이가 보입니다.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F6FB">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
@@ -1008,6 +1014,29 @@ body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px
     background-size:40px 28px,100% 100%,24px 24px,24px 24px;background-position:calc(var(--side) - 20px) 8px,0 0,0 0,0 0;background-repeat:repeat-y,no-repeat,repeat,repeat;background-attachment:scroll}
 }
 html,body{overflow-x:clip}
+
+/* ==========================================================================
+   v9 (12.12): 학부모 화면 · 자료 내보내기 · 짧은 화면 사이드바
+   ========================================================================== */
+/* 짧은 화면에서도 사이드바 흰 띠가 끝까지 (바탕 높이와 상관없이 반복) */
+@media (min-width:861px){
+  body{background-size:40px 28px,100% 24px,24px 24px,24px 24px;background-repeat:repeat-y,repeat-y,repeat,repeat}
+}
+.parent-hi{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.slot .stamp{margin-top:4px}
+.slot-dd{margin-left:10px;font-family:var(--font-hand);font-size:1.3rem;color:var(--accent);vertical-align:-2px}
+.me-stamp{margin-left:8px;vertical-align:1px}
+.backup-list{list-style:none;margin:14px 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.backup-list li{font-size:.86rem;padding:3px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--rule);color:var(--ink2)}
+.backup-last{margin:10px 0 0;color:var(--muted);font-size:.88rem}
+
+/* 카카오톡 상담 버튼: 노란색은 동그라미 하나에만 */
+.cta-pair{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn-kakao{display:inline-flex;align-items:center;gap:8px}
+.kk-dot{width:18px;height:18px;border-radius:50%;background:#FEE500;flex:none;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.kk-dot::after{content:"";position:absolute;left:5px;top:6px;width:8px;height:5px;border-radius:50%;background:#3C1E1E}
+.auth-side .btn-kakao{margin-top:10px}
+.cta-pair .btn{white-space:nowrap}
 </style>
 </head>
 <body data-page="home">
@@ -1020,7 +1049,7 @@ html,body{overflow-x:clip}
 
 <header class="site-header">
   <div class="wrap head-in">
-    <a class="brand" href="#/"><span class="brand-name">김현보 수학</span><span class="brand-tag">POV</span></a>
+    <a class="brand" href="#/" aria-label="김현보 수학 POV, 처음 화면"><span class="brand-name">김현보 수학</span> <span class="brand-tag">POV</span></a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#/" data-nav="home" class="nav-home">홈</a>
       <a href="#/notice" data-nav="notice">공지</a>
@@ -1137,15 +1166,13 @@ html,body{overflow-x:clip}
       </div>
     </section>
 
-    <!-- ✎ 상담 문의: 연락처를 채워 주세요 -->
+    <!-- 상담 문의: 신청서 + 카카오톡 채널 -->
     <section class="home-sec" id="contact">
       <div class="wrap">
         <div class="sec-head"><span class="sec-no">05</span><h2>상담 문의</h2></div>
-        <div class="consult-cta"><p>학교와 학년, 궁금한 내용을 남겨 주세요. 확인 후 연락드립니다.</p><a class="btn" href="#/consult">상담 신청하기</a></div>
+        <div class="consult-cta"><p>학교와 학년, 궁금한 내용을 남겨 주세요. 확인 후 연락드립니다.</p><div class="cta-pair"><a class="btn" href="#/consult">상담 신청하기</a><a class="btn btn-line btn-kakao" href="https://pf.kakao.com/_EMvxmX/chat" target="_blank" rel="noopener"><span class="kk-dot" aria-hidden="true"></span>카카오톡으로 상담하기</a></div></div>
         <dl class="contact">
-          <div><dt>전화</dt><dd><a href="tel:010-4728-3289">010-4728-3289</a></dd></div>
-          <!-- ✎ 카카오톡 채널을 만들면 아래 줄의 주석을 풀고 채워 주세요
-          <div><dt>카카오톡 채널</dt><dd><a href="https://pf.kakao.com/○○○○" target="_blank" rel="noopener">@○○○○</a></dd></div> -->
+          <div><dt>카카오톡 채널</dt><dd><a href="https://pf.kakao.com/_EMvxmX" target="_blank" rel="noopener">김현보 수학 채널 추가하기</a></dd></div>
           <!-- ✎ 학원이 정해지면 아래 줄의 주석을 풀고 채워 주세요
           <div><dt>학원</dt><dd>○○학원 · ○○구 ○○동</dd></div> -->
         </dl>
@@ -1217,8 +1244,8 @@ html,body{overflow-x:clip}
             <li>반 편성과 입장 코드는 상담 후에 알려 드려요.</li>
             <li>만 14세 미만 학생은 학부모님이 신청해 주세요.</li>
           </ul>
-          <!-- ✎ 전화번호를 채워 주세요 (메인 화면 '상담 문의'와 같게) -->
-          <p class="consult-tel">급한 문의 <a href="tel:010-4728-3289">010-4728-3289</a></p>
+          <p class="consult-tel">급한 문의는 카카오톡으로 편하게 남겨 주세요.</p>
+          <a class="btn btn-line btn-kakao" href="https://pf.kakao.com/_EMvxmX/chat" target="_blank" rel="noopener"><span class="kk-dot" aria-hidden="true"></span>카카오톡으로 상담하기</a>
         </div>
         <form id="consultForm" class="form" novalidate>
           <fieldset class="field seg-pick"><legend class="label">신청하는 분</legend>
@@ -1239,7 +1266,7 @@ html,body{overflow-x:clip}
                 <div><dt>이용 목적</dt><dd>수업 상담과 반 안내를 위한 연락</dd></div>
                 <div><dt>보관 기간</dt><dd>상담이 끝난 뒤 1년 안에 파기합니다. 요청하시면 바로 지웁니다.</dd></div>
               </dl>
-              <p>동의하지 않으셔도 되지만, 그 경우 온라인 신청은 어렵고 전화로 문의하실 수 있습니다.</p>
+              <p>동의하지 않으셔도 되지만, 그 경우 온라인 신청은 어렵고 카카오톡 채널로 문의하실 수 있습니다.</p>
             </details>
           </div>
           <button class="btn" type="submit">상담 신청하기</button>
@@ -1270,6 +1297,7 @@ html,body{overflow-x:clip}
     <div class="wrap page">
       <div class="auth">
         <div class="auth-side">
+          <p class="eyebrow hand-kick">내 계정</p>
           <h1>내 정보</h1>
           <div id="meInfo"></div>
         </div>
@@ -1812,7 +1840,7 @@ async function renderMine(live) {
   box.hidden = !member;
   if (!member) { box.innerHTML = ''; return; }
   const parent = isParent(), uid = parent ? profile.childUid : authUser.uid;
-  const now = new Date(), dateLine = `<p class="note-date">${now.getMonth() + 1}월 ${now.getDate()}일 ${WD[now.getDay()]}요일</p>`;
+  const now = new Date(), dateLine = `<p class="note-date">${now.getMonth() + 1}월 ${now.getDate()}일 ${WD[now.getDay()]}요일${parent ? ` · ${esc(profile.name)}님, 안녕하세요` : ''}</p>`;
   const hiFor = (n) => (parent ? `${esc(profile.childName)} 학생의 <em>이번 주</em>` : n == null ? `${esc(callName(profile.name))}, 이번 주 노트`
     : n ? `${esc(callName(profile.name))}, 이번 주 할 일 <em>${n}개</em>` : `${esc(callName(profile.name))}, 이번 주 할 일은 <em>다 했어요</em>`);
   box.innerHTML = `<div class="mine-head"><h1 class="note-hi">${hiFor(null)}</h1>${dateLine}</div>${loading}`;
@@ -1821,7 +1849,7 @@ async function renderMine(live) {
   const [clinics, hws, checks, qs, logs, scores, reports, notices, mats, vids] = await Promise.all([
     get(fetchClinics()),
     parent ? null : get(all(Q('hw', ['classId', '==', profile.code || '']))),
-    parent ? null : get(all(Q('hwChecks', ['uid', '==', uid]))),
+    get(all(Q('hwChecks', ['uid', '==', uid]))),
     parent ? null : get(all(Q('questions', ['uid', '==', uid]))),
     get(all(Q('logs', ['uid', '==', uid]))),
     get(all(Q('scores', ['uid', '==', uid]))),
@@ -1857,6 +1885,23 @@ async function renderMine(live) {
       items.push({ key: c.date + 'b', html: `<li><span class="dday">${ddayLabel(c.date)}</span>`
         + `<div><strong>클리닉 ${d.md} (${d.wd[0]}) ${esc(c.time)}</strong><span class="sub">${booked ? '예약했어요' : stamp(`대기 ${wait}번째`, '', true)}</span></div>`
         + `<a class="btn btn-sm btn-line" href="#/clinic">${parent ? '자녀 클리닉' : '예약 보기'}</a></li>` });
+    });
+  }
+  if (parent) {
+    const wk = (() => { const x = new Date(); x.setDate(x.getDate() - 6); return ymd(x); })();
+    const attKind = (a) => (a === '출석' ? 'ok' : a === '결석' ? 'todo' : '');
+    const hwKind = (h) => (h === '완료' ? 'ok' : h === '미제출' ? 'todo' : '');
+    (logs || []).filter((l) => l.date >= wk && l.date <= todayStr()).forEach((l) => {
+      const d = dayInfo(l.date);
+      items.push({ key: l.date + 'c', html: `<li class="is-done"><span class="dday">${d.md}</span>`
+        + `<div><strong>수업 ${d.md} (${d.wd[0]})</strong><span class="sub">${l.attend ? stamp(esc(l.attend), attKind(l.attend), true) : ''} ${l.homework ? stamp(`과제 ${esc(l.homework)}`, hwKind(l.homework), true) : ''}${l.memo ? ` · ${esc(l.memo)}` : ''}</span></div>`
+        + '</li>' });
+    });
+    (checks || []).filter((c) => String(c.submittedAt || c.updatedAt || '').slice(0, 10) >= wk).forEach((c) => {
+      const day = String(c.submittedAt || c.updatedAt).slice(0, 10), d = dayInfo(day);
+      items.push({ key: day + 'd', html: `<li class="is-done"><span class="dday">${d.md}</span>`
+        + `<div><strong>${esc(c.title || '과제')}</strong><span class="sub">${stamp('질문 보냄', 'done', true)} ${(c.wrong || []).length ? `질문 ${c.wrong.length}문항` : '질문 없음'}</span></div>`
+        + '</li>' });
     });
   }
   items.sort((a, b) => a.key.localeCompare(b.key));
@@ -2102,13 +2147,13 @@ async function renderClinicParent(box, live) {
   if (!live()) return;
   const upcoming = booked.filter((c) => c.date >= today), past = booked.filter((c) => c.date < today).reverse().slice(0, 10);
   const row = (c, extra) => {
-    const d = dayInfo(c.date);
-    return `<li class="slot is-mine${d.w === 0 ? ' is-sun' : d.w === 6 ? ' is-sat' : ''}"><div class="slot-date"><span class="slot-md">${d.md}</span><span class="slot-wd">${d.wd}</span></div>`
-      + `<div class="slot-info"><span class="slot-time">${esc(c.time)}</span>${extra ? `<span class="slot-cap">${extra}</span>` : ''}</div></li>`;
+    const d = dayInfo(c.date), past = c.date < today;
+    return `<li class="slot is-mine${past ? ' is-past' : ''}${d.w === 0 ? ' is-sun' : d.w === 6 ? ' is-sat' : ''}"><div class="slot-date"><span class="slot-md">${d.md}</span><span class="slot-wd">${d.wd}</span></div>`
+      + `<div class="slot-info"><span class="slot-time">${esc(c.time)}</span>${extra || ''}${past ? '' : `<span class="slot-dd">${ddayLabel(c.date)}</span>`}</div></li>`;
   };
-  box.innerHTML = `<h2 class="admin-sub">다가오는 예약</h2>${upcoming.length ? `<ul class="slots slots-plain">${upcoming.map((c) => row(c)).join('')}</ul>` : emptyArt('calendar', '예약한 클리닉이 없어요', `${esc(profile.childName)} 학생이 클리닉을 예약하면 여기에 보여요.`, '<a class="btn btn-sm" href="#/record">학습 기록 보기</a>')}
-    ${waits.length ? `<h2 class="admin-sub">대기 중</h2><ul class="slots slots-plain">${waits.map((c) => row(c, `대기 ${(c.waitlist || []).indexOf(kid) + 1}번째`)).join('')}</ul>` : ''}
-    ${past.length ? `<h2 class="admin-sub">지난 예약 (최근 10건)</h2><ul class="slots slots-plain is-past">${past.map((c) => row(c)).join('')}</ul>` : ''}`;
+  box.innerHTML = `<h2 class="admin-sub">다가오는 예약</h2>${upcoming.length ? `<ul class="slots slots-plain">${upcoming.map((c) => row(c, stamp('예약함', 'ok', true))).join('')}</ul>` : emptyArt('calendar', '예약한 클리닉이 없어요', `${esc(profile.childName)} 학생이 클리닉을 예약하면 여기에 보여요.`, '<a class="btn btn-sm" href="#/record">학습 기록 보기</a>')}
+    ${waits.length ? `<h2 class="admin-sub">대기 중</h2><ul class="slots slots-plain">${waits.map((c) => row(c, stamp(`대기 ${(c.waitlist || []).indexOf(kid) + 1}번째`, '', true))).join('')}</ul>` : ''}
+    ${past.length ? `<h2 class="admin-sub">지난 예약 (최근 10건)</h2><ul class="slots slots-plain is-past">${past.map((c) => row(c, stamp('다녀옴', 'done', true))).join('')}</ul>` : ''}`;
 }
 
 // 예약 · 취소 · 대기 신청 · 대기 취소. 동시에 누른 사람이 있어도 정원이 넘지 않도록 트랜잭션으로 처리합니다.
@@ -2547,6 +2592,7 @@ async function renderRecord(parts = [], live) {
   box.innerHTML = loading;
   const uid = isParent() ? profile.childUid : authUser.uid;
   $('#recTitle').textContent = isParent() ? `${profile.childName} 학생의 학습 기록` : '학습 기록';
+  const recKick = $('#view-record .hand-kick'); if (recKick) recKick.textContent = isParent() ? '자녀 학습 노트' : '나의 학습 노트';
   $('#recDesc').textContent = '선생님이 기록한 출결·과제, 시험 점수와 성취도 보고서입니다.';
   const [logs, scores, checks, reports] = await Promise.all([
     all(Q('logs', ['uid', '==', uid])),
@@ -2719,7 +2765,8 @@ function consultDone(d) {
   box.hidden = false;
   box.innerHTML = `<div class="done-card"><p class="done-mark" aria-hidden="true">✓</p><h2>상담 신청이 접수되었어요</h2>
     <p><strong>${esc(d.name)}</strong> 학생${d.school ? ` (${esc(d.school)} ${esc(d.grade)})` : ''}의 신청을 받았습니다.<br>확인 후 <strong>${esc(d.phone)}</strong>(으)로 연락드릴게요.</p>
-    <p class="note">연락이 늦어지면 아래 전화번호로 문의해 주세요.</p>
+    <p class="note">연락이 늦어지면 카카오톡 채널로 문의해 주세요.</p>
+    <p><a class="btn btn-line btn-kakao" href="https://pf.kakao.com/_EMvxmX/chat" target="_blank" rel="noopener"><span class="kk-dot" aria-hidden="true"></span>카카오톡으로 상담하기</a></p>
     <div class="hero-cta"><a class="btn btn-line" href="#/">처음 화면으로</a><a class="btn btn-line" href="#/classes">수업 안내 보기</a></div></div>`;
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -2738,7 +2785,7 @@ async function submitConsult(e) {
   if (!PHONE_RE.test(d.phone)) return toast('연락처를 010-1234-5678처럼 적어 주세요.');
   if (!d.agree) return toast('개인정보 수집·이용에 동의해야 신청할 수 있어요.');
   if (Date.now() - (+lsGet('kh_consult_at') || 0) < 60000) return toast('방금 신청하셨어요. 1분 뒤에 다시 시도해 주세요.');
-  if (!fb) return toast('지금은 신청서를 보낼 수 없어요. 전화로 문의해 주세요.');
+  if (!fb) return toast('지금은 신청서를 보낼 수 없어요. 카카오톡 채널로 문의해 주세요.');
   const btn = f.querySelector('button[type=submit]');
   btn.disabled = true;
   btn.textContent = '보내는 중…';
@@ -2767,7 +2814,7 @@ async function renderMe(_, live) {
   await getClasses();
   const row = (dt, dd) => `<div><dt>${dt}</dt><dd>${esc(dd)}</dd></div>`;
   const rows = isAdmin() ? row('아이디', authUser.email) + row('권한', '관리자')
-    : isParent() ? row('이름', profile.name) + row('아이디', profile.userId) + row('자녀', `${profile.childName} 학생`)
+    : isParent() ? row('이름', profile.name) + row('아이디', profile.userId) + `<div><dt>자녀</dt><dd>${esc(profile.childName)} 학생${stamp('연결됨', 'ok', true).replace('class="stamp', 'class="me-stamp stamp')}</dd></div>`
     : row('이름', profile.name) + row('아이디', profile.userId) + row('반', className(profile.code));
   $('#meInfo').innerHTML = `<dl class="cv">${rows}</dl><p class="note">이름이나 ${isParent() ? '연결된 자녀가' : '반이'} 틀렸다면 선생님께 말해 주세요.</p>`;
   $('#pwUser').value = isAdmin() ? authUser.email : profile.userId; // 비밀번호 관리자 앱이 계정을 알아보도록
@@ -3119,7 +3166,7 @@ const ADMIN_GROUPS = [
   ['소통', [['home', '첫 장'], ['#/qna', '질문 게시판', 'qna'], ['consult', '상담'], ['clinic', '클리닉']]],
   ['수업', [['record', '수업 기록'], ['hw', '과제 질문'], ['exam', '시험 성적'], ['report', '성취도 보고서']]],
   ['올리기', [['notice', '공지'], ['video', '수업 영상'], ['material', '학습 자료']]],
-  ['설정', [['class', '반 · 입장 코드'], ['student', '학생']]],
+  ['설정', [['class', '반 · 입장 코드'], ['student', '학생'], ['backup', '내보내기']]],
 ];
 const ADMIN_TABS = ADMIN_GROUPS.flatMap(([, l]) => l).filter(([k]) => !k.startsWith('#'));
 // 이름표만 있는 빈 객체 (주소창에 엉뚱한 이름을 넣어도 기본 기능이 불리지 않게)
@@ -4443,6 +4490,133 @@ document.addEventListener('drop', async (e) => {
   if (z.dataset.drop === 'rpFile') { if (rpMode === 'bulk') await addBulkFiles(list); else await addReportFiles(list); }
   else if (z.dataset.drop === 'mFile') { const inp = $('#mFile'); inp.files = e.dataTransfer.files; $('#mFileName').textContent = `${list[0].name} · ${fileSize(list[0].size)}`; }
 });
+
+/* ==========================================================================
+   v9: 전체 내보내기 — 모든 기록을 엑셀 파일(.xlsx) 한 개로 (관리자만)
+   ========================================================================== */
+const XL_CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const xlCrc = (b) => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = XL_CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+// 압축 없는 zip (xlsx는 zip 안의 xml 파일 묶음)
+function xlZip(files) {
+  const enc = new TextEncoder(), parts = [], central = [];
+  let off = 0;
+  const u16 = (v) => [v & 255, (v >>> 8) & 255], u32 = (v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  for (const [name, text] of files) {
+    const nb = enc.encode(name), data = enc.encode(text), crc = xlCrc(data);
+    const head = [...u32(0x04034b50), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(nb.length), ...u16(0)];
+    parts.push(new Uint8Array(head), nb, data);
+    central.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(nb.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nb);
+    off += head.length + nb.length + data.length;
+  }
+  const cSize = central.reduce((n, p) => n + p.length, 0);
+  const end = new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cSize), ...u32(off), ...u16(0)]);
+  return new Blob([...parts, ...central, end], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+const xlEsc = (v) => String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const xlCol = (i) => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+function xlSheet(rows) {
+  const widths = rows[0].map((_, c) => Math.min(60, Math.max(6, ...rows.slice(0, 300).map((r) => [...String(r[c] ?? '')].reduce((n, ch) => n + (ch.charCodeAt(0) > 255 ? 2 : 1), 0) + 2))));
+  const body = rows.map((r, i) => `<row r="${i + 1}">${r.map((v, c) => {
+    const ref = xlCol(c) + (i + 1), st = i === 0 ? ' s="1"' : '';
+    if (v == null || v === '') return i === 0 ? `<c r="${ref}"${st}/>` : '';
+    if (typeof v === 'number' && isFinite(v)) return `<c r="${ref}"${st}><v>${v}</v></c>`;
+    return `<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${xlEsc(v)}</t></is></c>`;
+  }).join('')}</row>`).join('');
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w, c) => `<col min="${c + 1}" max="${c + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${body}</sheetData></worksheet>`;
+}
+function xlBook(sheets) {
+  const ns = 'http://schemas.openxmlformats.org/';
+  const files = [
+    ['[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+    ['_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${ns}package/2006/relationships"><Relationship Id="rId1" Type="${ns}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${ns}spreadsheetml/2006/main" xmlns:r="${ns}officeDocument/2006/relationships"><sheets>${sheets.map(([n], i) => `<sheet name="${xlEsc(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${ns}package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${ns}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="${ns}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${ns}spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFECE9F7"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs></styleSheet>`],
+    ...sheets.map(([, rows], i) => [`xl/worksheets/sheet${i + 1}.xml`, xlSheet(rows)]),
+  ];
+  return xlZip(files);
+}
+
+// 어떤 기록을 어떤 이름의 시트로 내보낼지 (그림·쪽 그림은 빼고 글자·숫자만)
+const BACKUP_SETS = [
+  ['학생', 'users', (u) => u.role !== 'parent'], ['학부모', 'users', (u) => u.role === 'parent'],
+  ['반', 'classes'], ['입장 코드', 'joinCodes'], ['수업한 날', 'lessons'], ['출결·과제', 'logs'],
+  ['시험', 'exams'], ['시험 점수', 'scores'], ['성취도 보고서', 'reports'], ['과제', 'hw'], ['과제 질문', 'hwChecks'],
+  ['클리닉', 'clinics'], ['상담 신청', 'consults'], ['질문 게시판', 'questions'], ['공지', 'notices'],
+  ['수업 영상', 'videos'], ['학습 자료', 'materials'], ['학부모 초대 코드', 'parentInvites'],
+];
+const BACKUP_LABEL = {
+  id: '문서 이름', userId: '아이디', name: '이름', code: '반', joinCode: '가입 때 쓴 입장 코드', role: '구분', childUid: '자녀', childName: '자녀 이름',
+  inviteCode: '초대 코드', createdAt: '만든 때', updatedAt: '고친 때', date: '날짜', title: '제목', body: '내용', uid: '학생', classId: '반',
+  attend: '출결', homework: '과제', memo: '메모', score: '점수', maxScore: '만점', avg: '반 평균', max: '최고점', count: '인원',
+  numbers: '문항 번호', wrong: '질문한 문항', fixed: '다시 풀어 맞힌 문항', open: '받는 중', due: '마감', hwId: '과제',
+  time: '시간', max_capacity: '정원', current_count: '예약 인원', booked_users: '예약한 학생', waitlist: '대기', closeAt: '예약 마감',
+  who: '신청한 사람', school: '학교', grade: '학년', phone: '연락처', classWish: '원하는 반', contactTime: '연락 받을 시간', message: '남긴 말', agree: '동의', status: '상태',
+  board: '게시판', imageCount: '사진 수', answered: '답변함', answer: '답변', answeredAt: '답변한 때', pinned: '고정', url: '주소', link: '링크',
+  active: '사용 중', used: '사용함', usedBy: '사용한 학부모', usedByName: '사용한 학부모 이름', studentUid: '학생', studentName: '학생 이름',
+  order: '순서', pages: '쪽 수', absent: '결석 학생', stats: '통계', sols: '예전 풀이', notify: '알림', authorName: '작성자(예전 질문)', shared: '공개(예전 질문)', desc: '설명', type: '종류', path: '파일 위치', unit: '단원', len: '길이', examId: '시험', submittedAt: '보낸 때', fileName: '파일 이름', size: '크기',
+};
+const BACKUP_SKIP = new Set(['images', 'pageImages', 'thumb', 'dataUrl', 'data']);
+async function buildBackup(onStep = () => {}) {
+  const cache = {};
+  const load = async (col) => (cache[col] ||= await all(C(col)).catch(() => []));
+  const users = await load('users'), classes = await load('classes');
+  const uName = Object.fromEntries(users.map((u) => [u.id, `${u.name} (${u.userId})`]));
+  const cName = Object.fromEntries(classes.map((c) => [c.id, c.name]));
+  const val = (k, v) => {
+    if (v == null) return '';
+    if (typeof v?.toDate === 'function') v = v.toDate();
+    if (v instanceof Date) return ymd(v) + ' ' + v.toTimeString().slice(0, 5);
+    if (['uid', 'childUid', 'usedBy', 'studentUid'].includes(k)) return uName[v] || v;
+    if (['classId', 'code'].includes(k)) return cName[v] || v;
+    if (Array.isArray(v)) return v.map((x) => (['booked_users', 'waitlist'].includes(k) ? uName[x] || x : typeof x === 'object' ? JSON.stringify(x) : x)).join(', ');
+    if (typeof v === 'boolean') return v ? '예' : '아니요';
+    if (typeof v === 'object') return JSON.stringify(v);
+    if (typeof v === 'string' && v.startsWith('data:')) return '(그림)';
+    if (typeof v === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(v)) { const t = new Date(v); if (!isNaN(t)) return ymd(t) + ' ' + t.toTimeString().slice(0, 5); }
+    if (typeof v === 'string' && v.length > 32000) return v.slice(0, 32000);
+    return v;
+  };
+  const sheets = [];
+  for (const [sheet, col, pick] of BACKUP_SETS) {
+    onStep(sheet);
+    const list = (await load(col)).filter(pick || (() => true));
+    const keys = ['id'];
+    list.forEach((d) => Object.keys(d).forEach((k) => { if (!keys.includes(k) && !BACKUP_SKIP.has(k)) keys.push(k); }));
+    const rows = [keys.map((k) => BACKUP_LABEL[k] || k), ...list.map((d) => keys.map((k) => val(k, d[k])))];
+    sheets.push([sheet, rows]);
+  }
+  return { blob: xlBook(sheets), sheets };
+}
+adminTabs.backup = async (body) => {
+  const last = localStorage.getItem('kimmath-backup-at');
+  body.innerHTML = `<div class="panel"><h2 class="panel-title">전체 내보내기 (엑셀)</h2>
+    <p>학생·반·출결·과제·성적·보고서·클리닉·상담·질문 기록을 엑셀 파일 하나로 내려받습니다. 기록마다 시트가 하나씩 생겨요.</p>
+    <ul class="backup-list">${BACKUP_SETS.map(([n]) => `<li>${n}</li>`).join('')}</ul>
+    <button class="btn" data-act="backupAll">전체 내보내기</button>
+    <p class="note">보고서 쪽 그림, 질문 사진 같은 그림은 빠지고 글자·숫자만 담겨요. 상담 연락처가 들어 있으니 파일은 선생님 컴퓨터에만 보관해 주세요. 한 달에 한 번쯤 받아 두면 안심이에요.</p>
+    <p class="backup-last" id="backupLast">${last ? `마지막으로 받은 때: ${esc(last)}` : '아직 받은 적이 없어요.'}</p></div>`;
+};
+adminActions.backupAll = async (_, btn) => {
+  if (!isAdmin()) return false;
+  btn.disabled = true;
+  const label = btn.textContent;
+  try {
+    const { blob, sheets } = await buildBackup((n) => (btn.textContent = `${n} 모으는 중…`));
+    const name = `김현보수학_백업_${todayStr()}.xlsx`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    const at = `${todayStr()} ${new Date().toTimeString().slice(0, 5)}`;
+    localStorage.setItem('kimmath-backup-at', at);
+    const n = sheets.reduce((x, [, r]) => x + r.length - 1, 0);
+    $('#backupLast').textContent = `마지막으로 받은 때: ${at} · 기록 ${n}개`;
+    toast(`${name} 파일을 내려받았어요.`);
+  } catch (err) { console.error(err); toast('내보내지 못했어요. 잠시 후 다시 해 주세요.'); }
+  btn.disabled = false; btn.textContent = label;
+  return false;
+};
 window.addEventListener('hashchange', route);
 $('#year').textContent = new Date().getFullYear();
 initFirebase();
