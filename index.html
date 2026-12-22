@@ -401,8 +401,15 @@ code.big{font-size:1.15em;padding:3px 10px;letter-spacing:.04em;margin-left:4px;
 /* 관리: 클리닉 예약자 */
 .clinic-names{list-style:none;margin:6px 0;padding:0;font-size:.92rem}
 .clinic-names li{padding:3px 0}
+#clinicList > .slots + .admin-sub{margin-top:52px}
 .clinic-names .has-visit{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0}
-.clinic-names .has-visit select{width:auto;flex:none;padding:6px 10px;font-size:.88rem}
+.visit-pick{display:flex;flex:none;gap:6px}
+.visit-pick button{min-height:38px;padding:6px 14px;border:1px solid var(--rule-strong);border-radius:999px;background:none;color:var(--muted);font:inherit;font-size:.88rem;cursor:pointer}
+.visit-pick button[aria-pressed="true"]{border-color:transparent;font-weight:700}
+.visit-pick [data-v="참석"][aria-pressed="true"]{background:var(--ok-soft);color:var(--ok)}
+.visit-pick [data-v="불참"][aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.visit-pick button:disabled{opacity:.55;cursor:default}
+.admin-item select.visit-add{width:auto;max-width:100%;margin:4px 0 6px;padding:7px 12px;font-size:.88rem;color:var(--muted)}
 /* 관리: 반 · 입장 코드 */
 .class-card{padding:20px 0;border-bottom:1px solid var(--rule)}
 .class-card:first-child{border-top:1px solid var(--ink);margin-top:0}
@@ -890,6 +897,7 @@ body{background-color:var(--bg)}
    1-25. 관리 화면: 선생님 노트 첫 장 · 묶음 메뉴 · 목록 먼저 · 학생 한 장 · 보고서 한꺼번에
    ========================================================================== */
 /* 관리 메뉴: 소통 · 수업 · 올리기 · 설정 */
+.am-toggle{display:none}
 .admin-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 30px}
 .am-group{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:10px 12px 12px;min-width:0}
 .am-label{display:block;margin:2px 0 6px 11px;font-size:.82rem;font-weight:700;line-height:1.3;color:var(--muted)}
@@ -902,6 +910,12 @@ body{background-color:var(--bg)}
 @media (max-width:1100px){.admin-menu{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){
   .admin-menu{grid-template-columns:1fr;gap:6px}
+  /* 폰에서는 지금 메뉴 이름만. 누르면 펼쳐집니다 */
+  .am-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:10px 16px;border:1px solid var(--rule-strong);border-radius:var(--radius-lg);background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+  .am-toggle span{color:var(--muted);font-size:.86rem}
+  .am-toggle span::after{content:'';display:inline-block;width:7px;height:7px;margin:0 2px 3px 9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .admin-menu.is-open .am-toggle span::after{margin-bottom:-1px;transform:rotate(225deg)}
+  .admin-menu:not(.is-open) .am-group{display:none}
   .am-group{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;padding:8px 10px}
   .am-label{margin:0}
 }
@@ -1369,7 +1383,7 @@ html.was-in:not(.auth-known) .nav a:not(.nav-home){visibility:hidden}
   <!-- ===================== 관리자 ===================== -->
   <section id="view-admin" class="view" hidden>
     <div class="wrap page">
-      <div class="page-head"><h1>관리</h1><p class="page-desc">공지·영상·자료·반·학생을 여기서 관리합니다. 코드를 고칠 필요가 없습니다.</p></div>
+      <div class="page-head"><h1>관리</h1></div>
       <nav class="admin-menu" id="adminTabs" aria-label="관리 메뉴"></nav>
       <div id="adminBody"></div>
     </div>
@@ -1381,7 +1395,7 @@ html.was-in:not(.auth-known) .nav a:not(.nav-home){visibility:hidden}
       <div class="auth">
         <div class="auth-side">
           <h1>로그인</h1>
-          <p>수업 영상, 학습 자료, 클리닉 예약은 수강생만 이용할 수 있습니다.</p>
+          <p>수강생과 학부모만 이용할 수 있습니다.</p>
         </div>
         <form id="loginForm" class="form">
           <div class="field"><label for="loginId">아이디</label><input type="text" id="loginId" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
@@ -1408,6 +1422,17 @@ html.was-in:not(.auth-known) .nav a:not(.nav-home){visibility:hidden}
           <div class="field"><label for="signupCode">입장 코드</label><input type="text" id="signupCode" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="예: abcd-1234"></div>
           <div class="field"><label for="signupId">아이디</label><input type="text" id="signupId" autocomplete="username" autocapitalize="off" spellcheck="false"><small>영문·숫자 3~20자</small></div>
           <div class="field"><label for="signupPw">비밀번호</label><input type="password" id="signupPw" autocomplete="new-password"><small>6자리 이상</small></div>
+          <div class="privacy">
+            <label class="check"><input type="checkbox" id="sAgree"> <span><strong>[필수]</strong> 개인정보 수집·이용에 동의합니다.</span></label>
+            <details><summary>내용 보기</summary>
+              <dl>
+                <div><dt>수집 항목</dt><dd>이름, 아이디, 비밀번호, 반, 출결 · 과제 · 시험 점수 · 클리닉 기록, 질문 게시판에 쓴 글</dd></div>
+                <div><dt>이용 목적</dt><dd>수업 관리와 학부모 안내</dd></div>
+                <div><dt>보관 기간</dt><dd>수강이 끝난 뒤 1년 안에 파기합니다.</dd></div>
+              </dl>
+              <p>동의하지 않으셔도 되지만, 그 경우 가입할 수 없습니다.</p>
+            </details>
+          </div>
           <button class="btn" type="submit">가입하기</button>
           <p class="form-alt">이미 계정이 있나요? <a href="#/login">로그인</a></p>
         </form>
@@ -1418,6 +1443,17 @@ html.was-in:not(.auth-known) .nav a:not(.nav-home){visibility:hidden}
           <p class="field-msg" id="pNamePreview" aria-live="polite"></p>
           <div class="field"><label for="pId">아이디</label><input type="text" id="pId" autocomplete="username" autocapitalize="off" spellcheck="false"><small>영문·숫자 3~20자</small></div>
           <div class="field"><label for="pPw">비밀번호</label><input type="password" id="pPw" autocomplete="new-password"><small>6자리 이상</small></div>
+          <div class="privacy">
+            <label class="check"><input type="checkbox" id="pAgree"> <span><strong>[필수]</strong> 개인정보 수집·이용에 동의합니다.</span></label>
+            <details><summary>내용 보기</summary>
+              <dl>
+                <div><dt>수집 항목</dt><dd>아이디, 비밀번호, 자녀 이름, 자녀와의 관계</dd></div>
+                <div><dt>이용 목적</dt><dd>자녀의 수업 기록 안내</dd></div>
+                <div><dt>보관 기간</dt><dd>수강이 끝난 뒤 1년 안에 파기합니다.</dd></div>
+              </dl>
+              <p>동의하지 않으셔도 되지만, 그 경우 가입할 수 없습니다.</p>
+            </details>
+          </div>
           <button class="btn" type="submit">학부모로 가입하기</button>
           <p class="form-alt">이미 계정이 있나요? <a href="#/login">로그인</a></p>
         </form>
@@ -1821,7 +1857,7 @@ async function route() {
         return;
       }
     }
-    if (!isIn()) { pendingHash = location.hash; toast('수강생 로그인 후 이용할 수 있어요.'); go('#/login'); return; }
+    if (!isIn()) { pendingHash = location.hash; toast('로그인 후 이용할 수 있어요.'); go('#/login'); return; }
     if (page === 'admin' && !isAdmin()) { go('#/'); return; }
     if (STUDENT_ONLY.has(page) && isParent()) { toast('이 메뉴는 학생 계정에서 볼 수 있어요.'); go('#/'); return; }
     if (page === 'record' && isAdmin()) { go('#/admin/record'); return; }
@@ -1945,7 +1981,8 @@ async function renderMine(live) {
     });
   }
   if (clinics) {
-    clinics.filter(clinicOpen).forEach((c) => {
+    const seen = new Set(parent ? (logs || []).map((l) => l.clinicId) : []); // 참석을 적은 일정은 아래 기록으로만
+    clinics.filter((c) => clinicOpen(c) && !seen.has(c.id)).forEach((c) => {
       const booked = (c.booked_users || []).includes(uid), wait = (c.waitlist || []).indexOf(uid) + 1;
       if (!(booked || wait) || ddays(c.date) > 7) return;
       if (booked && !parent) todoCount++;
@@ -2211,12 +2248,14 @@ async function renderClinic(_, live) {
   mine.innerHTML = '';
   if (isParent()) return renderClinicParent(box, live);
 
-  const list = (await fetchClinics()).filter(clinicOpen);
-  const uid = authUser.uid;
+  const uid = authUser.uid, everythingP = fetchClinics();
+  const visitsP = isAdmin() ? null : myVisits(everythingP, uid).catch(() => null);
+  const list = (await everythingP).filter(clinicOpen);
   const myList = list.filter((c) => (c.booked_users || []).includes(uid));
   const waiting = list.filter((c) => (c.waitlist || []).includes(uid));
   const notes = {}; // 내가 적어 둔 '질문할 내용'
   if (!isAdmin()) await Promise.all(myList.map(async (c) => { notes[c.id] = (await one('clinics', c.id, 'notes', uid).catch(() => null))?.text || ''; }));
+  const pastHtml = (await visitsP)?.pastHtml || '';
   if (!live()) return;
 
   const li = (c, extra = '') => { const d = dayInfo(c.date); return `<li>${d.md} (${d.wd[0]}) ${esc(c.time)}${extra}</li>`; };
@@ -2225,29 +2264,38 @@ async function renderClinic(_, live) {
       + `<ul>${myList.map((c) => li(c)).join('')}${waiting.map((c) => li(c, ` · 대기 ${(c.waitlist || []).indexOf(uid) + 1}번째`)).join('')}</ul>`
       + (waiting.length ? '<p class="note">앞사람이 취소하면 대기 순서대로 자동으로 예약돼요.</p>' : '') + '</div>'
     : '';
-  box.innerHTML = list.length
+  box.innerHTML = (list.length
     ? `<ul class="slots">${list.map((c) => slotRow(c, uid, notes[c.id])).join('')}</ul>`
     : isAdmin() ? '<p class="empty">지금 열려 있는 클리닉이 없습니다.</p>'
-    : emptyArt('calendar', '지금 열린 클리닉이 없어요', '일정이 열리면 공지로 알려 드릴게요. 그 사이 궁금한 건 질문 게시판에 남겨 주세요.', '<a class="btn btn-sm" href="#/qna/new">질문 게시판에 질문하기</a>');
+    : emptyArt('calendar', '지금 열린 클리닉이 없어요', '일정이 열리면 공지로 알려 드릴게요. 그 사이 궁금한 건 질문 게시판에 남겨 주세요.', '<a class="btn btn-sm" href="#/qna/new">질문 게시판에 질문하기</a>')) + pastHtml;
 }
 
-// 학부모: 자녀의 예약 · 대기 · 지난 예약 (보기만)
+// 예약 한 줄 (보기만)
+const visitRow = (c, extra, past) => {
+  const d = dayInfo(c.date);
+  return `<li class="slot is-mine${past ? ' is-past' : ''}${d.w === 0 ? ' is-sun' : d.w === 6 ? ' is-sat' : ''}"><div class="slot-date"><span class="slot-md">${d.md}</span><span class="slot-wd">${d.wd}</span></div>`
+    + `<div class="slot-info"><span class="slot-time">${esc(c.time)}</span>${extra || ''}${past ? '' : `<span class="slot-dd">${ddayLabel(c.date)}</span>`}</div></li>`;
+};
+// 지난 클리닉과 참석 여부 (학생 본인 · 학부모)
+async function myVisits(everythingP, uid) {
+  const [everything, logs] = await Promise.all([everythingP, all(Q('logs', ['uid', '==', uid])).catch(() => null)]);
+  const visitLogs = (logs || []).filter((l) => !isLesson(l)), visits = Object.fromEntries(visitLogs.map((l) => [l.clinicId, l.visit]));
+  const booked = everything.filter((c) => (c.booked_users || []).includes(uid));
+  const walkIns = visitLogs.filter((l) => !booked.some((c) => c.id === l.clinicId)).map((l) => ({ id: l.clinicId, date: l.date, time: l.time })); // 예약 없이 참석
+  const past = booked.filter((c) => !clinicOpen(c)).concat(walkIns).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)).slice(0, 10);
+  const pastHtml = past.length ? `<h2 class="admin-sub">지난 클리닉 (최근 10건)</h2><ul class="slots slots-plain">${past.map((c) => visitRow(c, logs ? visitStamp(visits[c.id]) : '', true)).join('')}</ul>` : '';
+  return { booked, visits, pastHtml };
+}
+
+// 학부모: 자녀의 예약 · 대기 · 지난 클리닉 (보기만)
 async function renderClinicParent(box, live) {
-  const kid = profile.childUid, today = todayStr();
-  const [everything, logs] = await Promise.all([fetchClinics(), all(Q('logs', ['uid', '==', kid])).catch(() => null)]);
-  const visits = Object.fromEntries((logs || []).filter((l) => !isLesson(l)).map((l) => [l.clinicId, l.visit]));
-  const booked = everything.filter((c) => (c.booked_users || []).includes(kid));
-  const waits = everything.filter((c) => c.date >= today && (c.waitlist || []).includes(kid));
+  const kid = profile.childUid, everythingP = fetchClinics();
+  const [everything, { booked, visits, pastHtml }] = await Promise.all([everythingP, myVisits(everythingP, kid)]);
   if (!live()) return;
-  const upcoming = booked.filter((c) => c.date >= today), past = booked.filter((c) => c.date < today).reverse().slice(0, 10);
-  const row = (c, extra) => {
-    const d = dayInfo(c.date), past = c.date < today;
-    return `<li class="slot is-mine${past ? ' is-past' : ''}${d.w === 0 ? ' is-sun' : d.w === 6 ? ' is-sat' : ''}"><div class="slot-date"><span class="slot-md">${d.md}</span><span class="slot-wd">${d.wd}</span></div>`
-      + `<div class="slot-info"><span class="slot-time">${esc(c.time)}</span>${extra || ''}${past ? '' : `<span class="slot-dd">${ddayLabel(c.date)}</span>`}</div></li>`;
-  };
-  box.innerHTML = `<h2 class="admin-sub">다가오는 예약</h2>${upcoming.length ? `<ul class="slots slots-plain">${upcoming.map((c) => row(c, visits[c.id] ? visitStamp(visits[c.id]) : stamp('예약함', '', true))).join('')}</ul>` : emptyArt('calendar', '예약한 클리닉이 없어요', `${esc(profile.childName)} 학생이 클리닉을 예약하면 여기에 보여요.`, '<a class="btn btn-sm" href="#/record">학습 기록 보기</a>')}
-    ${waits.length ? `<h2 class="admin-sub">대기 중</h2><ul class="slots slots-plain">${waits.map((c) => row(c, stamp(`대기 ${(c.waitlist || []).indexOf(kid) + 1}번째`, '', true))).join('')}</ul>` : ''}
-    ${past.length ? `<h2 class="admin-sub">지난 클리닉 (최근 10건)</h2><ul class="slots slots-plain">${past.map((c) => row(c, logs ? visitStamp(visits[c.id]) : '')).join('')}</ul>` : ''}`;
+  const upcoming = booked.filter(clinicOpen), waits = everything.filter((c) => clinicOpen(c) && (c.waitlist || []).includes(kid));
+  box.innerHTML = `<h2 class="admin-sub">다가오는 예약</h2>${upcoming.length ? `<ul class="slots slots-plain">${upcoming.map((c) => visitRow(c, visits[c.id] ? visitStamp(visits[c.id]) : stamp('예약함', '', true))).join('')}</ul>` : emptyArt('calendar', '예약한 클리닉이 없어요', `${esc(profile.childName)} 학생이 클리닉을 예약하면 여기에 보여요.`, '<a class="btn btn-sm" href="#/record">학습 기록 보기</a>')}
+    ${waits.length ? `<h2 class="admin-sub">대기 중</h2><ul class="slots slots-plain">${waits.map((c) => visitRow(c, stamp(`대기 ${(c.waitlist || []).indexOf(kid) + 1}번째`, '', true))).join('')}</ul>` : ''}
+    ${pastHtml}`;
 }
 
 // 예약 · 취소 · 대기 신청 · 대기 취소. 동시에 누른 사람이 있어도 정원이 넘지 않도록 트랜잭션으로 처리합니다.
@@ -2931,7 +2979,7 @@ async function renderInvites(live) {
   const full = !!(link?.mother && link?.father);
   const slot = (k) => `<li class="rel-slot${link?.[k] ? ' is-on' : ''}"><span class="rel-name">${REL_LABEL[k]}</span>${link?.[k] ? stamp('연결됨', 'ok', true) : '<span class="muted">아직 연결 안 됨</span>'}</li>`;
   card.innerHTML = `<h2 class="panel-title">학부모 연결</h2>
-    <p class="note">초대 코드를 부모님께 보내 드리면, 부모님이 [회원가입 → 학부모로 가입]에서 그 코드로 가입합니다. 부모님은 공지사항, 내 클리닉 예약, 학습 기록을 볼 수 있어요. 어머님·아버님 두 분까지 연결할 수 있습니다.</p>
+    <p class="note">초대 코드를 부모님께 보내 드리면, 부모님이 [회원가입 → 학부모로 가입]에서 그 코드로 가입합니다. 부모님은 공지사항, 내 클리닉 예약과 참석 여부, 학습 기록을 볼 수 있어요. 어머님·아버님 두 분까지 연결할 수 있습니다.</p>
     <ul class="rel-slots">${slot('mother')}${slot('father')}</ul>
     ${full ? '<p class="note">부모님 두 분이 모두 연결되었어요. 바꿔야 하면 선생님께 말해 주세요.</p>'
       : cur ? `<ul class="codes"><li><code>${esc(cur.id)}</code><span class="code-state">쓸 수 있는 코드</span><button class="link-btn" data-inv="copy" data-id="${esc(cur.id)}">복사</button><button class="link-danger" data-inv="del" data-id="${esc(cur.id)}">지우기</button></li></ul>
@@ -3036,6 +3084,7 @@ function accountProblem(name, code, id, pw) {
   if (!fb) return '서버에 연결하지 못했습니다.';
   return '';
 }
+const needAgree = (sel) => ($(sel).checked ? '' : '개인정보 수집·이용에 동의해야 가입할 수 있어요.');
 // 가입 중 오류가 나면 만들다 만 로그인 계정에서 빠져나옵니다.
 async function signupFailed(err) {
   signingUp = false;
@@ -3052,7 +3101,7 @@ async function checkJoinCode(code) {
 async function doSignup(e) {
   e.preventDefault();
   const name = $('#signupName').value.trim(), code = $('#signupCode').value.trim().toLowerCase(), id = $('#signupId').value.trim(), pw = $('#signupPw').value;
-  const problem = accountProblem(name, code, id, pw);
+  const problem = accountProblem(name, code, id, pw) || needAgree('#sAgree');
   if (problem) return toast(problem);
   const btn = e.target.querySelector('button');
   btn.disabled = true;
@@ -3105,7 +3154,7 @@ function showParentName() {
 async function doParentSignup(e) {
   e.preventDefault();
   const rel = $('input[name="pRel"]:checked')?.value, code = $('#pCode').value.trim().toLowerCase(), id = $('#pId').value.trim(), pw = $('#pPw').value;
-  const problem = !rel ? '어머님·아버님 중 하나를 골라 주세요.' : accountProblem('학부모', code, id, pw);
+  const problem = !rel ? '어머님·아버님 중 하나를 골라 주세요.' : accountProblem('학부모', code, id, pw) || needAgree('#pAgree');
   if (problem) return toast(problem);
   const btn = e.target.querySelector('button[type=submit]');
   btn.disabled = true;
@@ -3150,7 +3199,7 @@ function renderSignup([mode]) {
   $('#parentForm').hidden = !parent;
   $$('#signupSeg a').forEach((a) => (a.dataset.mode === (parent ? 'parent' : 'student') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   $('#signupLead').textContent = parent
-    ? '자녀가 [내 정보 → 학부모 연결]에서 만든 초대 코드가 있어야 가입할 수 있습니다. 가입하면 공지사항, 자녀의 클리닉 예약과 학습 기록을 볼 수 있어요. 어머님·아버님 한 분씩, 두 분까지 가입할 수 있습니다.'
+    ? '자녀가 [내 정보 → 학부모 연결]에서 만든 초대 코드가 있어야 가입할 수 있습니다. 가입하면 공지사항, 자녀의 클리닉 예약과 참석 여부, 학습 기록을 볼 수 있어요. 어머님·아버님 한 분씩, 두 분까지 가입할 수 있습니다.'
     : '수업 시간에 받은 입장 코드가 있어야 가입할 수 있습니다. 코드에 따라 내 반 영상과 자료가 열립니다.';
 }
 
@@ -3392,7 +3441,9 @@ const ADMIN_GROUPS = [
 // 이름표만 있는 빈 객체 (주소창에 엉뚱한 이름을 넣어도 기본 기능이 불리지 않게)
 const adminTabs = Object.create(null), adminForms = Object.create(null), adminActions = Object.create(null);
 const editing = {}; // 수정 중인 공지 · 영상
-const adminMenu = (tab) => ADMIN_GROUPS.map(([g, list]) => `<div class="am-group"><span class="am-label">${g}</span><div class="am-links">${list.map(([k, label, badge]) => `<a href="${k.startsWith('#') ? k : `#/admin/${k}`}"${k === tab ? ' aria-current="page"' : ''}>${label}<em class="nav-badge" data-am-badge="${badge || k}" hidden></em></a>`).join('')}</div></div>`).join('');
+const adminLabel = (tab) => ADMIN_GROUPS.flatMap(([, list]) => list).find(([k]) => k === tab)?.[1] || '';
+const openAdminMenu = (on) => { $('#adminTabs').classList.toggle('is-open', on); $('.am-toggle')?.setAttribute('aria-expanded', String(on)); };
+const adminMenu = (tab) => `<button type="button" class="am-toggle" aria-expanded="false"><strong>${adminLabel(tab)}</strong><span>다른 메뉴</span></button>` + ADMIN_GROUPS.map(([g, list]) => `<div class="am-group"><span class="am-label">${g}</span><div class="am-links">${list.map(([k, label, badge]) => `<a href="${k.startsWith('#') ? k : `#/admin/${k}`}"${k === tab ? ' aria-current="page"' : ''}>${label}<em class="nav-badge" data-am-badge="${badge || k}" hidden></em></a>`).join('')}</div></div>`).join('');
 // 처리할 일 숫자: 답변 대기 질문, 새 상담, 마감일이 지났는데 열려 있는 과제
 async function refreshAdminMenuBadges() {
   const set = (k, n) => { const b = $(`[data-am-badge="${k}"]`); if (b) { b.textContent = n; b.hidden = !n; } };
@@ -3434,6 +3485,7 @@ async function renderAdmin([tab = 'home', sub], live) {
   syncParentLinks();
   if (!adminTabs[tab]) tab = 'home';
   $('#adminTabs').innerHTML = adminMenu(tab);
+  openAdminMenu(false);
   refreshAdminBadge();
   refreshAdminMenuBadges();
   const body = $('#adminBody');
@@ -3469,7 +3521,7 @@ const adminEmpty = (art, line, sub, label) => emptyArt(art, line, sub, label ? o
 adminTabs.home = async (body, live) => {
   const get = (p) => p.catch(() => null);
   const today = todayStr();
-  // 기록이 쌓여도 느려지지 않게, 이 화면에 보일 것만 읽습니다: 진행 중 상담 · 일주일 안에 마감되는 열린 과제와 그 답 · 오늘부터의 클리닉
+  // 기록이 쌓여도 느려지지 않게, 이 화면에 보일 것만 읽습니다: 진행 중 상담 · 일주일 안에 마감되는 열린 과제와 그 답 · 2주 전부터의 클리닉
   const byTime = (a, b) => (a.date + a.time).localeCompare(b.date + b.time);
   const hwP = get(all(Q('hw', ['open', '==', true])).then((list) => list.filter((h) => h.due && ddays(h.due) <= 7)));
   const checksP = hwP.then(async (list) => {
@@ -3477,9 +3529,17 @@ adminTabs.home = async (body, live) => {
     for (let i = 0; i < ids.length; i += 30) parts.push(all(Q('hwChecks', ['hwId', 'in', ids.slice(i, i + 30)]))); // 한 번에 30개까지 물을 수 있음
     return get(Promise.all(parts).then((r) => r.flat()));
   });
-  const [qs, consults, soonHws, checks, users, lessons, clinics] = await Promise.all([
+  // 클리닉은 2주 전 것부터 읽어, 끝났는데 참석을 덜 적은 일정도 찾습니다.
+  const from = new Date(); from.setDate(from.getDate() - 14);
+  const clinicsP = get(all(Q('clinics', ['date', '>=', ymd(from)])).then((l) => l.sort(byTime)));
+  const visitsP = clinicsP.then(async (list) => {
+    const ids = (list || []).filter((c) => !clinicOpen(c) && (c.booked_users || []).length).map((c) => c.id), parts = [];
+    for (let i = 0; i < ids.length; i += 30) parts.push(all(Q('logs', ['clinicId', 'in', ids.slice(i, i + 30)])));
+    return get(Promise.all(parts).then((r) => r.flat()));
+  });
+  const [qs, consults, soonHws, checks, users, lessons, clinics, visits] = await Promise.all([
     get(all(Q('questions', ['answered', '==', false]))), get(all(Q('consults', ['status', 'in', ['new', 'contacted']]))), hwP, checksP,
-    get(getUsers(true)), get(all(Q('lessons', ['date', '==', today]))), get(all(Q('clinics', ['date', '>=', today])).then((l) => l.sort(byTime))),
+    get(getUsers(true)), get(all(Q('lessons', ['date', '==', today]))), clinicsP, visitsP,
   ]);
   if (!live()) return;
   const fail = '<p class="muted">불러오지 못했어요.</p>', names = {};
@@ -3512,15 +3572,21 @@ adminTabs.home = async (body, live) => {
   const kHtml = !clinics ? fail : !soonClinic.length ? noteEmpty('일주일 안에 잡힌 클리닉이 없어요', openLink('#/admin/clinic', '클리닉 일정 열기'))
     : `<ul class="adm-rows">${soonClinic.map((c) => { const d = dayInfo(c.date), n = (c.booked_users || []).length; return `<li><a href="#/admin/clinic"><strong>${d.md} (${d.wd[0]}) ${esc(c.time)}</strong><span class="sub">예약 ${n}/${c.max_capacity}명${(c.waitlist || []).length ? ` · 대기 ${c.waitlist.length}` : ''}</span></a><span class="dday">${ddayLabel(c.date)}</span></li>`; }).join('')}</ul>`;
 
+  const marked = new Set((visits || []).map((l) => `${l.clinicId}/${l.uid}`));
+  const leftOf = (c) => (c.booked_users || []).filter((uid) => (!users || names[uid]) && !marked.has(`${c.id}/${uid}`)).length;
+  const toMark = !visits ? [] : (clinics || []).filter((c) => !clinicOpen(c) && leftOf(c)).reverse();
+  const mHtml = `<ul class="adm-rows">${toMark.map((c) => { const d = dayInfo(c.date); return `<li><a href="#/admin/clinic"><strong>${d.md} (${d.wd[0]}) ${esc(c.time)}</strong><span class="sub">확인 전 ${leftOf(c)}명</span></a><a class="btn btn-sm" href="#/admin/clinic">적기</a></li>`; }).join('')}</ul>`;
+
   const lateHw = soonHw.filter((h) => ddays(h.due) < 0).length;
-  const todo = waitQ.length + newC + lateHw;
+  const todo = waitQ.length + newC + lateHw + toMark.length;
   const now = new Date();
-  body.innerHTML = `<div class="admin-note"><div class="mine-head"><h2 class="note-hi">${todo ? `선생님, 오늘 챙길 일 <em>${todo}개</em>` : '선생님, 지금 밀린 일은 <em>없어요</em>'}</h2><p class="note-date">${now.getMonth() + 1}월 ${now.getDate()}일 ${WD[now.getDay()]}요일 · 답변 대기 ${waitQ.length} · 새 상담 ${newC}${lateHw ? ` · 마감 지난 과제 ${lateHw}` : ''}</p></div>
+  body.innerHTML = `<div class="admin-note"><div class="mine-head"><h2 class="note-hi">${todo ? `선생님, 오늘 챙길 일 <em>${todo}개</em>` : '선생님, 지금 밀린 일은 <em>없어요</em>'}</h2><p class="note-date">${now.getMonth() + 1}월 ${now.getDate()}일 ${WD[now.getDay()]}요일 · 답변 대기 ${waitQ.length} · 새 상담 ${newC}${lateHw ? ` · 마감 지난 과제 ${lateHw}` : ''}${toMark.length ? ` · 참석 적을 클리닉 ${toMark.length}` : ''}</p></div>
     <div class="note-grid">
       <section class="note-card"><h2 class="note-label">답변 대기 질문<a href="#/qna">질문 게시판 →</a></h2>${qHtml}</section>
       <section class="note-card"><h2 class="note-label">진행 중 상담<a href="#/admin/consult">상담 →</a></h2>${cHtml}</section>
       <section class="note-card"><h2 class="note-label">오늘 수업 기록<a href="#/admin/record">수업 기록 →</a></h2>${rHtml}</section>
       <section class="note-card"><h2 class="note-label">마감 가까운 과제<a href="#/admin/hw">과제 질문 →</a></h2>${hHtml}</section>
+      ${toMark.length ? `<section class="note-card wide"><h2 class="note-label">참석을 적을 클리닉<a href="#/admin/clinic">클리닉 →</a></h2>${mHtml}</section>` : ''}
       <section class="note-card wide"><h2 class="note-label">다가오는 클리닉<a href="#/admin/clinic">클리닉 →</a></h2>${kHtml}</section>
     </div></div>`;
 };
@@ -3604,23 +3670,31 @@ async function changeConsultStatus(sel) {
 
 /* ---------- 관리: 클리닉 ---------- */
 adminTabs.clinic = async (body, live) => {
+  const pastOpen = !!body.querySelector('details.past')?.open; // 다시 그릴 때 펼친 채로
   const list = await fetchClinics();
-  const today = todayStr(), upcoming = list.filter((c) => c.date >= today), past = list.filter((c) => c.date < today).reverse().slice(0, 15);
+  const today = todayStr(), upcoming = list.filter(clinicOpen), past = list.filter((c) => !clinicOpen(c)).reverse().slice(0, 15);
+  const students = list.some((c) => c.date <= today) ? await getUsers(true) : [];
   const item = async (c, withNotes) => {
     const users = c.booked_users || [], wait = c.waitlist || [], d = dayInfo(c.date), closeAt = closeOf(c);
-    // 오늘까지의 일정에는 학생마다 참석 여부를 적는 칸이 붙습니다. (학부모의 '자녀 클리닉'에 보임)
-    const visits = c.date <= today && users.length ? Object.fromEntries((await all(Q('logs', ['clinicId', '==', c.id]))).map((l) => [l.uid, l.visit])) : null;
+    // 오늘까지의 일정에는 학생마다 [참석] [불참] 단추가 붙습니다. (학부모의 '자녀 클리닉'에 보임)
+    const visits = c.date <= today ? Object.fromEntries((await all(Q('logs', ['clinicId', '==', c.id]))).map((l) => [l.uid, l.visit])) : null;
     const notes = {}; // 학생이 적은 '질문할 내용'
     if (withNotes && users.length) (await all(C(`clinics/${c.id}/notes`)).catch(() => [])).forEach((n) => (notes[n.id] = n.text));
     const names = await Promise.all(users.map(userLabel)), waitNames = await Promise.all(wait.map(userLabel));
     const canMark = (i) => !!visits && names[i] !== '(삭제된 학생)';
-    const visitSel = (i) => `<select data-visit="${esc(c.id)}" data-uid="${esc(users[i])}" aria-label="${esc(names[i])} 참석 여부"><option value="">확인 전</option>${VISIT.map((v) => `<option${visits[users[i]] === v ? ' selected' : ''}>${v}</option>`).join('')}</select>`;
-    const rows = names.map((n, i) => `<li${canMark(i) ? ' class="has-visit"' : ''}><span>${esc(n)}${notes[users[i]] ? `<span class="sub">질문: ${esc(notes[users[i]])}</span>` : ''}</span>${canMark(i) ? visitSel(i) : ''}</li>`).join('');
+    const visitBtns = (i) => `<span class="visit-pick" role="group" aria-label="${esc(names[i])} 참석 여부">${VISIT.map((v) => `<button type="button" data-visit="${esc(c.id)}" data-uid="${esc(users[i])}" data-v="${v}" aria-pressed="${visits[users[i]] === v}">${v}</button>`).join('')}</span>`;
+    const rows = names.map((n, i) => `<li${canMark(i) ? ' class="has-visit"' : ''}><span>${esc(n)}${notes[users[i]] ? `<span class="sub">질문: ${esc(notes[users[i]])}</span>` : ''}</span>${canMark(i) ? visitBtns(i) : ''}</li>`).join('');
+    // 예약 없이 온 학생: 예약 명단은 그대로 두고 참석 기록만 남깁니다.
+    const extra = visits ? Object.keys(visits).filter((uid) => !users.includes(uid)) : [];
+    const extraRows = (await Promise.all(extra.map(async (uid) => `<li class="has-visit"><span>${esc(await userLabel(uid))}<span class="sub">예약 없이 참석</span></span><button type="button" class="link-danger" data-act="dropVisit" data-id="${esc(c.id)}" data-uid="${esc(uid)}">빼기</button></li>`))).join('');
+    const addGroups = visits ? (classCache || []).map((k) => [k.name, studentsOf(students, k.id).filter((u) => !users.includes(u.id) && !extra.includes(u.id))]).filter(([, us]) => us.length) : [];
+    const addSel = addGroups.length ? `<select class="visit-add" data-visit-add="${esc(c.id)}" aria-label="예약 없이 온 학생 추가"><option value="">＋ 예약 없이 온 학생</option>${addGroups.map(([n, us]) => `<optgroup label="${esc(n)}">${us.map((u) => `<option value="${esc(u.id)}">${esc(u.name)}</option>`).join('')}</optgroup>`).join('')}</select>` : '';
     const todo = users.some((uid, i) => canMark(i) && !visits[uid]);
     const html = `<div class="admin-item"><div class="admin-item-head"><strong>${d.md} (${d.wd[0]}) ${esc(c.time)}</strong><span class="admin-count">${users.length}/${c.max_capacity}명${wait.length ? ` · 대기 ${wait.length}` : ''}</span></div>
       ${closeAt ? `<p class="admin-names">예약·취소 마감 ${fmtDT(closeAt)}</p>` : ''}
-      ${rows ? `<ul class="clinic-names">${rows}</ul>` : '<p class="admin-names">예약자 없음</p>'}
+      ${rows ? '' : '<p class="admin-names">예약자 없음</p>'}${rows || extraRows ? `<ul class="clinic-names">${rows}${extraRows}</ul>` : ''}
       ${waitNames.length ? `<p class="admin-names">대기: ${waitNames.map((n, i) => `${i + 1}. ${esc(n)}`).join(', ')}</p>` : ''}
+      ${addSel}
       <div class="admin-actions">${todo ? `<button class="link-btn" data-act="allVisited" data-id="${esc(c.id)}">모두 참석</button>` : ''}<button class="link-danger" data-act="delClinic" data-id="${esc(c.id)}">일정 삭제</button></div></div>`;
     return { html, todo };
   };
@@ -3640,7 +3714,7 @@ adminTabs.clinic = async (body, live) => {
       <button class="btn" type="submit">일정 열기</button>
       <p class="note">정원이 차면 학생이 대기 신청을 할 수 있고, 누가 취소하면 대기 1번이 자동으로 예약됩니다.</p>
     </form>
-    <div>${todoHtml ? `<p class="admin-sub">참석을 적어 주세요</p><p class="note">적으면 학부모의 [자녀 클리닉]에 보입니다.</p>${todoHtml}` : ''}<p class="admin-sub">다가오는 일정</p>${upHtml || adminEmpty('calendar', '열린 클리닉 일정이 없어요', '일정을 열면 학생이 선착순으로 예약해요.', '새 클리닉 일정')}${pastHtml ? `<details class="past"><summary>지난 일정 보기</summary>${pastHtml}</details>` : ''}</div>
+    <div>${todoHtml ? `<p class="admin-sub">참석을 적어 주세요</p><p class="note">적으면 학생과 학부모의 클리닉 화면에 보입니다.</p>${todoHtml}` : ''}<p class="admin-sub">다가오는 일정</p>${upHtml || adminEmpty('calendar', '열린 클리닉 일정이 없어요', '일정을 열면 학생이 선착순으로 예약해요.', '새 클리닉 일정')}${pastHtml ? `<details class="past"${pastOpen ? ' open' : ''}><summary>지난 일정 보기</summary>${pastHtml}</details>` : ''}</div>
   </div>`;
 };
 adminForms.clinic = async (form) => {
@@ -3665,17 +3739,39 @@ adminActions.delClinic = async (id) => {
   toast('삭제했습니다.');
 };
 
-// 참석 여부: 고르면 바로 저장됩니다. '확인 전'으로 되돌리면 기록을 지웁니다.
-async function saveVisit(sel) {
-  const { visit: id, uid } = sel.dataset;
+// 참석 여부: 누르면 바로 저장됩니다. 눌린 단추를 다시 누르면 '확인 전'으로 돌아갑니다.
+async function saveVisit(btn) {
+  const { visit: id, uid, v } = btn.dataset, pair = [...btn.parentElement.children];
+  const next = btn.getAttribute('aria-pressed') === 'true' ? '' : v;
+  pair.forEach((x) => (x.disabled = true));
   try {
     const c = await one('clinics', id);
     if (!c) throw '삭제된 일정입니다.';
-    if (sel.value) await fb.F.setDoc(visitLog(c, uid), visitData(c, uid, sel.value));
+    if (next) await fb.F.setDoc(visitLog(c, uid), visitData(c, uid, next));
     else await fb.F.deleteDoc(visitLog(c, uid));
-    toast(sel.value ? `'${sel.value}'으로 적었어요.` : '참석 기록을 지웠어요.');
+    pair.forEach((x) => { x.disabled = false; x.setAttribute('aria-pressed', String(x.dataset.v === next)); });
+    const card = btn.closest('.admin-item'), all = card?.querySelector('[data-act="allVisited"]');
+    if (all) all.hidden = [...card.querySelectorAll('.visit-pick')].every((p) => p.querySelector('[aria-pressed="true"]'));
+    toast(next ? `'${next}'으로 적었어요.` : '참석 기록을 지웠어요.');
   } catch (err) { toast(fbError(err)); rerenderAdmin(); }
 }
+// 예약 없이 온 학생을 참석으로 적기 · 빼기
+async function addVisit(sel) {
+  const id = sel.dataset.visitAdd, uid = sel.value;
+  if (!uid) return;
+  sel.disabled = true;
+  try {
+    const c = await one('clinics', id);
+    if (!c) throw '삭제된 일정입니다.';
+    await fb.F.setDoc(visitLog(c, uid), visitData(c, uid, '참석'));
+    toast(`${sel.selectedOptions[0].textContent} 학생을 참석으로 적었어요.`);
+  } catch (err) { toast(fbError(err)); }
+  await rerenderAdmin();
+}
+adminActions.dropVisit = async (id, btn) => {
+  await fb.F.deleteDoc(D('logs', `clinic_${id}_${btn.dataset.uid}`));
+  toast('참석 기록을 지웠어요.');
+};
 // 아직 '확인 전'인 학생만 참석으로 채웁니다.
 adminActions.allVisited = async (id) => {
   const [c, logs] = await Promise.all([one('clinics', id), all(Q('logs', ['clinicId', '==', id]))]);
@@ -4705,6 +4801,9 @@ document.addEventListener('click', async (e) => {
 
   // 여기부터 관리자
   if (!isAdmin()) return;
+  if (hit('.am-toggle')) { openAdminMenu(!$('#adminTabs').classList.contains('is-open')); return; }
+  if (hit('#adminTabs a')) openAdminMenu(false);
+  if ((el = hit('[data-visit]'))) { saveVisit(el); return; }
   if ((el = hit('[data-cfilter]'))) { e.preventDefault(); consultFilter = el.dataset.cfilter; rerenderAdmin(); return; }
   if ((el = hit('[data-rep-del]'))) { repDraft.splice(+el.dataset.repDel, 1); drawReportDraft(); return; }
   if ((el = hit('[data-bulk-del]'))) { repBulk.splice(+el.dataset.bulkDel, 1); drawBulk(); return; }
@@ -4757,7 +4856,7 @@ document.addEventListener('change', async (e) => {
   if (t.id === 'rpStudent') { rpStudent = t.value; return; }
   if (t.id === 'hwFilter') { hwClass = t.value; rerenderAdmin(); return; }
   if (t.dataset.act === 'moveStudent') { moveStudent(t); return; }
-  if (t.dataset.visit) { saveVisit(t); return; }
+  if (t.dataset.visitAdd) { addVisit(t); return; }
   if (t.dataset.cstatus) changeConsultStatus(t);
 });
 
