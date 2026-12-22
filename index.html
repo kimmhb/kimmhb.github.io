@@ -284,7 +284,6 @@ textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px;
 .slot-msg{margin:0;font-size:.85rem;color:var(--ink2);max-width:220px}
 .slots-plain{border-top:0}
 .slots-plain .slot{grid-template-columns:100px 1fr}
-.slots-plain.is-past{opacity:.6}
 #view-clinic .admin-sub{margin-top:8px}
 #view-clinic .admin-sub ~ .admin-sub{margin-top:40px}
 /* 예약한 학생의 '질문할 내용' 칸 */
@@ -402,6 +401,8 @@ code.big{font-size:1.15em;padding:3px 10px;letter-spacing:.04em;margin-left:4px;
 /* 관리: 클리닉 예약자 */
 .clinic-names{list-style:none;margin:6px 0;padding:0;font-size:.92rem}
 .clinic-names li{padding:3px 0}
+.clinic-names .has-visit{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0}
+.clinic-names .has-visit select{width:auto;flex:none;padding:6px 10px;font-size:.88rem}
 /* 관리: 반 · 입장 코드 */
 .class-card{padding:20px 0;border-bottom:1px solid var(--rule)}
 .class-card:first-child{border-top:1px solid var(--ink);margin-top:0}
@@ -593,9 +594,6 @@ body{background-color:var(--bg)}
 .cv,.tbl th,.board,.slots,.post-head,.admin-sub,.answer-form,.done-card,.me-card,.contact{border-color:var(--rule-strong)}
 .clinic-card{background:var(--accent-soft);border:1.5px dashed var(--accent)}
 .clinic-card .btn{--btn-bg:var(--accent);--btn-ink:var(--accent-ink);--btn-hover:var(--accent-hover)}
-/* 클리닉 상자는 예약할 수 있는 사람(로그인 뒤)에게만. 로그인 전에는 자주 묻는 질문에서 안내 */
-body[data-role="guest"] #news .clinic-card{display:none}
-body[data-role="guest"] #news .split{grid-template-columns:minmax(0,1fr)}
 .board-name::before{border-radius:50%}
 .consult-cta,.my-box,.notice-box{border-radius:var(--radius)}
 .page{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-lg);margin-top:32px;margin-bottom:48px;padding-top:44px;padding-bottom:64px}
@@ -1099,7 +1097,7 @@ html.was-in:not(.auth-known) .nav a:not(.nav-home){visibility:hidden}
       <a href="#/classes" data-nav="classes" id="navClasses">수업 안내</a>
       <a href="#/books" data-nav="books" id="navBooks">교재</a>
       <a href="#/faq" data-nav="faq" id="navFaq">자주 묻는 질문</a>
-      <a href="#/notice" data-nav="notice">공지</a>
+      <a href="#/notice" data-nav="notice" hidden>공지</a>
       <a href="#/videos" data-nav="videos" hidden>수업 영상</a>
       <a href="#/materials" data-nav="materials" hidden>학습 자료</a>
       <a href="#/clinic" data-nav="clinic" hidden>클리닉</a>
@@ -1125,7 +1123,7 @@ html.was-in:not(.auth-known) .nav a:not(.nav-home){visibility:hidden}
     <div class="wrap hero">
       <div class="hero-text">
         <h1><span class="ph">문제를 보는 <span class="pen">관점<svg class="pen-line" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 C 26 5, 52 11, 80 7 S 112 4, 118 6"/></svg></span>이 바뀌면</span> <span class="ph">풀이가 보입니다.</span></h1>
-        <p class="lead"><span class="ln">POV, Point of View.</span> <span class="ln"><span class="ph">미분은 결국 기울기이고,</span> <span class="ph">접선도 결국 직선입니다.</span></span> <span class="ln"><span class="ph">낯선 문제를 아는 것으로</span> <span class="ph">바꿔 보는 법을 가르칩니다.</span></span></p>
+        <p class="lead"><span class="ln">POV, Point of View.</span> <span class="ln"><span class="ph">낯선 문제를 아는 것으로</span> <span class="ph">바꿔 보는 법을 가르칩니다.</span></span></p>
       </div>
     </div>
 
@@ -1169,48 +1167,47 @@ html.was-in:not(.auth-known) .nav a:not(.nav-home){visibility:hidden}
       </div>
     </section>
 
-    <!-- ✎ 교재: 한 권이 완성될 때마다 그 과목 표지를 여기에 더합니다. 그림은 books 폴더 -->
+    <!-- ✎ 교재: 한 권이 완성될 때마다 그 과목 표지를 여기에 더합니다. 그림은 books 폴더(견본 쪽은 일부를 모자이크로 가린 것만. page-continuity는 이름만 옛것이고 내용은 미분계수의 정의) -->
     <section class="home-sec" id="books">
       <div class="wrap">
         <div class="sec-head"><h2>교재</h2></div>
         <div class="book-intro">
-          <img class="book-cover" src="./books/cover-calculus1.webp" width="640" height="905" loading="lazy" alt="2027 POV 미적분 I 표지">
+          <img class="book-cover" src="./books/cover-calculus1.webp" width="640" height="905" loading="lazy" alt="POV 미적분 I 표지">
           <div class="book-text">
-            <h3>2027 POV</h3>
-            <p>수업에 쓰는 개념 교재를 직접 만듭니다. 2027년판은 2022 개정 교육과정에 맞춰 다섯 과목을 전면 개정하고 있습니다.</p>
+            <h3>POV</h3>
+            <p><span class="nw">기본 개념부터 실전 개념까지 :</span> <span class="nw">강사의 관점을 그대로 담은 교재입니다.</span></p>
             <dl class="cv">
-              <div><dt>개념</dt><dd>단원마다 개념을 정리하고, 요점은 KEY&nbsp;POV로 짚습니다.</dd></div>
-              <div><dt>유제</dt><dd>배운 개념을 그 자리에서 바로 적용합니다.</dd></div>
-              <div><dt>연습문제</dt><dd>개념 정돈부터 최상위권 문항까지 세 단계, 모든 문항에 해설이 있습니다.</dd></div>
+              <div><dt>과목</dt><dd>공통수학1 · 공통수학2 · 대수<br>미적분 I · 미적분 II</dd></div>
+              <div><dt>구성</dt><dd>개념 · 유제<br>세 단계 연습문제 · 전 문항 해설</dd></div>
+              <div><dt>개정</dt><dd>2022 개정 교육과정에 맞춰 <span class="nw">전면 개정 중</span></dd></div>
             </dl>
           </div>
         </div>
         <ul class="book-pages" aria-label="미적분 I 미리 보기">
-          <li><button type="button" data-zoom><img src="./books/page-continuity.webp" width="1100" height="1556" loading="lazy" alt="2027 POV 미적분 I 본문: 함수의 연속">함수의 연속</button></li>
-          <li><button type="button" data-zoom><img src="./books/page-cubic.webp" width="1100" height="1556" loading="lazy" alt="2027 POV 미적분 I 본문: 삼차함수와 변곡점">삼차함수와 변곡점</button></li>
-          <li><button type="button" data-zoom><img src="./books/page-area.webp" width="1100" height="1556" loading="lazy" alt="2027 POV 미적분 I 본문: 이차함수와 넓이">이차함수와 넓이</button></li>
-          <li><button type="button" data-zoom><img src="./books/page-solution.webp" width="1100" height="1556" loading="lazy" alt="2027 POV 미적분 I 유제 풀이: 정적분의 연산">유제 풀이</button></li>
+          <li><button type="button" data-zoom><img src="./books/page-continuity.webp" width="1100" height="1556" loading="lazy" alt="POV 미적분 I 본문: 미분계수의 정의 (일부 가림)">미분계수의 정의</button></li>
+          <li><button type="button" data-zoom><img src="./books/page-cubic.webp" width="1100" height="1556" loading="lazy" alt="POV 미적분 I 본문: 삼차함수와 변곡점 (일부 가림)">삼차함수와 변곡점</button></li>
+          <li><button type="button" data-zoom><img src="./books/page-area.webp" width="1100" height="1556" loading="lazy" alt="POV 미적분 I 본문: 이차함수와 넓이 (일부 가림)">이차함수와 넓이</button></li>
+          <li><button type="button" data-zoom><img src="./books/page-solution.webp" width="1100" height="1556" loading="lazy" alt="POV 미적분 I 유제 풀이: 정적분의 연산 (일부 가림)">유제 풀이</button></li>
         </ul>
-        <p class="note">그림을 누르면 크게 볼 수 있어요.</p>
+        <p class="note">누르면 크게 볼 수 있습니다. 일부 내용은 가렸습니다.</p>
       </div>
     </section>
 
-    <!-- ✎ 자주 묻는 질문: 초안입니다. 실제 운영과 다른 곳은 고치거나 지워 주세요 (질문 하나 = <details> 한 덩어리) -->
+    <!-- ✎ 자주 묻는 질문 (질문 하나 = <details> 한 덩어리) -->
     <section class="home-sec" id="faq">
       <div class="wrap">
         <div class="sec-head"><h2>자주 묻는 질문</h2></div>
         <div class="faq">
-          <details><summary>반은 어떻게 정해지나요?</summary><p>상담에서 지금 성적, 공부하는 교재, 학교 시험 범위를 듣고 맞는 반을 안내해 드려요. 반 편성과 홈페이지 입장 코드는 상담 뒤에 알려 드립니다.</p></details>
-          <details><summary>교재는 무엇을 쓰나요?</summary><p>수업에 맞춰 직접 만든 자체 교재 POV · MPOV로 수업합니다. (<a href="#/books">교재 보기</a>) 학교 시험 기간에는 학교별 기출과 시험 범위에 맞춘 자료를 따로 드려요.</p></details>
-          <details><summary>결석하면 진도는 어떻게 따라가나요?</summary><p>홈페이지의 수업 영상과 학습 자료로 먼저 그날 내용을 확인하고, 남은 질문은 클리닉에서 1:1로 봐 드립니다.</p></details>
-          <details><summary>클리닉은 어떻게 이용하나요?</summary><p>수업 중 남은 질문을 1:1로 해결하는 시간입니다. 홈페이지에서 선착순으로 예약하고, 정원이 차면 대기 신청을 할 수 있어요. 자리가 나면 대기 순서대로 자동으로 예약됩니다.</p></details>
-          <details><summary>학부모님도 홈페이지를 볼 수 있나요?</summary><p>학생이 [내 정보]에서 학부모 초대 코드를 만들어 드리면, 학부모 계정으로 가입해 공지와 자녀의 클리닉 예약, <span class="nw">출결·과제·시험 점수를</span> 보실 수 있어요.</p></details>
+          <details><summary>수업 난이도는 어느 정도인가요?</summary><p>상위권 ~ 최상위권, 안정적 1등급을 지향합니다. <span class="nw">모의고사 2등급 이상</span> 수강을 권유드립니다.</p></details>
+          <details><summary>반은 어떻게 정해지나요?</summary><p>상담 혹은 입반 테스트를 통해 최적의 반을 제안드립니다.</p></details>
+          <details><summary>결석하면 어떻게 하나요?</summary><p>수업 영상과 학습 자료를 올려 드립니다. 부족한 부분은 1:1 클리닉으로 채웁니다.</p></details>
+          <details><summary>학부모도 홈페이지를 볼 수 있나요?</summary><p>자녀분의 초대 코드로 가입하시면 <span class="nw">출결 · 과제 성취도 ·</span> <span class="nw">시험 점수 · 클리닉 참석 여부를</span> 확인하실 수 있습니다.</p></details>
         </div>
         <p class="note">더 궁금한 점은 <a href="#/consult">상담 신청</a>으로 남겨 주세요.</p>
       </div>
     </section>
 
-    <section class="home-sec" id="news">
+    <section class="home-sec" id="news" hidden>
       <div class="wrap split">
         <div>
           <div class="sec-head"><h2>공지사항</h2><a class="sec-more" href="#/notice">전체 보기</a></div>
@@ -1438,7 +1435,7 @@ html.was-in:not(.auth-known) .nav a:not(.nav-home){visibility:hidden}
 </main>
 
 <footer class="site-foot">
-  <div class="wrap foot"><span>김현보 수학 · POV, Point of View</span><span><a href="#/install">앱으로 설치</a> · © <span id="year">2026</span></span></div>
+  <div class="wrap foot"><span>© 김현보 수학 · POV, Point of View</span><a href="#/install">앱으로 설치</a></div>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1751,7 +1748,8 @@ function updateHeader() {
   $('#navClasses').hidden = !!authUser;
   $('#navBooks').hidden = !!authUser;
   $('#navFaq').hidden = !!authUser;
-  // 로그인 전: 공지 · 수업 안내 · 교재 · 상담 신청만 (수강생 메뉴는 로그인 뒤에 보임. 주소로 들어오면 로그인 화면으로 안내)
+  $('.nav [data-nav="notice"]').hidden = !isIn();
+  // 로그인 전: 강사 소개 · 수업 안내 · 교재 · 자주 묻는 질문 · 상담 신청만 (수강생 메뉴는 로그인 뒤에 보임. 주소로 들어오면 로그인 화면으로 안내)
   // 학부모: 영상·자료·질문·과제 질문 메뉴는 숨기고, 클리닉은 '자녀 클리닉'
   $$('.nav [data-nav="videos"], .nav [data-nav="materials"], .nav [data-nav="qna"], .nav [data-nav="hw"]').forEach((a) => (a.hidden = !isIn() || isParent()));
   $('.nav [data-nav="clinic"]').hidden = !isIn();
@@ -1767,7 +1765,7 @@ function updateHeader() {
    주소의 # 뒤가 화면을 정합니다. 예) #/notice/글번호, #/admin/clinic
    ========================================================================== */
 const VIEWS = ['home', 'notice', 'videos', 'materials', 'clinic', 'qna', 'hw', 'record', 'consult', 'me', 'admin', 'login', 'signup', 'install'];
-const NEED_LOGIN = new Set(['videos', 'materials', 'clinic', 'qna', 'hw', 'record', 'me', 'admin']);
+const NEED_LOGIN = new Set(['notice', 'videos', 'materials', 'clinic', 'qna', 'hw', 'record', 'me', 'admin']);
 const STUDENT_ONLY = new Set(['videos', 'materials', 'qna', 'hw']);   // 학부모는 못 보는 화면
 const HOME_ANCHORS = new Set(['about', 'classes', 'books', 'faq', 'contact']);        // 메인 화면 안의 구역
 let routeToken = 0; // 화면을 빠르게 바꿀 때 늦게 도착한 이전 화면 내용이 덮어쓰지 않도록
@@ -1871,7 +1869,7 @@ async function logout() {
 }
 
 /* ==========================================================================
-   3-6. 공지 (누구나 볼 수 있음)
+   3-6. 공지 (로그인한 학생 · 학부모 · 선생님만)
    ========================================================================== */
 async function fetchNotices() {
   const list = (isIn() && !isAdmin()) ? await memoList('notices', () => all(C('notices'))) : await all(C('notices'));
@@ -1890,7 +1888,7 @@ async function renderHome(_, live = () => true) {
   renderPushBanner();
   renderMine(live).catch(() => {});
   const box = $('#homeNotices');
-  if (!fb) { box.innerHTML = ''; return; }
+  if (!fb || !isIn()) { box.innerHTML = ''; $('#news').hidden = true; return; }
   let list = [];
   try { list = await fetchNotices(); } catch { list = null; }
   // 공지가 하나도 없으면 공지 구역(클리닉 안내 포함)을 숨깁니다.
@@ -1963,6 +1961,10 @@ async function renderMine(live) {
     const hwKind = (h) => (h === '완료' ? 'ok' : h === '미제출' ? 'todo' : '');
     (logs || []).filter((l) => l.date >= wk && l.date <= todayStr()).forEach((l) => {
       const d = dayInfo(l.date);
+      if (!isLesson(l)) {
+        items.push({ key: l.date + 'c2', html: `<li class="is-done"><span class="dday">${d.md}</span><div><strong>클리닉 (${d.wd[0]}) ${esc(l.time)}</strong><span class="sub">${visitStamp(l.visit)}</span></div></li>` });
+        return;
+      }
       items.push({ key: l.date + 'c', html: `<li class="is-done"><span class="dday">${d.md}</span>`
         + `<div><strong>수업 (${d.wd[0]})</strong><span class="sub">${l.attend ? stamp(esc(l.attend), attKind(l.attend), true) : ''} ${l.homework ? stamp(`과제 ${esc(l.homework)}`, hwKind(l.homework), true) : ''}${l.memo ? ` · ${esc(l.memo)}` : ''}</span></div>`
         + '</li>' });
@@ -2152,6 +2154,7 @@ async function openMaterial(path, btn) {
 /* ==========================================================================
    3-8. 클리닉 예약
    clinics/{날짜_시각}: booked_users(예약한 학생), waitlist(대기 순서), closeAt(예약·취소 마감)
+   참석 여부는 logs 에 kind: 'clinic' 으로 따로 저장합니다. (logs 는 그 학생 · 그 학부모 · 선생님만 볼 수 있음)
    ========================================================================== */
 async function fetchClinics() {
   return (await all(C('clinics'))).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
@@ -2164,6 +2167,11 @@ function clinicOpen(c) {
   return !/^\d{2}:\d{2}$/.test(end) || end > `${pad(now.getHours())}:${pad(now.getMinutes())}`;
 }
 const closeOf = (c) => tsDate(c.closeAt);
+const VISIT = ['참석', '불참'];
+const isLesson = (l) => l.kind !== 'clinic'; // logs 가운데 수업 기록만
+const visitLog = (c, uid) => D('logs', `clinic_${c.id}_${uid}`);
+const visitData = (c, uid, visit) => ({ uid, kind: 'clinic', clinicId: c.id, date: c.date, time: c.time, visit, updatedAt: nowISO() });
+const visitStamp = (v) => (VISIT.includes(v) ? stamp(v, v === '참석' ? 'ok' : 'todo', true) : stamp('확인 전', 'done', true));
 const isClosed = (c) => { const t = closeOf(c); return !!t && Date.now() >= t.getTime(); };
 
 function slotRow(c, uid, note) {
@@ -2197,7 +2205,7 @@ async function renderClinic(_, live) {
   const box = $('#clinicList'), mine = $('#myClinic');
   $('#clinicTitle').textContent = isParent() ? '자녀 클리닉' : '클리닉 예약';
   $('#clinicDesc').textContent = isParent()
-    ? `${profile.childName} 학생이 예약한 클리닉입니다. 예약과 취소는 학생 계정에서 할 수 있어요.`
+    ? `${profile.childName} 학생의 클리닉 예약과 참석 여부입니다. 예약과 취소는 학생 계정에서 할 수 있어요.`
     : '선착순입니다. 정원이 차면 대기 신청을 할 수 있고, 자리가 나면 대기 순서대로 자동으로 예약돼요.';
   box.innerHTML = loading;
   mine.innerHTML = '';
@@ -2226,7 +2234,8 @@ async function renderClinic(_, live) {
 // 학부모: 자녀의 예약 · 대기 · 지난 예약 (보기만)
 async function renderClinicParent(box, live) {
   const kid = profile.childUid, today = todayStr();
-  const everything = await fetchClinics();
+  const [everything, logs] = await Promise.all([fetchClinics(), all(Q('logs', ['uid', '==', kid])).catch(() => null)]);
+  const visits = Object.fromEntries((logs || []).filter((l) => !isLesson(l)).map((l) => [l.clinicId, l.visit]));
   const booked = everything.filter((c) => (c.booked_users || []).includes(kid));
   const waits = everything.filter((c) => c.date >= today && (c.waitlist || []).includes(kid));
   if (!live()) return;
@@ -2236,9 +2245,9 @@ async function renderClinicParent(box, live) {
     return `<li class="slot is-mine${past ? ' is-past' : ''}${d.w === 0 ? ' is-sun' : d.w === 6 ? ' is-sat' : ''}"><div class="slot-date"><span class="slot-md">${d.md}</span><span class="slot-wd">${d.wd}</span></div>`
       + `<div class="slot-info"><span class="slot-time">${esc(c.time)}</span>${extra || ''}${past ? '' : `<span class="slot-dd">${ddayLabel(c.date)}</span>`}</div></li>`;
   };
-  box.innerHTML = `<h2 class="admin-sub">다가오는 예약</h2>${upcoming.length ? `<ul class="slots slots-plain">${upcoming.map((c) => row(c, stamp('예약함', 'ok', true))).join('')}</ul>` : emptyArt('calendar', '예약한 클리닉이 없어요', `${esc(profile.childName)} 학생이 클리닉을 예약하면 여기에 보여요.`, '<a class="btn btn-sm" href="#/record">학습 기록 보기</a>')}
+  box.innerHTML = `<h2 class="admin-sub">다가오는 예약</h2>${upcoming.length ? `<ul class="slots slots-plain">${upcoming.map((c) => row(c, visits[c.id] ? visitStamp(visits[c.id]) : stamp('예약함', '', true))).join('')}</ul>` : emptyArt('calendar', '예약한 클리닉이 없어요', `${esc(profile.childName)} 학생이 클리닉을 예약하면 여기에 보여요.`, '<a class="btn btn-sm" href="#/record">학습 기록 보기</a>')}
     ${waits.length ? `<h2 class="admin-sub">대기 중</h2><ul class="slots slots-plain">${waits.map((c) => row(c, stamp(`대기 ${(c.waitlist || []).indexOf(kid) + 1}번째`, '', true))).join('')}</ul>` : ''}
-    ${past.length ? `<h2 class="admin-sub">지난 예약 (최근 10건)</h2><ul class="slots slots-plain is-past">${past.map((c) => row(c, stamp('다녀옴', 'done', true))).join('')}</ul>` : ''}`;
+    ${past.length ? `<h2 class="admin-sub">지난 클리닉 (최근 10건)</h2><ul class="slots slots-plain">${past.map((c) => row(c, logs ? visitStamp(visits[c.id]) : '')).join('')}</ul>` : ''}`;
 }
 
 // 예약 · 취소 · 대기 신청 · 대기 취소. 동시에 누른 사람이 있어도 정원이 넘지 않도록 트랜잭션으로 처리합니다.
@@ -2679,7 +2688,7 @@ async function renderRecord(parts = [], live) {
   $('#recTitle').textContent = isParent() ? `${profile.childName} 학생의 학습 기록` : '학습 기록';
   $('#recDesc').textContent = '선생님이 기록한 출결·과제와 시험 점수입니다.';
   const [logs, scores, checks, reports] = await Promise.all([
-    all(Q('logs', ['uid', '==', uid])),
+    all(Q('logs', ['uid', '==', uid])).then((l) => l.filter(isLesson)),
     all(Q('scores', ['uid', '==', uid])).then(hideSmall),
     all(Q('hwChecks', ['uid', '==', uid])).catch(() => []),
     all(Q('reports', ['uid', '==', uid])).then(hideSmall).catch(() => []),
@@ -2903,7 +2912,7 @@ async function renderMe(_, live) {
     : isParent() ? row('호칭', callParent(profile)) + row('아이디', profile.userId) + `<div><dt>자녀</dt><dd>${esc(profile.childName)} 학생<span id="meChildClass"></span>${stamp('연결됨', 'ok', true).replace('class="stamp', 'class="me-stamp stamp')}</dd></div>` + row('관계', REL_LABEL[parentRel(profile)])
     : row('이름', profile.name) + row('아이디', profile.userId) + row('반', className(profile.code));
   $('#meInfo').innerHTML = `<dl class="cv">${rows}</dl><p class="note">이름이나 ${isParent() ? '연결된 자녀가' : '반이'} 틀렸다면 선생님께 말해 주세요.</p>`;
-  if (isParent()) all(Q('logs', ['uid', '==', profile.childUid])).then((l) => { const c = l.sort((a, b) => b.date.localeCompare(a.date))[0]?.classId; const el = $('#meChildClass'); if (c && el) el.textContent = ` · ${className(c)}`; }).catch(() => {});
+  if (isParent()) all(Q('logs', ['uid', '==', profile.childUid])).then((l) => { const c = l.filter(isLesson).sort((a, b) => b.date.localeCompare(a.date))[0]?.classId; const el = $('#meChildClass'); if (c && el) el.textContent = ` · ${className(c)}`; }).catch(() => {});
   $('#pwUser').value = isAdmin() ? authUser.email : profile.userId; // 비밀번호 관리자 앱이 계정을 알아보도록
   const student = !isAdmin() && !isParent();
   const cards = [themeCard(), pushCard(), installCard()];
@@ -3599,18 +3608,27 @@ adminTabs.clinic = async (body, live) => {
   const today = todayStr(), upcoming = list.filter((c) => c.date >= today), past = list.filter((c) => c.date < today).reverse().slice(0, 15);
   const item = async (c, withNotes) => {
     const users = c.booked_users || [], wait = c.waitlist || [], d = dayInfo(c.date), closeAt = closeOf(c);
+    // 오늘까지의 일정에는 학생마다 참석 여부를 적는 칸이 붙습니다. (학부모의 '자녀 클리닉'에 보임)
+    const visits = c.date <= today && users.length ? Object.fromEntries((await all(Q('logs', ['clinicId', '==', c.id]))).map((l) => [l.uid, l.visit])) : null;
     const notes = {}; // 학생이 적은 '질문할 내용'
     if (withNotes && users.length) (await all(C(`clinics/${c.id}/notes`)).catch(() => [])).forEach((n) => (notes[n.id] = n.text));
     const names = await Promise.all(users.map(userLabel)), waitNames = await Promise.all(wait.map(userLabel));
-    const rows = names.map((n, i) => `<li>${esc(n)}${notes[users[i]] ? `<span class="sub">질문: ${esc(notes[users[i]])}</span>` : ''}</li>`).join('');
-    return `<div class="admin-item"><div class="admin-item-head"><strong>${d.md} (${d.wd[0]}) ${esc(c.time)}</strong><span class="admin-count">${users.length}/${c.max_capacity}명${wait.length ? ` · 대기 ${wait.length}` : ''}</span></div>
+    const canMark = (i) => !!visits && names[i] !== '(삭제된 학생)';
+    const visitSel = (i) => `<select data-visit="${esc(c.id)}" data-uid="${esc(users[i])}" aria-label="${esc(names[i])} 참석 여부"><option value="">확인 전</option>${VISIT.map((v) => `<option${visits[users[i]] === v ? ' selected' : ''}>${v}</option>`).join('')}</select>`;
+    const rows = names.map((n, i) => `<li${canMark(i) ? ' class="has-visit"' : ''}><span>${esc(n)}${notes[users[i]] ? `<span class="sub">질문: ${esc(notes[users[i]])}</span>` : ''}</span>${canMark(i) ? visitSel(i) : ''}</li>`).join('');
+    const todo = users.some((uid, i) => canMark(i) && !visits[uid]);
+    const html = `<div class="admin-item"><div class="admin-item-head"><strong>${d.md} (${d.wd[0]}) ${esc(c.time)}</strong><span class="admin-count">${users.length}/${c.max_capacity}명${wait.length ? ` · 대기 ${wait.length}` : ''}</span></div>
       ${closeAt ? `<p class="admin-names">예약·취소 마감 ${fmtDT(closeAt)}</p>` : ''}
       ${rows ? `<ul class="clinic-names">${rows}</ul>` : '<p class="admin-names">예약자 없음</p>'}
       ${waitNames.length ? `<p class="admin-names">대기: ${waitNames.map((n, i) => `${i + 1}. ${esc(n)}`).join(', ')}</p>` : ''}
-      <button class="link-danger" data-act="delClinic" data-id="${esc(c.id)}">일정 삭제</button></div>`;
+      <div class="admin-actions">${todo ? `<button class="link-btn" data-act="allVisited" data-id="${esc(c.id)}">모두 참석</button>` : ''}<button class="link-danger" data-act="delClinic" data-id="${esc(c.id)}">일정 삭제</button></div></div>`;
+    return { html, todo };
   };
-  const upHtml = (await Promise.all(upcoming.map((c) => item(c, true)))).join('');
-  const pastHtml = (await Promise.all(past.map((c) => item(c, false)))).join('');
+  const [upItems, pastItems] = await Promise.all([Promise.all(upcoming.map((c) => item(c, true))), Promise.all(past.map((c) => item(c, false)))]);
+  // 최근 2주 안에 끝났는데 참석을 다 적지 않은 일정은 맨 위로
+  const from = new Date(); from.setDate(from.getDate() - 14);
+  const needs = (x, i) => x.todo && past[i].date >= ymd(from), html = (list) => list.map((x) => x.html).join('');
+  const upHtml = html(upItems), todoHtml = html(pastItems.filter(needs)), pastHtml = html(pastItems.filter((x, i) => !needs(x, i)));
   if (!live()) return;
   body.innerHTML = `<div class="admin-grid">
     <form class="form panel" data-form="clinic">
@@ -3622,7 +3640,7 @@ adminTabs.clinic = async (body, live) => {
       <button class="btn" type="submit">일정 열기</button>
       <p class="note">정원이 차면 학생이 대기 신청을 할 수 있고, 누가 취소하면 대기 1번이 자동으로 예약됩니다.</p>
     </form>
-    <div><p class="admin-sub">다가오는 일정</p>${upHtml || adminEmpty('calendar', '열린 클리닉 일정이 없어요', '일정을 열면 학생이 선착순으로 예약해요.', '새 클리닉 일정')}${pastHtml ? `<details class="past"><summary>지난 일정 보기</summary>${pastHtml}</details>` : ''}</div>
+    <div>${todoHtml ? `<p class="admin-sub">참석을 적어 주세요</p><p class="note">적으면 학부모의 [자녀 클리닉]에 보입니다.</p>${todoHtml}` : ''}<p class="admin-sub">다가오는 일정</p>${upHtml || adminEmpty('calendar', '열린 클리닉 일정이 없어요', '일정을 열면 학생이 선착순으로 예약해요.', '새 클리닉 일정')}${pastHtml ? `<details class="past"><summary>지난 일정 보기</summary>${pastHtml}</details>` : ''}</div>
   </div>`;
 };
 adminForms.clinic = async (form) => {
@@ -3641,9 +3659,33 @@ adminForms.clinic = async (form) => {
   return true;
 };
 adminActions.delClinic = async (id) => {
-  if (!confirm('이 일정을 삭제할까요? 예약한 학생 정보도 함께 사라집니다.')) return false;
+  if (!confirm('이 일정을 삭제할까요? 예약한 학생과 참석 기록도 함께 사라집니다.')) return false;
+  await Promise.all((await all(Q('logs', ['clinicId', '==', id]))).map((l) => fb.F.deleteDoc(D('logs', l.id))));
   await fb.F.deleteDoc(D('clinics', id));
   toast('삭제했습니다.');
+};
+
+// 참석 여부: 고르면 바로 저장됩니다. '확인 전'으로 되돌리면 기록을 지웁니다.
+async function saveVisit(sel) {
+  const { visit: id, uid } = sel.dataset;
+  try {
+    const c = await one('clinics', id);
+    if (!c) throw '삭제된 일정입니다.';
+    if (sel.value) await fb.F.setDoc(visitLog(c, uid), visitData(c, uid, sel.value));
+    else await fb.F.deleteDoc(visitLog(c, uid));
+    toast(sel.value ? `'${sel.value}'으로 적었어요.` : '참석 기록을 지웠어요.');
+  } catch (err) { toast(fbError(err)); rerenderAdmin(); }
+}
+// 아직 '확인 전'인 학생만 참석으로 채웁니다.
+adminActions.allVisited = async (id) => {
+  const [c, logs] = await Promise.all([one('clinics', id), all(Q('logs', ['clinicId', '==', id]))]);
+  if (!c) { toast('삭제된 일정입니다.'); return; }
+  const done = new Set(logs.map((l) => l.uid)), gone = await Promise.all((c.booked_users || []).map(userLabel));
+  const left = (c.booked_users || []).filter((uid, i) => !done.has(uid) && gone[i] !== '(삭제된 학생)');
+  const b = fb.F.writeBatch(fb.db);
+  left.forEach((uid) => b.set(visitLog(c, uid), visitData(c, uid, '참석')));
+  await b.commit();
+  toast(`${left.length}명을 참석으로 적었어요.`);
 };
 
 /* ---------- 관리: 수업 기록 (출결 · 과제) ---------- */
@@ -4264,7 +4306,7 @@ adminTabs.notice = async (body, live) => {
       <button class="btn" type="submit">${e ? '수정 저장' : '공지 올리기'}</button>
       ${e ? '<button class="btn btn-line" type="button" data-act="cancelEdit" data-id="notice">수정 취소</button>' : ''}
     </form>
-    <div><p class="admin-sub">올린 공지 ${list.length}개</p>${list.map(item).join('') || adminEmpty('paper', '아직 올린 공지가 없어요', '공지는 로그인하지 않은 사람도 볼 수 있어요.', '새 공지')}</div>
+    <div><p class="admin-sub">올린 공지 ${list.length}개</p>${list.map(item).join('') || adminEmpty('paper', '아직 올린 공지가 없어요', '공지는 로그인한 학생과 학부모에게만 보여요.', '새 공지')}</div>
   </div>`;
 };
 adminForms.notice = async () => {
@@ -4506,7 +4548,7 @@ adminTabs.student = async (body, live, uid) => {
 async function studentSheet(body, live, uid) {
   const back = '<a class="back" href="#/admin/student">← 학생 목록</a>', get = (p) => p.catch(() => []);
   const [u, logs, scores, reports, checks, qs, parents, invites, clinics] = await Promise.all([
-    one('users', uid).catch(() => null), get(all(Q('logs', ['uid', '==', uid]))), get(all(Q('scores', ['uid', '==', uid]))), get(all(Q('reports', ['uid', '==', uid]))),
+    one('users', uid).catch(() => null), get(all(Q('logs', ['uid', '==', uid])).then((l) => l.filter(isLesson))), get(all(Q('scores', ['uid', '==', uid]))), get(all(Q('reports', ['uid', '==', uid]))),
     get(all(Q('hwChecks', ['uid', '==', uid]))), get(all(Q('questions', ['uid', '==', uid]))), get(all(Q('users', ['childUid', '==', uid]))),
     get(all(Q('parentInvites', ['studentUid', '==', uid]))), get(fetchClinics()),
   ]);
@@ -4715,6 +4757,7 @@ document.addEventListener('change', async (e) => {
   if (t.id === 'rpStudent') { rpStudent = t.value; return; }
   if (t.id === 'hwFilter') { hwClass = t.value; rerenderAdmin(); return; }
   if (t.dataset.act === 'moveStudent') { moveStudent(t); return; }
+  if (t.dataset.visit) { saveVisit(t); return; }
   if (t.dataset.cstatus) changeConsultStatus(t);
 });
 
@@ -4823,7 +4866,7 @@ function xlBook(sheets) {
 // 어떤 기록을 어떤 이름의 시트로 내보낼지 (그림·쪽 그림은 빼고 글자·숫자만)
 const BACKUP_SETS = [
   ['학생', 'users', (u) => u.role !== 'parent'], ['학부모', 'users', (u) => u.role === 'parent'],
-  ['반', 'classes'], ['입장 코드', 'joinCodes'], ['수업한 날', 'lessons'], ['출결·과제', 'logs'],
+  ['반', 'classes'], ['입장 코드', 'joinCodes'], ['수업한 날', 'lessons'], ['출결·과제', 'logs', isLesson], ['클리닉 참석', 'logs', (l) => !isLesson(l)],
   ['시험', 'exams'], ['시험 점수', 'scores'], ['성취도 보고서', 'reports'], ['과제', 'hw'], ['과제 질문', 'hwChecks'],
   ['클리닉', 'clinics'], ['상담 신청', 'consults'], ['질문 게시판', 'questions'], ['공지', 'notices'],
   ['수업 영상', 'videos'], ['학습 자료', 'materials'], ['학부모 초대 코드', 'parentInvites'],
@@ -4833,13 +4876,13 @@ const BACKUP_LABEL = {
   inviteCode: '초대 코드', createdAt: '만든 때', updatedAt: '고친 때', date: '날짜', title: '제목', body: '내용', uid: '학생', classId: '반',
   attend: '출결', homework: '과제', memo: '메모', score: '점수', comment: '한마디', maxScore: '만점', avg: '반 평균', max: '최고점', count: '인원',
   numbers: '문항 번호', wrong: '질문한 문항', fixed: '다시 풀어 맞힌 문항', open: '받는 중', due: '마감', hwId: '과제',
-  time: '시간', max_capacity: '정원', current_count: '예약 인원', booked_users: '예약한 학생', waitlist: '대기', closeAt: '예약 마감',
+  visit: '참석 여부', clinicId: '클리닉 일정', time: '시간', max_capacity: '정원', current_count: '예약 인원', booked_users: '예약한 학생', waitlist: '대기', closeAt: '예약 마감',
   who: '신청한 사람', school: '학교', grade: '학년', phone: '연락처', classWish: '원하는 반', contactTime: '연락 받을 시간', message: '남긴 말', agree: '동의', status: '상태',
   board: '게시판', imageCount: '사진 수', answered: '답변함', answer: '답변', answeredAt: '답변한 때', pinned: '고정', url: '주소', link: '링크',
   active: '사용 중', used: '사용함', usedBy: '사용한 학부모', usedByName: '사용한 학부모 이름', studentUid: '학생', studentName: '학생 이름',
   order: '순서', pages: '쪽 수', absent: '결석 학생', stats: '통계', sols: '예전 풀이', notify: '알림', authorName: '작성자(예전 질문)', shared: '공개(예전 질문)', desc: '설명', type: '종류', path: '파일 위치', unit: '단원', len: '길이', examId: '시험', submittedAt: '보낸 때', fileName: '파일 이름', size: '크기',
 };
-const BACKUP_SKIP = new Set(['images', 'pageImages', 'thumb', 'dataUrl', 'data']);
+const BACKUP_SKIP = new Set(['kind', 'images', 'pageImages', 'thumb', 'dataUrl', 'data']);
 async function buildBackup(onStep = () => {}) {
   const cache = {};
   const load = async (col) => (cache[col] ||= await all(C(col)).catch(() => []));
@@ -4901,7 +4944,6 @@ adminActions.backupAll = async (_, btn) => {
   return false;
 };
 window.addEventListener('hashchange', route);
-$('#year').textContent = new Date().getFullYear();
 initFirebase();
 route();
 </script>
