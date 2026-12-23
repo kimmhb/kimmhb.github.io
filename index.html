@@ -636,8 +636,23 @@ body{background-color:var(--bg)}
 .mine{padding-top:52px;padding-bottom:12px}
 .mine-head h1{margin:0;font-size:clamp(1.45rem,3vw,1.8rem);font-weight:800;letter-spacing:-.02em}
 /* 교재 소개 */
-.book-intro{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:start}
-.book-cover{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 18px 32px -20px rgba(0,0,0,.6)}
+/* 표지: 고1 · 고2 · 고3 선택으로 묶어 비스듬히 세운 책. 크기가 모두 칸 폭의 비율이라 화면에 맞춰 줄어듦 */
+.shelf{display:flex;justify-content:space-between;margin:0 -2.4% 26px 0;padding:4px 0 36px}
+.shelf ul{list-style:none;margin:0;padding:0;display:flex;flex:0 0 28.6%}
+.shelf li{position:relative;flex:none;width:64.94%;perspective:1100px;perspective-origin:50% 42%}
+.shelf li + li{margin-left:-29.87%}
+.shelf ul:last-child{flex-basis:38.6%}
+.shelf ul:last-child li{width:48.08%}
+.shelf ul:last-child li + li{margin-left:-22.12%}
+.shelf button{position:relative;display:block;width:100%;padding:0;border:0;background:none;transform-style:preserve-3d;transform:rotateY(30deg);transition:transform .35s cubic-bezier(.2,.7,.2,1);cursor:zoom-in}
+.shelf button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8%;background:linear-gradient(90deg,#15171F,#343849 70%,#262A38);transform-origin:0 50%;transform:rotateY(90deg)}
+.shelf img{display:block;width:100%;height:auto;box-shadow:26px 22px 30px -20px rgba(20,16,24,.5)}
+.shelf li:has(:focus-visible){z-index:1}
+.shelf button:focus-visible{transform:rotateY(10deg) translateZ(70px)}
+@media (hover:hover){.shelf li:hover{z-index:2}.shelf li:hover button{transform:rotateY(10deg) translateZ(70px)}}
+@media (prefers-reduced-motion:reduce){.shelf button{transition:none}}
+:root.dk .shelf button::before{background:linear-gradient(90deg,#2A2D3B,#4A4F66 70%,#3A3E50)}
+:root.dk .shelf img{outline:1px solid rgba(255,255,255,.13);outline-offset:-1px;box-shadow:26px 22px 30px -18px rgba(0,0,0,.75)}
 .book-text h3{margin:0 0 8px;font-size:1.35rem;letter-spacing:-.02em}
 .book-text > p{margin:0 0 20px;color:var(--ink2);max-width:36em}
 .book-pages{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -645,10 +660,15 @@ body{background-color:var(--bg)}
 .book-pages img{display:block;width:100%;height:auto;margin-bottom:8px;border:1px solid var(--rule);border-radius:4px;background:#fff}
 .book-pages button:hover img{border-color:var(--accent)}
 @media (max-width:760px){
-  .book-intro{grid-template-columns:minmax(0,1fr);gap:22px}
-  .book-cover{width:150px}
   .book-pages{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
   .book-pages button{font-size:.82rem;line-height:1.4}
+}
+@media (max-width:760px){
+  .shelf{flex-wrap:wrap;justify-content:center;gap:24px 7%;margin:0 0 20px;padding-bottom:24px}
+  .shelf ul{flex-basis:46%}
+  .shelf ul:last-child{flex-basis:62.1%}
+  .shelf li{perspective:640px}
+  .shelf button{transform:rotateY(26deg)}
 }
 /* 자주 묻는 질문 */
 .faq{border-top:1px solid var(--rule-strong)}
@@ -1181,21 +1201,33 @@ html.was-in:not(.auth-known) .nav a:not(.nav-home){visibility:hidden}
       </div>
     </section>
 
-    <!-- ✎ 교재: 한 권이 완성될 때마다 그 과목 표지를 여기에 더합니다. 그림은 books 폴더(견본 쪽은 일부를 모자이크로 가린 것만. page-continuity는 이름만 옛것이고 내용은 미분계수의 정의) -->
+    <!-- ✎ 교재: 표지는 학년별 묶음(고1 · 고2 · 고3 선택)으로 세워 둡니다. 그림은 books 폴더의 cover- 일곱 장(640×905). 견본 쪽은 일부를 모자이크로 가린 것만(page-continuity는 이름만 옛것이고 내용은 미분계수의 정의) -->
     <section class="home-sec" id="books">
       <div class="wrap">
         <div class="sec-head"><h2>교재</h2></div>
-        <div class="book-intro">
-          <img class="book-cover" src="./books/cover-calculus1.webp" width="640" height="905" loading="lazy" alt="POV 미적분 I 표지">
-          <div class="book-text">
-            <h3>POV</h3>
-            <p><span class="nw">기본 개념부터 실전 개념까지 :</span> <span class="nw">강사의 관점을 그대로 담은 교재입니다.</span></p>
-            <dl class="cv">
-              <div><dt>과목</dt><dd>공통수학1 · 공통수학2 · 대수<br>미적분 I · 미적분 II</dd></div>
-              <div><dt>구성</dt><dd>개념 · 유제<br>세 단계 연습문제 · 전 문항 해설</dd></div>
-              <div><dt>개정</dt><dd>2022 개정 교육과정에 맞춰 <span class="nw">전면 개정 중</span></dd></div>
-            </dl>
-          </div>
+        <div class="shelf">
+          <ul aria-label="고1 교재 표지">
+            <li><button type="button" data-zoom><img src="./books/cover-common1.webp" width="640" height="905" loading="lazy" alt="POV 공통수학1 표지"></button></li>
+            <li><button type="button" data-zoom><img src="./books/cover-common2.webp" width="640" height="905" loading="lazy" alt="POV 공통수학2 표지"></button></li>
+          </ul>
+          <ul aria-label="고2 교재 표지">
+            <li><button type="button" data-zoom><img src="./books/cover-algebra.webp" width="640" height="905" loading="lazy" alt="POV 대수 표지"></button></li>
+            <li><button type="button" data-zoom><img src="./books/cover-calculus1.webp" width="640" height="905" loading="lazy" alt="POV 미적분 I 표지"></button></li>
+          </ul>
+          <ul aria-label="고3 · 선택 교재 표지">
+            <li><button type="button" data-zoom><img src="./books/cover-calculus2.webp" width="640" height="905" loading="lazy" alt="POV 미적분 II 표지"></button></li>
+            <li><button type="button" data-zoom><img src="./books/cover-probability.webp" width="640" height="905" loading="lazy" alt="POV 확률과 통계 표지"></button></li>
+            <li><button type="button" data-zoom><img src="./books/cover-geometry.webp" width="640" height="905" loading="lazy" alt="POV 기하 표지"></button></li>
+          </ul>
+        </div>
+        <div class="book-text">
+          <h3>POV</h3>
+          <p><span class="nw">기본 개념부터 실전 개념까지 :</span> <span class="nw">강사의 관점을 그대로 담은 교재입니다.</span></p>
+          <dl class="cv">
+            <div><dt>과목</dt><dd>공통수학1 · 공통수학2 · 대수 · 미적분 I<br>미적분 II · 확률과 통계 · 기하</dd></div>
+            <div><dt>구성</dt><dd>개념 · 유제<br>세 단계 연습문제 · 전 문항 해설</dd></div>
+            <div><dt>개정</dt><dd>2022 개정 교육과정에 맞춰 <span class="nw">전면 개정 중</span></dd></div>
+          </dl>
         </div>
         <ul class="book-pages" aria-label="미적분 I 미리 보기">
           <li><button type="button" data-zoom><img src="./books/page-continuity.webp" width="1100" height="1556" loading="lazy" alt="POV 미적분 I 본문: 미분계수의 정의 (일부 가림)">미분계수의 정의</button></li>
